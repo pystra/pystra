@@ -23,9 +23,9 @@ Added
 Changed
 ~~~~~~~
 - ``SystemFORM`` no longer raises ``TypeError`` for mixed topologies. It
-  raises ``TypeError`` for a ``System`` subclass defined outside
-  ``pystra.systems``, and ``ValueError`` for a system that is too large: more
-  than 4096 minimal cut sets, more than 65536 candidate sets examined in
+  still raises ``TypeError`` for a ``System`` subclass defined outside
+  ``pystra.systems``. It raises ``ValueError`` for a system that is too large:
+  more than 4096 minimal cut sets, more than 65536 candidate sets examined in
   reducing it to them, or more than 4096 joint normal integrals for its
   bounds. A run that needs more than 4096 integrals in total fails with
   ``AnalysisError``.
