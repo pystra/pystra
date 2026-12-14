@@ -21,6 +21,9 @@ def normals(copula):
         ra.FrankCopula(10),
         ra.FrankCopula(-5),
         ra.FrankCopula(0),
+        ra.AsymmetricLogisticCopula(0.4, 0.5, 0.7),
+        ra.AsymmetricLogisticCopula(0.05, 0.99, 0.05),
+        ra.AsymmetricLogisticCopula(1, 0.5, 0.5),
     ],
 )
 @pytest.mark.parametrize("order", [[0, 1], [1, 0]])
@@ -79,7 +82,13 @@ def test_identity_t_copula_is_not_independent():
 
 
 @pytest.mark.parametrize(
-    "copula", [ra.GaussianCopula(R), ra.StudentTCopula(R, 4), ra.FrankCopula(10)]
+    "copula",
+    [
+        ra.GaussianCopula(R),
+        ra.StudentTCopula(R, 4),
+        ra.FrankCopula(10),
+        ra.AsymmetricLogisticCopula(0.4, 0.5, 0.7),
+    ],
 )
 @pytest.mark.parametrize("order", [[0, 1], [1, 0]])
 def test_transform_jacobian_and_density(copula, order):
@@ -351,7 +360,13 @@ def test_numerical_sensitivity_preserves_spherical_t_options():
 
 
 @pytest.mark.parametrize(
-    "copula", [ra.GaussianCopula(R), ra.StudentTCopula(R, 4), ra.FrankCopula(10)]
+    "copula",
+    [
+        ra.GaussianCopula(R),
+        ra.StudentTCopula(R, 4),
+        ra.FrankCopula(10),
+        ra.AsymmetricLogisticCopula(0.4, 0.5, 0.7),
+    ],
 )
 @pytest.mark.parametrize("method, order", [("rosenblatt", [1, 0]), ("nataf", None)])
 def test_directed_joint_jacobians(copula, method, order):
