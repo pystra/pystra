@@ -54,6 +54,7 @@ TOP_LEVEL = {
     "GaussianCopula",
     "StudentTCopula",
     "FrankCopula",
+    "AsymmetricLogisticCopula",
     "IndependentCopula",
     "Transformation",
     # reliability methods and results

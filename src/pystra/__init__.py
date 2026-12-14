@@ -66,6 +66,7 @@ from .dependence import (
     GaussianCopula,
     StudentTCopula,
     FrankCopula,
+    AsymmetricLogisticCopula,
     IndependentCopula,
     Transformation,
 )
@@ -155,6 +156,7 @@ __all__ = [
     "GaussianCopula",
     "StudentTCopula",
     "FrankCopula",
+    "AsymmetricLogisticCopula",
     "IndependentCopula",
     "Transformation",
     "StochasticModel",
