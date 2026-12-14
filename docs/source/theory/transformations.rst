@@ -307,7 +307,8 @@ Samples are drawn exactly from the mixture representation [Tawn1990]_
    \qquad U_k = \exp(-1/Z_k),
 
 has the asymmetric logistic copula. :math:`\alpha\log S` is evaluated in
-logarithms, which keeps small :math:`\alpha` finite.
+logarithms, which keeps small :math:`\alpha` finite. See
+:doc:`/notebooks/ex_asymmetric_logistic_copula` for a reliability example.
 
 .. _very-small-probabilities:
 

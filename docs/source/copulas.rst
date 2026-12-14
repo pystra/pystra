@@ -3,8 +3,9 @@
 Copulas and isoprobabilistic transformations
 ============================================
 
-For worked examples, see :doc:`notebooks/ex_copulas`; for the derivations,
-see :ref:`theory_copulas`.
+For worked examples, see :doc:`notebooks/ex_copulas` and, for extreme-value
+dependence, :doc:`notebooks/ex_asymmetric_logistic_copula`; for the
+derivations, see :ref:`theory_copulas`.
 
 A joint distribution has two separate ingredients: marginal distributions
 and a copula describing their dependence. Choosing a transformation for
