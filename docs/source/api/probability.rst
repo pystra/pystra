@@ -23,6 +23,8 @@ Public entry points
      - Specify Student-t dependence and degrees of freedom.
    * - :class:`~pystra.dependence.copula.FrankCopula`
      - Specify bivariate Frank dependence.
+   * - :class:`~pystra.dependence.copula.AsymmetricLogisticCopula`
+     - Specify bivariate asymmetric logistic extreme-value dependence.
 
 **Use it:** :doc:`/copulas` · :doc:`/notebooks/ex_copulas` · :doc:`/theory/transformations`
 

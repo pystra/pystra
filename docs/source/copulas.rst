@@ -47,6 +47,14 @@ The initial families are:
 * ``FrankCopula(theta)``: a bivariate non-elliptical example; zero gives
   independence. The initial numerical implementation supports ``abs(theta)
   <= 30``.
+* ``AsymmetricLogisticCopula(alpha, t1, t2)``: Tawn's bivariate
+  extreme-value copula [Tawn1988]_, with upper tail dependence unless it is
+  independent, and no lower tail dependence. ``0 < alpha <= 1`` sets the
+  strength of dependence and ``t1``, ``t2`` in ``[0, 1]`` its asymmetry;
+  exchanging the variables is the same as exchanging ``t1`` and ``t2``.
+  ``alpha=1``, ``t1=0`` or ``t2=0`` gives independence, whatever the other
+  parameters, and ``t1=t2=1`` the logistic (Gumbel) copula. The properties
+  ``kendall_tau`` and ``upper_tail_dependence`` summarize the dependence.
 
 Gaussian and Student-t matrices must be symmetric and positive definite.
 They can also be constructed using ``from_kendall_tau(tau, ...)``, with
@@ -84,12 +92,12 @@ indices: ``u[order[k]]`` is the k-th conditional innovation. Every component
 of a system must use the same order.
 
 With default analysis options, an explicit Gaussian copula uses Nataf;
-Student-t and Frank use Rosenblatt. Existing models without an explicit
+Student-t, Frank and asymmetric logistic copulas use Rosenblatt. Existing models without an explicit
 copula retain their previous Gaussian Nataf behavior.
 
 ``FORMOptions(transform="nataf")`` selects generalized Nataf for an elliptical
 copula. ``"cholesky"`` and ``"svd"`` select Nataf factorizations explicitly;
-these choices are unavailable for Frank. Conditioning order applies only to
+these choices are unavailable for non-elliptical copulas. Conditioning order applies only to
 Rosenblatt. Gaussian Nataf with Cholesky factorization equals Rosenblatt in
 the same order. Different Gaussian orders are related by an orthogonal
 change of normal coordinates, so the optimum FORM probability is invariant.
@@ -109,8 +117,8 @@ These methods take one full vector; joint distribution methods take either
 one point or rows of points. Copula-level ``rosenblatt`` and
 ``inverse_rosenblatt`` operate on **uniform** coordinates, whereas the joint
 transformation uses normal coordinates. Elliptical transformation Jacobians
-are analytic; Frank uses central differences of the inverse transformation,
-without extra limit-state evaluations.
+are analytic; non-elliptical copulas use central differences of the inverse
+transformation, without extra limit-state evaluations.
 
 Generalized Nataf is not always normal
 --------------------------------------
@@ -152,6 +160,26 @@ event :math:`8X_1+2X_2-1\leq0`. With Frank parameter 10, the two Rosenblatt
 orders reproduce FORM probabilities approximately 0.107 and 0.122; direct
 integration gives approximately 0.1038. With Gaussian latent correlation
 0.5, both orders and Cholesky Nataf give approximately 0.09758.
+
+The asymmetric logistic tests check identities that hold exactly (margins,
+Fréchet bounds, max-stability, the diagonal, exchange of the variables, the
+independence and logistic cases), hand-computed values, and values from
+``scripts/generate_asymmetric_logistic_reference.py``, which differentiates the
+closed-form CDF in mpmath at two working precisions. The exact sampler is
+checked against the Kendall distribution of extreme-value copulas
+[Ghoudi1998]_ and against the Rosenblatt map. FORM in both orders is compared
+with an exact one-dimensional integral and Crude Monte Carlo: for Gumbel loads
+with means 10 and 8, standard deviations 2 and 3, ``alpha=0.5``, ``t1=0.8``,
+``t2=0.4`` and failure event :math:`X_1+X_2>34`, the exact probability is
+:math:`4.74\times10^{-3}`, and the two orders give
+:math:`4.65\times10^{-3}` and :math:`6.69\times10^{-3}`.
+
+Conditional probabilities of this copula are evaluated in uniform
+coordinates. Doubles near one are :math:`1.1\times10^{-16}` apart, so in the
+joint upper tail, where the conditioned coordinate needs :math:`1-v` much
+smaller than :math:`1-u`, a normal coordinate loses resolution from about 5
+(see :ref:`very-small-probabilities`). Check FORM results whose design point
+has an upper-tail coordinate beyond about 5.
 
 System reliability and conditioning order
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
