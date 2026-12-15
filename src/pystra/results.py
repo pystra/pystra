@@ -380,7 +380,8 @@ class SystemFORMResult(_ProbabilityResult):
     ----------
     bounds : tuple of float
         Lower and upper bounds on the linearized event: Ditlevsen bounds for
-        a series system, marginal bounds for a parallel system.
+        a series system, marginal bounds for a parallel system, and Ditlevsen
+        bounds on the cut-set events for any other topology.
     component_results : Mapping[str, FORMResult]
         Each component's FORM record, by component name.
     correlation : ndarray

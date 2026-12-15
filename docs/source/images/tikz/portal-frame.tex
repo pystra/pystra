@@ -1,0 +1,70 @@
+% Ditlevsen (1979), Example 2: portal frame and its three plastic collapse
+% mechanisms.
+% Build: python scripts/build_tikz_figures.py portal-frame
+%   which writes the SVG into its markdown cell in notebooks/ex_system_reliability.ipynb.
+% Needs stanli (TikZ-StructuralAnalysis, https://ctan.org/pkg/stanli).
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{stanli}
+\usepackage{amsmath}
+\begin{document}
+\begin{tikzpicture}
+  \scaling{1}
+  \tikzset{undeformed/.style={gray!60,dashed,line width=0.8pt},
+           title/.style={font=\small,anchor=north}}
+  % geometry: b = 2, a = 3
+  \newcommand{\frameoutline}[1]{%
+    \draw[undeformed] ($(#1)+(0,0)$) -- ++(0,3) -- ++(4,0) -- ++(0,-3);}
+
+  % ---------------- (a) frame, loads and hinge sections
+  \begin{scope}[shift={(0,0)}]
+    \point{A}{0}{0}; \point{B}{0}{3}; \point{E}{2}{3};
+    \point{C}{4}{3}; \point{D}{4}{0};
+    \beam{2}{A}{B}; \beam{2}{B}{C}; \beam{2}{C}{D};
+    \support{3}{A}; \support{3}{D};
+    \load{1}{B}[180][12mm]
+    \node[left] at ($(B)+(-12mm,0)$) {$F$};
+    \load{1}{E}[90][12mm]
+    \node[left] at ($(E)+(0,9mm)$) {$G$};
+    \foreach \p/\l/\o in {A/1/above right,B/2/below right,E/3/below,C/4/below left,D/5/above left}
+      \node[circle,draw,inner sep=0.6pt,font=\scriptsize,fill=white,\o=2pt] at (\p) {\l};
+    \dimensioning{1}{B}{E}{4.85}[$b$];
+    \dimensioning{1}{E}{C}{4.85}[$b$];
+    \dimensioning{2}{D}{C}{5.0}[$a$];
+    \node[title] at (2,-1.0) {(a) loads and hinge sections $1,\dots,5$};
+  \end{scope}
+
+  % deformed shapes: rotation theta, sway a*theta = 0.36, midspan drop b*theta = 0.24
+  % ---------------- (b) W1: combined mechanism (hinges 1, 3, 4, 5)
+  \begin{scope}[shift={(7,0)}]
+    \frameoutline{0,0}
+    \point{A}{0}{0}; \point{B}{0.36}{3}; \point{E}{2.36}{2.76};
+    \point{C}{4.36}{3}; \point{D}{4}{0};
+    \beam{2}{A}{B}; \beam{2}{B}{E}; \beam{2}{E}{C}; \beam{2}{C}{D};
+    \support{3}{A}; \support{3}{D};
+    \hinge{1}{A}; \hinge{1}{E}; \hinge{1}{C}; \hinge{1}{D};
+    \node[title] at (2,-1.0) {(b) $W_1 = M_1 + 2M_3 + 2M_4 + M_5 - Fa - Gb$};
+  \end{scope}
+
+  % ---------------- (c) W2: beam mechanism (hinges 2, 3, 4)
+  \begin{scope}[shift={(0,-6)}]
+    \frameoutline{0,0}
+    \point{A}{0}{0}; \point{B}{0}{3}; \point{E}{2}{2.6};
+    \point{C}{4}{3}; \point{D}{4}{0};
+    \beam{2}{A}{B}; \beam{2}{B}{E}; \beam{2}{E}{C}; \beam{2}{C}{D};
+    \support{3}{A}; \support{3}{D};
+    \hinge{1}{B}; \hinge{1}{E}; \hinge{1}{C};
+    \node[title] at (2,-1.0) {(c) $W_2 = M_2 + 2M_3 + M_4 - Gb$};
+  \end{scope}
+
+  % ---------------- (d) W3: sway mechanism (hinges 1, 2, 4, 5)
+  \begin{scope}[shift={(7,-6)}]
+    \frameoutline{0,0}
+    \point{A}{0}{0}; \point{B}{0.36}{3};
+    \point{C}{4.36}{3}; \point{D}{4}{0};
+    \beam{2}{A}{B}; \beam{2}{B}{C}; \beam{2}{C}{D};
+    \support{3}{A}; \support{3}{D};
+    \hinge{1}{A}; \hinge{1}{B}; \hinge{1}{C}; \hinge{1}{D};
+    \node[title] at (2,-1.0) {(d) $W_3 = M_1 + M_2 + M_4 + M_5 - Fa$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

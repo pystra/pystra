@@ -146,8 +146,8 @@ where
 The benchmark is a series system in event terms, but a single FORM analysis
 can find only one local design point.  Simulation, subset simulation, and
 active-learning methods are therefore better suited to estimating the global
-failure probability unless a dedicated first-order system reliability method
-is used.
+failure probability unless a dedicated first-order system reliability method,
+such as ``SystemFORM`` below, is used.
 
 First-order system reliability
 ------------------------------
@@ -160,14 +160,52 @@ linearized events, and a clear isoprobabilistic transformation.  Rosenblatt
 transformations add an additional ordering issue because the transformed
 standard-space geometry can depend on the conditioning order [Meinen2025]_.
 
-For this reason PySTRA currently separates three tasks:
+For this reason PySTRA separates four tasks:
 
 1. users encode the system topology using series, parallel, k-of-n, cut-set,
    or tie-set systems;
-2. existing simulation and active-learning methods estimate the resulting
-   failure probability directly;
-3. analytical bounds such as Ditlevsen bounds are computed from event
+2. ``SystemFORM`` approximates the probability of that topology from one FORM
+   analysis per component, all in the same standard normal space;
+3. simulation and active-learning methods estimate the probability of the
+   original event directly, and check the first-order result;
+4. analytical bounds such as Ditlevsen bounds are computed from event
    probabilities when those probabilities are available.
+
+In ``SystemFORM``, each component :math:`i` contributes
+a tangent half-space with index :math:`\beta_i` and unit normal
+:math:`\alpha_i`, so the linearized component events are thresholds on
+correlated standard normal scores with :math:`R_{ij} = \alpha_i^T \alpha_j`.
+The topology is reduced to minimal cut sets :math:`C_1, \dots, C_{n_c}`, with
+:math:`E_m = \bigcap_{i \in C_m} F_i`. Ordering the cut sets by decreasing
+probability, the union is a sum of mutually exclusive events:
+
+.. math::
+
+   P(F_\mathrm{sys}) =
+   \sum_{m=1}^{n_c} P\left(E_m \cap \bigcap_{l < m} \bar{E}_l\right).
+
+Given :math:`E_m`, cut set :math:`l` has not failed when at least one member
+of :math:`C_l \setminus C_m` is safe. Splitting on the first safe member
+(the first is safe; or the first fails and the second is safe; and so on)
+expands each term into events that fix some components as failed and others
+as safe. Each is an orthant probability of the scores, which is one
+multivariate normal integral. For singleton cut sets this is the first-failure
+decomposition of a series system, and a single cut set is one joint failure
+probability.
+
+Such an event is an intersection of half-spaces in standard normal space, so
+it is convex. If its nearest point to the origin is at distance
+:math:`\delta`, the event lies in the half-space tangent at that point and
+
+.. math::
+
+   P\left(\bigcap_i H_i\right) \leq \Phi(-\delta),
+
+with probability zero if the half-spaces have no common point. The nearest
+point is a least-distance problem, solved as a non-negative least-squares
+problem [Lawson1995]_. ``SystemFORM`` uses this bound, and the bound from the
+pairwise probabilities of the components, to decide whether an integral that
+returns exactly zero may be taken as zero.
 
 **Use this method:** :doc:`/system` · :doc:`/notebooks/ex_system_reliability` · :doc:`/api/reliability`
 

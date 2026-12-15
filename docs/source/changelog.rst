@@ -10,6 +10,15 @@ The format follows `Keep a Changelog <https://keepachangelog.com/>`_.
 
 Added
 ~~~~~
+- ``SystemFORM`` accepts k-of-n, cut-set, tie-set and nested mixed systems as
+  well as series and parallel ones. The topology is reduced to minimal cut
+  sets and the system probability is summed over mutually exclusive events,
+  each one multivariate normal integral. Bounds for these topologies are
+  Ditlevsen bounds on the cut-set events.
+- Song and Der Kiureghian's (2003) cantilever-bar cut-set system as a
+  ``SystemFORM`` test and tutorial example. The result agrees with the paper's
+  linear-programming bounds to six significant figures, and the pairwise
+  probabilities match its Table 5.
 - ``AsymmetricLogisticCopula(alpha, t1, t2)``: Tawn's (1988) bivariate
   asymmetric logistic extreme-value copula, for upper tail dependence that
   may differ between the two variables. It is used through the Rosenblatt
@@ -18,7 +27,26 @@ Added
   reference values and an executed tutorial comparing it with Gaussian,
   Student-t and Gumbel copulas. Akbar Rizqiansyah's contribution (PR #102).
 
-2.0.0 (unreleased)
+Changed
+~~~~~~~
+- ``SystemFORM`` no longer raises ``TypeError`` for mixed topologies. It
+  still raises ``TypeError`` for a ``System`` subclass defined outside
+  ``pystra.systems``. It raises ``ValueError`` for a system that is too large:
+  more than 4096 minimal cut sets, more than 65536 candidate sets examined in
+  reducing it to them, or more than 4096 joint normal integrals for its
+  bounds. A run that needs more than 4096 integrals in total fails with
+  ``AnalysisError``.
+
+Fixed
+~~~~~
+- ``SystemFORM`` failed with an unresolved zero probability, or a bivariate
+  underflow, when one component was dominated by a weaker, almost fully
+  correlated one, or when two components were almost opposed. A zero integral
+  is now accepted when the event is bounded within the integration tolerance,
+  by pairwise probabilities or by its distance from the origin in standard
+  normal space.
+
+2.0.0 (2026-10-22)
 ------------------
 
 The outstanding feature PRs remain unmerged in 1.x. Their functionality and
