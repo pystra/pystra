@@ -55,7 +55,7 @@ Find the right material
 -----------------------
 
 * :doc:`get_started` takes you from installation to a checked first result.
-* :doc:`whatsnew` summarizes what 2.0 adds and changes.
+* :doc:`whatsnew` summarizes what each 2.x release adds and changes.
 * :doc:`user_guide` helps you choose methods, build models and interpret results.
 * :doc:`tutorial` contains worked tutorials and published benchmark problems.
 * :doc:`api` describes public objects, parameters, results and extension details.
