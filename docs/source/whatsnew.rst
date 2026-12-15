@@ -59,7 +59,7 @@ New methods
   active Gaussian-mixture importance sampling, with independent final sampling,
   convergence diagnostics and UQLab comparisons.
 * **System reliability** (:doc:`system`): ``SystemFORM`` for series and
-  parallel systems of components and, from 2.0.1, for k-of-n, cut-set, tie-set
+  parallel systems of components and, from 2.1.0, for k-of-n, cut-set, tie-set
   and nested systems; composition of all of these in ``pystra.systems``; and
   Ditlevsen bounds.
 * **Copulas and joint distributions** (:doc:`copulas`): ``JointDistribution``
