@@ -19,6 +19,13 @@ Added
   ``SystemFORM`` test and tutorial example. The result agrees with the paper's
   linear-programming bounds to six significant figures, and the pairwise
   probabilities match its Table 5.
+- ``AsymmetricLogisticCopula(alpha, t1, t2)``: Tawn's (1988) bivariate
+  asymmetric logistic extreme-value copula, for upper tail dependence that
+  may differ between the two variables. It is used through the Rosenblatt
+  transformation in either conditioning order, has an exact sampler, and
+  exposes ``kendall_tau`` and ``upper_tail_dependence``. Includes mpmath
+  reference values and an executed tutorial comparing it with Gaussian,
+  Student-t and Gumbel copulas. Akbar Rizqiansyah's contribution (PR #102).
 
 Changed
 ~~~~~~~

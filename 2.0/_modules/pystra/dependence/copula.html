@@ -515,6 +515,7 @@
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">ArrayLike</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.integrate</span><span class="w"> </span><span class="kn">import</span> <span class="n">quad</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">norm</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">multivariate_normal</span><span class="p">,</span> <span class="n">multivariate_t</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
@@ -522,8 +523,15 @@
     <span class="s2">"GaussianCopula"</span><span class="p">,</span>
     <span class="s2">"StudentTCopula"</span><span class="p">,</span>
     <span class="s2">"FrankCopula"</span><span class="p">,</span>
+    <span class="s2">"AsymmetricLogisticCopula"</span><span class="p">,</span>
     <span class="s2">"IndependentCopula"</span><span class="p">,</span>
 <span class="p">]</span>
+
+<span class="n">_EPS</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">finfo</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">eps</span>
+<span class="n">_TINY</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">finfo</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">tiny</span>
+<span class="n">_LOG_TINY</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">_TINY</span><span class="p">))</span>
+<span class="n">_BELOW_ONE</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nextafter</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+<span class="n">_MAX_NEWTON</span> <span class="o">=</span> <span class="mi">200</span>
 
 
 <span class="n">_RandomSeed</span> <span class="o">=</span> <span class="p">(</span>
@@ -1088,6 +1096,410 @@
                 <span class="n">b</span> <span class="o">=</span> <span class="n">q</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">expm1</span><span class="p">(</span><span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">theta</span><span class="p">)</span> <span class="o">/</span> <span class="n">denominator</span>
                 <span class="n">result</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log1p</span><span class="p">(</span><span class="n">b</span><span class="p">)</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">theta</span>
         <span class="k">return</span> <span class="n">_points</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">interior</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="AsymmetricLogisticCopula">
+<a class="viewcode-back" href="../../../gen/pystra.dependence.copula.AsymmetricLogisticCopula.html#pystra.dependence.copula.AsymmetricLogisticCopula">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">AsymmetricLogisticCopula</span><span class="p">(</span><span class="n">Copula</span><span class="p">):</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Bivariate asymmetric logistic extreme-value copula (Tawn, 1988).</span>
+
+<span class="sd">    With :math:`x = -\log u` and :math:`y = -\log v`, the copula is</span>
+<span class="sd">    :math:`C(u, v) = \exp\{-V(x, y)\}` with exponent function</span>
+
+<span class="sd">    .. math::</span>
+
+<span class="sd">        V(x, y) = (1 - t_1) x + (1 - t_2) y</span>
+<span class="sd">        + \left\{(t_1 x)^{1/\alpha} + (t_2 y)^{1/\alpha}\right\}^{\alpha}.</span>
+
+<span class="sd">    Unless it is independent, the copula has upper tail dependence; it has no</span>
+<span class="sd">    lower tail dependence. The weights ``t1`` and ``t2`` make it asymmetric:</span>
+<span class="sd">    exchanging the variables is the same as exchanging ``t1`` and ``t2``.</span>
+<span class="sd">    ``alpha=1``, ``t1=0`` or ``t2=0`` gives independence, whatever the other</span>
+<span class="sd">    parameters, and ``t1=t2=1`` the logistic (Gumbel) copula with Gumbel</span>
+<span class="sd">    parameter ``1/alpha``. In Tawn's notation</span>
+<span class="sd">    ``r = 1/alpha``.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    alpha : float</span>
+<span class="sd">        Dependence parameter with ``0 &lt; alpha &lt;= 1``; smaller values give</span>
+<span class="sd">        stronger dependence.</span>
+<span class="sd">    t1, t2 : float</span>
+<span class="sd">        Asymmetry weights in ``[0, 1]`` of the first and second variable.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    Probabilities and densities are evaluated in log space. Conditional</span>
+<span class="sd">    probabilities within one double spacing of 1 cannot be represented, so</span>
+<span class="sd">    :meth:`rosenblatt` and :meth:`inverse_rosenblatt` return values clipped</span>
+<span class="sd">    to ``[tiny, nextafter(1, 0)]``; in the joint upper tail the conditioned</span>
+<span class="sd">    coordinate needs ``1 - v`` much smaller than ``1 - u`` and loses</span>
+<span class="sd">    resolution first. :meth:`rvs` uses the exact mixture representation</span>
+<span class="sd">    (Tawn, 1990; Stephenson, 2003) with Kanter's (1975) positive stable</span>
+<span class="sd">    variable.</span>
+<span class="sd">    """</span>
+
+    <span class="n">dimension</span> <span class="o">=</span> <span class="mi">2</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">alpha</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">t1</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">t2</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">alpha</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;</span> <span class="n">alpha</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"Asymmetric logistic alpha must be finite with 0 &lt; alpha &lt;= 1"</span>
+            <span class="p">)</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"t1"</span><span class="p">,</span> <span class="n">t1</span><span class="p">),</span> <span class="p">(</span><span class="s2">"t2"</span><span class="p">,</span> <span class="n">t2</span><span class="p">)):</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">value</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"Asymmetric logistic </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> must be finite with 0 &lt;= </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> &lt;= 1"</span>
+                <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_alpha</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">alpha</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">t1</span><span class="p">,</span> <span class="n">t2</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_independent</span> <span class="o">=</span> <span class="n">alpha</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">t1</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">t2</span> <span class="o">==</span> <span class="mi">0</span>
+        <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="n">divide</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_log_t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_t</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_log_1mt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">log1p</span><span class="p">(</span><span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">_t</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">alpha</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Dependence parameter, ``0 &lt; alpha &lt;= 1``."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_alpha</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">t1</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Asymmetry weight of the first variable."""</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_t</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">t2</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Asymmetry weight of the second variable."""</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_t</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">upper_tail_dependence</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sa">r</span><span class="sd">"""Upper tail dependence coefficient.</span>
+
+<span class="sd">        :math:`\lambda_U = t_1 + t_2 - (t_1^{1/\alpha} + t_2^{1/\alpha})^\alpha`,</span>
+<span class="sd">        between zero and ``min(t1, t2)``. The lower tail dependence is zero.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_independent</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mf">0.0</span>
+        <span class="n">small</span><span class="p">,</span> <span class="n">large</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_t</span><span class="p">)</span>
+        <span class="n">excess</span> <span class="o">=</span> <span class="n">large</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">expm1</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_alpha</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log1p</span><span class="p">((</span><span class="n">small</span> <span class="o">/</span> <span class="n">large</span><span class="p">)</span> <span class="o">**</span> <span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">_alpha</span><span class="p">))</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">small</span> <span class="o">-</span> <span class="n">excess</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">kendall_tau</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sa">r</span><span class="sd">"""Kendall rank correlation, by quadrature of the Pickands function.</span>
+
+<span class="sd">        With :math:`A(w) = V(1 - w, w)`,</span>
+<span class="sd">        :math:`\tau = \int_0^1 w(1 - w)/A(w)\,\mathrm{d}A'(w)`. On</span>
+<span class="sd">        :math:`x + y = 1`, :math:`w(1 - w)A''(w) = -V_{xy}`, which is positive</span>
+<span class="sd">        and evaluated in logarithms. The integral is taken in</span>
+<span class="sd">        :math:`s = \log\{w/(1 - w)\}`, where the curvature of :math:`A` is</span>
+<span class="sd">        concentrated within a few ``alpha`` of :math:`\log(t_1/t_2)`.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_independent</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mf">0.0</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">integrand</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
+            <span class="n">log_w</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">logaddexp</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="n">s</span><span class="p">)</span>
+            <span class="n">log_x</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">logaddexp</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span>  <span class="c1"># log(1 - w)</span>
+            <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">log_x</span><span class="p">)</span>
+            <span class="n">excess</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">log_cross</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_terms</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">log_w</span><span class="p">),</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="n">s</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">log_cross</span> <span class="o">+</span> <span class="n">log_w</span> <span class="o">+</span> <span class="n">log_x</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="n">excess</span><span class="p">))</span>
+
+        <span class="n">centre</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_log_t</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">_log_t</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">points</span> <span class="o">=</span> <span class="n">centre</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">_alpha</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="o">-</span><span class="mf">30.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">5.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">,</span> <span class="mf">30.0</span><span class="p">])</span>
+        <span class="c1"># Beyond |s| = 40 the integrand is below about exp(-40) of its peak;</span>
+        <span class="c1"># beyond |s| = 740, w or 1 - w is no longer a nonzero double.</span>
+        <span class="n">lower</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="o">-</span><span class="mf">40.0</span><span class="p">,</span> <span class="n">points</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">),</span> <span class="o">-</span><span class="mf">740.0</span><span class="p">)</span>
+        <span class="n">upper</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="mf">40.0</span><span class="p">,</span> <span class="n">points</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="mf">1.0</span><span class="p">),</span> <span class="mf">740.0</span><span class="p">)</span>
+        <span class="n">value</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">quad</span><span class="p">(</span>
+            <span class="n">integrand</span><span class="p">,</span>
+            <span class="n">lower</span><span class="p">,</span>
+            <span class="n">upper</span><span class="p">,</span>
+            <span class="n">points</span><span class="o">=</span><span class="n">points</span><span class="p">,</span>
+            <span class="n">epsabs</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+            <span class="n">epsrel</span><span class="o">=</span><span class="mf">1e-12</span><span class="p">,</span>
+            <span class="n">limit</span><span class="o">=</span><span class="mi">400</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_terms</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">yi</span><span class="p">,</span> <span class="n">yj</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">log_ratio</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Return V - y_i, log dV/dy_i, log dV/dy_j and log(-d2V/dy_i dy_j).</span>
+
+<span class="sd">        ``yi`` and ``yj`` are positive exponential-scale coordinates of the</span>
+<span class="sd">        conditioning variable ``i`` and the other variable. Written in ratios</span>
+<span class="sd">        so that no term cancels. ``log_ratio``, log(yi / yj), may be passed</span>
+<span class="sd">        when it is known exactly or the ratio would overflow.</span>
+<span class="sd">        """</span>
+        <span class="n">j</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">i</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_alpha</span>
+        <span class="k">if</span> <span class="n">log_ratio</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">log_ratio</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">yi</span> <span class="o">/</span> <span class="n">yj</span><span class="p">)</span>
+        <span class="c1"># d is the log ratio of the two components of the sum of powers.</span>
+        <span class="n">d</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_log_t</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">_log_t</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">+</span> <span class="n">log_ratio</span><span class="p">)</span> <span class="o">/</span> <span class="n">a</span>
+        <span class="n">log_share_i</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">logaddexp</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="n">d</span><span class="p">)</span>
+        <span class="n">log_share_j</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">logaddexp</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span>
+        <span class="n">growth</span> <span class="o">=</span> <span class="n">a</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">logaddexp</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="n">d</span><span class="p">)</span>  <span class="c1"># log of M^alpha / (t_i y_i)</span>
+        <span class="n">tyi</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_t</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="n">yi</span>
+        <span class="c1"># Where t_j y_j dominates, anchor on it: M^alpha = t_j y_j (1 + e^d)^alpha</span>
+        <span class="c1"># and y_j - t_i y_i &gt; 0.4 y_j, so nothing cancels and expm1 cannot overflow.</span>
+        <span class="n">large</span> <span class="o">=</span> <span class="n">growth</span> <span class="o">&gt;</span> <span class="mi">1</span>
+        <span class="n">excess</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span>
+            <span class="n">large</span><span class="p">,</span>
+            <span class="n">yj</span>
+            <span class="o">-</span> <span class="n">tyi</span>
+            <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">_t</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">*</span> <span class="n">yj</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">expm1</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">large</span><span class="p">,</span> <span class="o">-</span><span class="n">a</span> <span class="o">*</span> <span class="n">log_share_j</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)),</span>
+            <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">_t</span><span class="p">[</span><span class="n">j</span><span class="p">])</span> <span class="o">*</span> <span class="n">yj</span> <span class="o">+</span> <span class="n">tyi</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">expm1</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">large</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">growth</span><span class="p">)),</span>
+        <span class="p">)</span>
+        <span class="n">log_vi</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_log_partial</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">log_share_i</span><span class="p">)</span>
+        <span class="n">log_vj</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_log_partial</span><span class="p">(</span><span class="n">j</span><span class="p">,</span> <span class="n">log_share_j</span><span class="p">)</span>
+        <span class="n">log_cross</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">np</span><span class="o">.</span><span class="n">log1p</span><span class="p">(</span><span class="o">-</span><span class="n">a</span><span class="p">)</span>
+            <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+            <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">_log_t</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+            <span class="o">+</span> <span class="n">growth</span>
+            <span class="o">+</span> <span class="n">log_share_i</span>
+            <span class="o">+</span> <span class="n">log_share_j</span>
+            <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">yj</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="n">excess</span><span class="p">,</span> <span class="n">log_vi</span><span class="p">,</span> <span class="n">log_vj</span><span class="p">,</span> <span class="n">log_cross</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_log_partial</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">log_share</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Return log dV/dy_k = log(1 - t_k + t_k share_k^(1 - alpha)).</span>
+
+<span class="sd">        ``log1p`` keeps relative precision when the derivative is close to 1;</span>
+<span class="sd">        ``logaddexp`` keeps it when the derivative is small.</span>
+<span class="sd">        """</span>
+        <span class="n">power</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">_alpha</span><span class="p">)</span> <span class="o">*</span> <span class="n">log_share</span>
+        <span class="n">near_one</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_t</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">expm1</span><span class="p">(</span><span class="n">power</span><span class="p">)</span>
+        <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="n">divide</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span>
+                <span class="n">near_one</span> <span class="o">&gt;</span> <span class="o">-</span><span class="mf">0.5</span><span class="p">,</span>
+                <span class="n">np</span><span class="o">.</span><span class="n">log1p</span><span class="p">(</span><span class="n">near_one</span><span class="p">),</span>
+                <span class="n">np</span><span class="o">.</span><span class="n">logaddexp</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_log_1mt</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">_log_t</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">+</span> <span class="n">power</span><span class="p">),</span>
+            <span class="p">)</span>
+
+<div class="viewcode-block" id="AsymmetricLogisticCopula.cdf">
+<a class="viewcode-back" href="../../../gen/pystra.dependence.copula.AsymmetricLogisticCopula.html#pystra.dependence.copula.AsymmetricLogisticCopula.cdf">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">cdf</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">probabilities</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the bivariate CDF on the closed unit square.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        probabilities : array_like, shape (2,) or (n_points, 2)</span>
+<span class="sd">            Marginal probabilities in ``[0, 1]``.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        float or ndarray, shape (n_points,)</span>
+<span class="sd">            Copula probability for one point or one value per row.</span>
+<span class="sd">        """</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="n">_points</span><span class="p">(</span><span class="n">probabilities</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_independent</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">prod</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">edge</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">((</span><span class="n">p</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span><span class="n">p</span> <span class="o">==</span> <span class="mi">1</span><span class="p">),</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">edge</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">p</span><span class="p">))</span>
+        <span class="n">excess</span><span class="p">,</span> <span class="o">*</span><span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_terms</span><span class="p">(</span><span class="n">y</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">edge</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">prod</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="p">(</span><span class="n">y</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">excess</span><span class="p">)))</span>
+        <span class="k">return</span> <span class="n">value</span><span class="p">[()]</span></div>
+
+
+<div class="viewcode-block" id="AsymmetricLogisticCopula.logpdf">
+<a class="viewcode-back" href="../../../gen/pystra.dependence.copula.AsymmetricLogisticCopula.html#pystra.dependence.copula.AsymmetricLogisticCopula.logpdf">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">logpdf</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">probabilities</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the log density in the interior of the unit square.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        probabilities : array_like, shape (2,) or (n_points, 2)</span>
+<span class="sd">            Marginal probabilities strictly between zero and one.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        float or ndarray, shape (n_points,)</span>
+<span class="sd">            Log density for one point or one value per row.</span>
+<span class="sd">        """</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="n">_points</span><span class="p">(</span><span class="n">probabilities</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">interior</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_independent</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+        <span class="n">excess</span><span class="p">,</span> <span class="n">log_v0</span><span class="p">,</span> <span class="n">log_v1</span><span class="p">,</span> <span class="n">log_cross</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_terms</span><span class="p">(</span><span class="n">y</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">y</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">excess</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">logaddexp</span><span class="p">(</span><span class="n">log_v0</span> <span class="o">+</span> <span class="n">log_v1</span><span class="p">,</span> <span class="n">log_cross</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="AsymmetricLogisticCopula.rosenblatt">
+<a class="viewcode-back" href="../../../gen/pystra.dependence.copula.AsymmetricLogisticCopula.html#pystra.dependence.copula.AsymmetricLogisticCopula.rosenblatt">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">rosenblatt</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">probabilities</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">order</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Map dependent uniforms to independent conditional uniforms.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        probabilities : array_like, shape (2,) or (n_points, 2)</span>
+<span class="sd">            Marginal probabilities strictly between zero and one.</span>
+<span class="sd">        order : sequence of int, optional</span>
+<span class="sd">            Conditioning order, ``[0, 1]`` (default) or ``[1, 0]``.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        ndarray</span>
+<span class="sd">            Same shape and coordinate positions as the input; the second</span>
+<span class="sd">            variable in ``order`` is replaced by its conditional probability.</span>
+<span class="sd">        """</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="n">_points</span><span class="p">(</span><span class="n">probabilities</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">interior</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="o">=</span> <span class="n">_order</span><span class="p">(</span><span class="n">order</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_independent</span><span class="p">:</span>
+            <span class="n">y</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+            <span class="n">excess</span><span class="p">,</span> <span class="n">log_vi</span><span class="p">,</span> <span class="o">*</span><span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_terms</span><span class="p">(</span><span class="n">y</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">i</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">j</span><span class="p">],</span> <span class="n">i</span><span class="p">)</span>
+            <span class="n">result</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">log_vi</span> <span class="o">-</span> <span class="n">excess</span><span class="p">),</span> <span class="n">_TINY</span><span class="p">,</span> <span class="n">_BELOW_ONE</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">_points</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">interior</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="AsymmetricLogisticCopula.inverse_rosenblatt">
+<a class="viewcode-back" href="../../../gen/pystra.dependence.copula.AsymmetricLogisticCopula.html#pystra.dependence.copula.AsymmetricLogisticCopula.inverse_rosenblatt">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">inverse_rosenblatt</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">probabilities</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">order</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Invert the conditional uniform map for the same conditioning order.</span>
+
+<span class="sd">        The input, output and ordering contracts match :meth:`rosenblatt`.</span>
+<span class="sd">        The conditional probability is inverted by a safeguarded Newton</span>
+<span class="sd">        iteration on the logarithm of the exponential-scale coordinate.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        RuntimeError</span>
+<span class="sd">            If the iteration does not converge.</span>
+<span class="sd">        """</span>
+        <span class="n">q</span> <span class="o">=</span> <span class="n">_points</span><span class="p">(</span><span class="n">probabilities</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">interior</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="o">=</span> <span class="n">_order</span><span class="p">(</span><span class="n">order</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">q</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_independent</span><span class="p">:</span>
+            <span class="n">yi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">atleast_1d</span><span class="p">(</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">q</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">i</span><span class="p">]))</span>
+            <span class="n">target</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">atleast_1d</span><span class="p">(</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">q</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">j</span><span class="p">]))</span>
+            <span class="n">yj</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_solve</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span> <span class="n">target</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">q</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+            <span class="n">result</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">yj</span><span class="p">),</span> <span class="n">_TINY</span><span class="p">,</span> <span class="n">_BELOW_ONE</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">_points</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">interior</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_solve</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">yi</span><span class="p">,</span> <span class="n">target</span><span class="p">,</span> <span class="n">i</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Solve V - y_i - log dV/dy_i = target for y_j.</span>
+
+<span class="sd">        The left side increases from zero at ``y_j = 0`` and is at least</span>
+<span class="sd">        ``target`` at ``y_j = y_i + target``. Newton's method runs on its</span>
+<span class="sd">        logarithm against ``z = log y_j``, which is close to linear at both</span>
+<span class="sd">        ends, starting from that upper bound. A step that leaves the bracket</span>
+<span class="sd">        bisects it, or widens it downwards while no point below the root is</span>
+<span class="sd">        known. A Newton step is also refused when the previous one did not</span>
+<span class="sd">        halve the residual, and after ``_MAX_NEWTON // 4`` iterations.</span>
+<span class="sd">        """</span>
+        <span class="n">log_target</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">objective</span><span class="p">(</span><span class="n">z</span><span class="p">):</span>
+            <span class="n">yj</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">z</span><span class="p">)</span>
+            <span class="n">excess</span><span class="p">,</span> <span class="n">log_vi</span><span class="p">,</span> <span class="n">log_vj</span><span class="p">,</span> <span class="n">log_cross</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_terms</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span> <span class="n">yj</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span>
+            <span class="n">total</span> <span class="o">=</span> <span class="n">excess</span> <span class="o">-</span> <span class="n">log_vi</span>
+            <span class="c1"># Far below the root total underflows; the slope is then rejected.</span>
+            <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="n">divide</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">,</span> <span class="n">invalid</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">):</span>
+                <span class="n">slope</span> <span class="o">=</span> <span class="n">yj</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">logaddexp</span><span class="p">(</span><span class="n">log_vj</span><span class="p">,</span> <span class="n">log_cross</span> <span class="o">-</span> <span class="n">log_vi</span><span class="p">))</span> <span class="o">/</span> <span class="n">total</span>
+                <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">total</span><span class="p">)</span> <span class="o">-</span> <span class="n">log_target</span><span class="p">,</span> <span class="n">slope</span>
+
+        <span class="n">lower</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">yi</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">_LOG_TINY</span><span class="p">)</span>
+        <span class="n">upper</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">yi</span> <span class="o">+</span> <span class="n">target</span><span class="p">)</span>
+        <span class="n">z</span> <span class="o">=</span> <span class="n">upper</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="n">found</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">yi</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+        <span class="n">span</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">yi</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+        <span class="n">value</span><span class="p">,</span> <span class="n">slope</span> <span class="o">=</span> <span class="n">objective</span><span class="p">(</span><span class="n">z</span><span class="p">)</span>
+        <span class="n">previous</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">yi</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">)</span>
+        <span class="n">converged</span> <span class="o">=</span> <span class="n">value</span> <span class="o">==</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">iteration</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">_MAX_NEWTON</span><span class="p">):</span>
+            <span class="n">found</span> <span class="o">|=</span> <span class="n">value</span> <span class="o">&lt;</span> <span class="mi">0</span>
+            <span class="n">lower</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">value</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">lower</span><span class="p">)</span>
+            <span class="n">upper</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">value</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">upper</span><span class="p">)</span>
+            <span class="c1"># A slope that underflows gives a non-finite step, which is rejected.</span>
+            <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="n">divide</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">,</span> <span class="n">over</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">,</span> <span class="n">invalid</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">):</span>
+                <span class="n">newton_step</span> <span class="o">=</span> <span class="n">value</span> <span class="o">/</span> <span class="n">slope</span>
+            <span class="n">newton</span> <span class="o">=</span> <span class="n">z</span> <span class="o">-</span> <span class="n">newton_step</span>
+            <span class="n">converged</span> <span class="o">|=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">newton_step</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">_EPS</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">z</span><span class="p">))</span>
+            <span class="n">use_newton</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="p">(</span><span class="n">newton</span> <span class="o">&gt;</span> <span class="n">lower</span><span class="p">)</span>
+                <span class="o">&amp;</span> <span class="p">(</span><span class="n">newton</span> <span class="o">&lt;</span> <span class="n">upper</span><span class="p">)</span>
+                <span class="o">&amp;</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">previous</span><span class="p">)</span>
+                <span class="o">&amp;</span> <span class="p">(</span><span class="n">iteration</span> <span class="o">&lt;</span> <span class="n">_MAX_NEWTON</span> <span class="o">//</span> <span class="mi">4</span><span class="p">)</span>
+            <span class="p">)</span>
+            <span class="n">previous</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+            <span class="n">widen</span> <span class="o">=</span> <span class="o">~</span><span class="n">use_newton</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">found</span>
+            <span class="n">z_new</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span>
+                <span class="n">use_newton</span><span class="p">,</span>
+                <span class="n">newton</span><span class="p">,</span>
+                <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span>
+                    <span class="n">widen</span><span class="p">,</span>
+                    <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">upper</span> <span class="o">-</span> <span class="n">span</span><span class="p">,</span> <span class="n">_LOG_TINY</span><span class="p">),</span>
+                    <span class="n">lower</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">upper</span> <span class="o">-</span> <span class="n">lower</span><span class="p">),</span>
+                <span class="p">),</span>
+            <span class="p">)</span>
+            <span class="n">span</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">widen</span><span class="p">,</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">span</span><span class="p">,</span> <span class="n">span</span><span class="p">)</span>
+            <span class="n">step</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">z_new</span> <span class="o">-</span> <span class="n">z</span><span class="p">)</span>
+            <span class="n">tolerance</span> <span class="o">=</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">_EPS</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">z_new</span><span class="p">))</span>
+            <span class="n">converged</span> <span class="o">|=</span> <span class="p">((</span><span class="n">step</span> <span class="o">&lt;=</span> <span class="n">tolerance</span><span class="p">)</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">widen</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span><span class="n">upper</span> <span class="o">-</span> <span class="n">lower</span> <span class="o">&lt;=</span> <span class="n">tolerance</span><span class="p">)</span>
+            <span class="n">z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">converged</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">z_new</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">converged</span><span class="p">):</span>
+                <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">z</span><span class="p">)</span>
+            <span class="n">value</span><span class="p">,</span> <span class="n">slope</span> <span class="o">=</span> <span class="n">objective</span><span class="p">(</span><span class="n">z</span><span class="p">)</span>
+            <span class="n">converged</span> <span class="o">|=</span> <span class="n">value</span> <span class="o">==</span> <span class="mi">0</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"Asymmetric logistic inverse conditional did not converge"</span><span class="p">)</span>
+
+<div class="viewcode-block" id="AsymmetricLogisticCopula.rvs">
+<a class="viewcode-back" href="../../../gen/pystra.dependence.copula.AsymmetricLogisticCopula.html#pystra.dependence.copula.AsymmetricLogisticCopula.rvs">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">rvs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">seed</span><span class="p">:</span> <span class="n">_RandomSeed</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Sample rows exactly using a local NumPy random generator.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        size : int, default 1</span>
+<span class="sd">            Nonnegative number of observations.</span>
+<span class="sd">        seed : int, sequence of int, SeedSequence, BitGenerator, Generator, optional</span>
+<span class="sd">            Input to ``numpy.random.default_rng``. A supplied generator is reused</span>
+<span class="sd">            and advances; other seeds construct a local generator.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        ndarray, shape (size, 2)</span>
+<span class="sd">            Uniform marginal coordinates with this copula's dependence.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_independent</span><span class="p">:</span>
+            <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">rvs</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="n">seed</span><span class="p">)</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="n">_sample_size</span><span class="p">(</span><span class="n">size</span><span class="p">)</span>
+        <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_alpha</span>
+        <span class="n">angle</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>
+        <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="n">divide</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">):</span>
+            <span class="c1"># alpha * log S, S positive stable with E[exp(-s S)] = exp(-s**alpha).</span>
+            <span class="n">log_stable</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">a</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">a</span> <span class="o">*</span> <span class="n">angle</span><span class="p">))</span>
+                <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">angle</span><span class="p">))</span>
+                <span class="o">+</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">a</span><span class="p">)</span>
+                <span class="o">*</span> <span class="p">(</span>
+                    <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">((</span><span class="mi">1</span> <span class="o">-</span> <span class="n">a</span><span class="p">)</span> <span class="o">*</span> <span class="n">angle</span><span class="p">))</span>
+                    <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">standard_exponential</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+            <span class="c1"># Logarithms of the unit Frechet maxima of the two parts.</span>
+            <span class="n">dependent</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_log_t</span>
+                <span class="o">+</span> <span class="n">log_stable</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span>
+                <span class="o">-</span> <span class="n">a</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">standard_exponential</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="mi">2</span><span class="p">)))</span>
+            <span class="p">)</span>
+            <span class="n">independent</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_log_1mt</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">standard_exponential</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="mi">2</span><span class="p">)))</span>
+        <span class="n">log_frechet</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">dependent</span><span class="p">,</span> <span class="n">independent</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">log_frechet</span><span class="p">)),</span> <span class="n">_TINY</span><span class="p">,</span> <span class="n">_BELOW_ONE</span><span class="p">)</span></div>
 </div>
 
 </pre></div>

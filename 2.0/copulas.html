@@ -561,8 +561,9 @@
                   
   <section id="copulas-and-isoprobabilistic-transformations">
 <span id="chap-copulas"></span><h1>Copulas and isoprobabilistic transformations<a class="headerlink" href="#copulas-and-isoprobabilistic-transformations" title="Link to this heading">#</a></h1>
-<p>For worked examples, see <a class="reference internal" href="notebooks/ex_copulas.html"><span class="doc">Dependence and probability transformations</span></a>; for the derivations,
-see <a class="reference internal" href="theory/transformations.html#theory-copulas"><span class="std std-ref">Copulas as joint distribution specifications</span></a>.</p>
+<p>For worked examples, see <a class="reference internal" href="notebooks/ex_copulas.html"><span class="doc">Dependence and probability transformations</span></a> and, for extreme-value
+dependence, <a class="reference internal" href="notebooks/ex_asymmetric_logistic_copula.html"><span class="doc">Asymmetric logistic copula: extreme-value dependence</span></a>; for the
+derivations, see <a class="reference internal" href="theory/transformations.html#theory-copulas"><span class="std std-ref">Copulas as joint distribution specifications</span></a>.</p>
 <p>A joint distribution has two separate ingredients: marginal distributions
 and a copula describing their dependence. Choosing a transformation for
 reliability analysis does not change that joint distribution. This follows
@@ -600,6 +601,14 @@ does <strong>not</strong> give independence, because all coordinates share a ran
 <li><p><code class="docutils literal notranslate"><span class="pre">FrankCopula(theta)</span></code>: a bivariate non-elliptical example; zero gives
 independence. The initial numerical implementation supports <code class="docutils literal notranslate"><span class="pre">abs(theta)</span>
 <span class="pre">&lt;=</span> <span class="pre">30</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">AsymmetricLogisticCopula(alpha,</span> <span class="pre">t1,</span> <span class="pre">t2)</span></code>: Tawn’s bivariate
+extreme-value copula <a class="reference internal" href="references.html#tawn1988" id="id3"><span>[Tawn1988]</span></a>, with upper tail dependence unless it is
+independent, and no lower tail dependence. <code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">&lt;</span> <span class="pre">alpha</span> <span class="pre">&lt;=</span> <span class="pre">1</span></code> sets the
+strength of dependence and <code class="docutils literal notranslate"><span class="pre">t1</span></code>, <code class="docutils literal notranslate"><span class="pre">t2</span></code> in <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code> its asymmetry;
+exchanging the variables is the same as exchanging <code class="docutils literal notranslate"><span class="pre">t1</span></code> and <code class="docutils literal notranslate"><span class="pre">t2</span></code>.
+<code class="docutils literal notranslate"><span class="pre">alpha=1</span></code>, <code class="docutils literal notranslate"><span class="pre">t1=0</span></code> or <code class="docutils literal notranslate"><span class="pre">t2=0</span></code> gives independence, whatever the other
+parameters, and <code class="docutils literal notranslate"><span class="pre">t1=t2=1</span></code> the logistic (Gumbel) copula. The properties
+<code class="docutils literal notranslate"><span class="pre">kendall_tau</span></code> and <code class="docutils literal notranslate"><span class="pre">upper_tail_dependence</span></code> summarize the dependence.</p></li>
 </ul>
 <p>Gaussian and Student-t matrices must be symmetric and positive definite.
 They can also be constructed using <code class="docutils literal notranslate"><span class="pre">from_kendall_tau(tau,</span> <span class="pre">...)</span></code>, with
@@ -633,13 +642,14 @@ every supported copula. Returned coordinate arrays retain original variable
 indices: <code class="docutils literal notranslate"><span class="pre">u[order[k]]</span></code> is the k-th conditional innovation. Every component
 of a system must use the same order.</p>
 <p>With default analysis options, an explicit Gaussian copula uses Nataf;
-Student-t and Frank use Rosenblatt. Existing models without an explicit
-copula retain their previous Gaussian Nataf behavior.</p>
+Student-t, Frank and asymmetric logistic copulas use Rosenblatt. Existing
+models without an explicit copula retain their previous Gaussian Nataf
+behavior.</p>
 <p><code class="docutils literal notranslate"><span class="pre">FORMOptions(transform=&quot;nataf&quot;)</span></code> selects generalized Nataf for an elliptical
 copula. <code class="docutils literal notranslate"><span class="pre">&quot;cholesky&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;svd&quot;</span></code> select Nataf factorizations explicitly;
-these choices are unavailable for Frank. Conditioning order applies only to
-Rosenblatt. Gaussian Nataf with Cholesky factorization equals Rosenblatt in
-the same order. Different Gaussian orders are related by an orthogonal
+these choices are unavailable for non-elliptical copulas. Conditioning order
+applies only to Rosenblatt. Gaussian Nataf with Cholesky factorization equals
+Rosenblatt in the same order. Different Gaussian orders are related by an orthogonal
 change of normal coordinates, so the optimum FORM probability is invariant.
 For non-Gaussian copulas, changing Rosenblatt order can change the FORM
 approximation, although it cannot change the exact failure probability.</p>
@@ -654,8 +664,8 @@ approximation, although it cannot change the exact failure probability.</p>
 one point or rows of points. Copula-level <code class="docutils literal notranslate"><span class="pre">rosenblatt</span></code> and
 <code class="docutils literal notranslate"><span class="pre">inverse_rosenblatt</span></code> operate on <strong>uniform</strong> coordinates, whereas the joint
 transformation uses normal coordinates. Elliptical transformation Jacobians
-are analytic; Frank uses central differences of the inverse transformation,
-without extra limit-state evaluations.</p>
+are analytic; non-elliptical copulas use central differences of the inverse
+transformation, without extra limit-state evaluations.</p>
 </section>
 <section id="generalized-nataf-is-not-always-normal">
 <h2>Generalized Nataf is not always normal<a class="headerlink" href="#generalized-nataf-is-not-always-normal" title="Link to this heading">#</a></h2>
@@ -689,6 +699,35 @@ event <span class="math notranslate nohighlight">\(8X_1+2X_2-1\leq0\)</span>. Wi
 orders reproduce FORM probabilities approximately 0.107 and 0.122; direct
 integration gives approximately 0.1038. With Gaussian latent correlation
 0.5, both orders and Cholesky Nataf give approximately 0.09758.</p>
+<p>The asymmetric logistic tests check identities that hold exactly (margins,
+Fréchet bounds, max-stability, the diagonal, exchange of the variables, the
+independence and logistic cases), hand-computed values, and values from
+<code class="docutils literal notranslate"><span class="pre">scripts/generate_asymmetric_logistic_reference.py</span></code>, which differentiates the
+closed-form CDF in mpmath at two working precisions. The exact sampler is
+checked against the Kendall distribution of extreme-value copulas
+<a class="reference internal" href="references.html#ghoudi1998" id="id4"><span>[Ghoudi1998]</span></a> and against the Rosenblatt map. FORM in both orders is compared
+with an exact one-dimensional integral and Crude Monte Carlo: for Gumbel loads
+with means 10 and 8, standard deviations 2 and 3, <code class="docutils literal notranslate"><span class="pre">alpha=0.5</span></code>, <code class="docutils literal notranslate"><span class="pre">t1=0.8</span></code>,
+<code class="docutils literal notranslate"><span class="pre">t2=0.4</span></code> and failure event <span class="math notranslate nohighlight">\(X_1+X_2&gt;34\)</span>, the exact probability is
+<span class="math notranslate nohighlight">\(4.74\times10^{-3}\)</span>, and the two orders give
+<span class="math notranslate nohighlight">\(4.65\times10^{-3}\)</span> and <span class="math notranslate nohighlight">\(6.69\times10^{-3}\)</span>.</p>
+<p>Conditional probabilities of this copula are evaluated in uniform
+coordinates, where doubles near one are <span class="math notranslate nohighlight">\(1.1\times10^{-16}\)</span> apart (see
+<a class="reference internal" href="theory/transformations.html#very-small-probabilities"><span class="std std-ref">Very small probabilities</span></a>). The coordinate that runs out of resolution
+first is the marginal probability <span class="math notranslate nohighlight">\(v\)</span> of the conditioned variable, the
+second in <code class="docutils literal notranslate"><span class="pre">rosenblatt_order</span></code>, and it lies further into its tail than the
+design point suggests: with upper tail dependence, a point deep in the joint
+upper tail needs <span class="math notranslate nohighlight">\(1-v\)</span> much smaller than <span class="math notranslate nohighlight">\(1-u\)</span>. In the example
+above, a design point at <span class="math notranslate nohighlight">\((4.95, 4.95)\)</span>, <span class="math notranslate nohighlight">\(\beta=7\)</span>, needs
+<span class="math notranslate nohighlight">\(1-v\)</span> below <span class="math notranslate nohighlight">\(10^{-9}\)</span>, a normal score of 6.0 to 6.2 for the
+conditioned variable. One double step in <span class="math notranslate nohighlight">\(v\)</span> then moves the conditional
+normal coordinate by up to <span class="math notranslate nohighlight">\(2\times10^{-7}\)</span>. At a normal score of 6.5
+it moves it by about <span class="math notranslate nohighlight">\(2\times10^{-6}\)</span>, which is no longer small against
+the central-difference step of about <span class="math notranslate nohighlight">\(4\times10^{-5}\)</span> that FORM uses
+for the Jacobian. Stronger dependence pushes the conditioned variable further
+out still. Check FORM results whose design point has an upper-tail
+coordinate beyond about 5 against direct sampling with <code class="docutils literal notranslate"><span class="pre">rvs</span></code>, which does
+not pass through the conditional.</p>
 <section id="system-reliability-and-conditioning-order">
 <h3>System reliability and conditioning order<a class="headerlink" href="#system-reliability-and-conditioning-order" title="Link to this heading">#</a></h3>
 <p>Meinen and Steenbergen (2025), <a class="reference external" href="https://doi.org/10.1016/j.strusafe.2024.102521">Application of the Rosenblatt transformation
@@ -702,8 +741,8 @@ Meinen and Steenbergen and develops their example with transformation plots,
 shared-event and independent-copy systems, coordinate alignment, integration
 and direct simulation. <code class="docutils literal notranslate"><span class="pre">tests/test_rosenblatt_system_order.py</span></code> preserves the
 shared-order results as regressions:</p>
-<div class="pst-scrollable-table-container"><table class="table" id="id3">
-<caption><span class="caption-text">Fully dependent identical components: system failure probability</span><a class="headerlink" href="#id3" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id5">
+<caption><span class="caption-text">Fully dependent identical components: system failure probability</span><a class="headerlink" href="#id5" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Copula</p></th>
 <th class="head"><p>Canonical Rosenblatt / FORM</p></th>
