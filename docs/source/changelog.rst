@@ -5,6 +5,19 @@ All notable changes to PySTRA are documented here.
 
 The format follows `Keep a Changelog <https://keepachangelog.com/>`_.
 
+2.1.0 (unreleased)
+------------------
+
+Added
+~~~~~
+- ``AsymmetricLogisticCopula(alpha, t1, t2)``: Tawn's (1988) bivariate
+  asymmetric logistic extreme-value copula, for upper tail dependence that
+  may differ between the two variables. It is used through the Rosenblatt
+  transformation in either conditioning order, has an exact sampler, and
+  exposes ``kendall_tau`` and ``upper_tail_dependence``. Includes mpmath
+  reference values and an executed tutorial comparing it with Gaussian,
+  Student-t and Gumbel copulas. Akbar Rizqiansyah's contribution (PR #102).
+
 2.0.0 (unreleased)
 ------------------
 
