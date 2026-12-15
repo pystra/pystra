@@ -110,17 +110,19 @@ html_theme_options = {
         },
     ],
     "use_edit_page_button": True,
-    # Shown on the 2.0 pages published under /2.0/ beside the 1.x site
-    "announcement": (
-        "These pages document PySTRA 2.0. "
-        'The 1.x documentation is at <a href="https://pystra.github.io/pystra/">'
-        "pystra.github.io/pystra</a>."
-    ),
+    # Every 2.x page links to the other major versions. switcher.json is
+    # deployed at the site root from docs/source/_static.
+    "navbar_end": ["version-switcher", "theme-switcher", "navbar-icon-links"],
+    "switcher": {
+        "json_url": "https://pystra.github.io/pystra/_static/switcher.json",
+        "version_match": f"{ver.split('.')[0]}.x",
+    },
+    "check_switcher": False,
 }
 html_context = {
     "github_user": "pystra",
     "github_repo": "pystra",
-    "github_version": "v2.0",
+    "github_version": "main",
     "doc_path": "docs/source/",
 }
 

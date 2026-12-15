@@ -46,7 +46,7 @@ def _prepare_notebooks(app, env, docnames):
             f"PySTRA {app.config.release}: {path.stem}\n\n"
             "Install the matching development branch in your Python environment:\n\n"
             f'  python -m pip install "pystra{extra} @ '
-            'git+https://github.com/pystra/pystra.git@v2.0"\n'
+            'git+https://github.com/pystra/pystra.git@main"\n'
             f"  python -m pip install {' '.join(['jupyterlab', *packages])}\n\n"
             "The branch changes during development; record the installed commit for\n"
             "a reproducible study. Extract this entire bundle to one directory,\n"
@@ -55,7 +55,7 @@ def _prepare_notebooks(app, env, docnames):
             f"Optional dependencies: {', '.join([dependencies, *packages])}. "
             "Included helpers: "
             f"{', '.join(helpers) or 'none'}.\n"
-            "Source: https://github.com/pystra/pystra/tree/v2.0/docs/source/notebooks\n"
+            "Source: https://github.com/pystra/pystra/tree/main/docs/source/notebooks\n"
             "Method sources and benchmark assumptions are cited in the notebook.\n"
         ).encode()
         content = BytesIO()

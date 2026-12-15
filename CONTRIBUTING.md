@@ -5,9 +5,9 @@ tools for code calibration and structural assessment. Contributions should
 make those methods easier to understand, verify, and use. General UQ features
 need a specific structural reliability use case to fit the project.
 
-This guide establishes the conventions for v2 onward. During the migration,
-target `v2.0` for breaking changes and follow the
-[migration plan](https://github.com/pystra/pystra/blob/v2.0/docs/v2.0-migration-plan.md). Existing code still contains
+This guide establishes the conventions for v2 onward. Target `main`; fixes
+for the 1.x line go to `v1.x`. The
+[migration plan](https://github.com/pystra/pystra/blob/main/docs/v2.0-migration-plan.md) records how 2.0 was reached. Existing code still contains
 legacy APIs: their presence is not a style precedent. Implement the agreed
 stage without introducing a second competing API. Changes intended for the
 stable line retain its compatibility requirements.
@@ -171,7 +171,7 @@ code designs, reliability evaluation, and comparison against targets. Keep
 probability models separate from factor sets. The specialized inverse workflow
 uses the separate `solve_designs`, `derive_factors`, `select_factors`,
 `design_with_factors` and `verify_designs` operations documented in the
-[migration guide](https://github.com/pystra/pystra/blob/v2.0/docs/source/migrating.rst); do not force all code studies through it.
+[migration guide](https://github.com/pystra/pystra/blob/main/docs/source/migrating.rst); do not force all code studies through it.
 Preserve governing-case information and numerical diagnostics. A convenience
 runner composes operations; it does not duplicate them.
 
@@ -207,7 +207,7 @@ virtual environment. Use Python 3.13 for the documentation/formatting tools;
 the runtime test matrix covers Python 3.12 and 3.13:
 
 For a new conda environment, install Python and Pandoc first. Run the package
-commands from your checkout of `v2.0` (or a feature branch based on it):
+commands from your checkout of `main` (or a feature branch based on it):
 
 ```sh
 conda create -n pystra2.0 python=3.13 pandoc
@@ -297,6 +297,6 @@ stochastic methods. Run optional active-learning checks with `.[test,al]`.
 
 ## Extension recipes
 
-The [distribution recipe](https://github.com/pystra/pystra/blob/v2.0/docs/source/development/distributions.rst)
+The [distribution recipe](https://github.com/pystra/pystra/blob/main/docs/source/development/distributions.rst)
 covers distribution construction and sensitivity hooks. The conventions above
 apply to all contributions.
