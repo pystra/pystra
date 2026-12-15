@@ -1,7 +1,13 @@
 References
 ==========
 
+.. _ref-lebrun-dutfoy-2009a:
+.. _/references.rst#ref-lebrun-dutfoy-2009a:
+
 .. [LebrunDutfoy2009a] Lebrun, R. and Dutfoy, A. (2009). "A generalization of the Nataf transformation to distributions with elliptical copula". Probabilistic Engineering Mechanics, 24, 172–178. `doi:10.1016/j.probengmech.2008.05.001 <https://doi.org/10.1016/j.probengmech.2008.05.001>`_.
+
+.. _ref-lebrun-dutfoy-2009b:
+.. _/references.rst#ref-lebrun-dutfoy-2009b:
 
 .. [LebrunDutfoy2009b] Lebrun, R. and Dutfoy, A. (2009). "Do Rosenblatt and Nataf isoprobabilistic transformations really differ?" Probabilistic Engineering Mechanics, 24, 577–584. `doi:10.1016/j.probengmech.2009.04.006 <https://doi.org/10.1016/j.probengmech.2009.04.006>`_.
 
@@ -118,6 +124,9 @@ References
 .. [Pickands1981] Pickands, J. (1981). "Multivariate extreme value distributions". Bulletin of the International Statistical Institute, 49, 859–878.
 
 .. [Stephenson2003] Stephenson, A. (2003). "Simulating multivariate extreme value distributions of logistic type". Extremes, 6(1), 49–59. `doi:10.1023/A:1026277229992 <https://doi.org/10.1023/A:1026277229992>`_.
+
+.. _ref-tawn-1988:
+.. _/references.rst#ref-tawn-1988:
 
 .. [Tawn1988] Tawn, J. A. (1988). "Bivariate extreme value theory: models and estimation". Biometrika, 75(3), 397–415. `doi:10.1093/biomet/75.3.397 <https://doi.org/10.1093/biomet/75.3.397>`_.
 
