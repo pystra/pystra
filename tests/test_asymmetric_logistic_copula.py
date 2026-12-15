@@ -190,11 +190,14 @@ def test_inverse_conditional_in_normal_scores(parameters, order):
     scores = np.array([(a, b) for a in z for b in z])
     dependent = cop.inverse_rosenblatt(norm.cdf(scores), order)
     error = np.abs(norm.ppf(cop.rosenblatt(dependent, order)) - scores).max(axis=1)
-    # Doubles near 1 are 1.1e-16 apart, which limits the upper tail (above
-    # about 4 in normal scores) rather than the solver.
-    upper_tail = norm.ppf(dependent).max(axis=1) > 4
-    assert np.all(error[~upper_tail] <= 1e-8)
-    assert np.all(error[upper_tail] <= 5e-6)
+    # Storing the solved coordinate rounds it to a neighbouring double. That
+    # moves its conditional probability by the copula density times the
+    # spacing of doubles, and its normal score by that over the normal density.
+    # In the upper corner, where doubles near 1 are 1.1e-16 apart, this limits
+    # the error rather than the solver, and differs between CPUs.
+    j = order[1]
+    rounding = np.spacing(dependent[:, j]) * cop.pdf(dependent) / norm.pdf(scores[:, j])
+    assert np.all(error <= 1e-8 + 4 * rounding)
 
 
 @pytest.mark.parametrize("parameters", PARAMETERS)
