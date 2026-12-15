@@ -367,7 +367,12 @@ Two limits remain. A bounded support cannot place :math:`x` closer to its
 bound than one unit in the last place, so a bounded tail loses resolution
 before its probability does. The conditional distributions of non-elliptical
 copulas, such as Frank and asymmetric logistic, are still evaluated in
-probability space.
+probability space, so they are limited by the spacing of doubles near one:
+about :math:`7\times10^{-11}` in a normal coordinate at 5 and
+:math:`10^{-5}` at 7. The limiting coordinate is the conditioned variable's
+marginal probability, which with upper tail dependence lies further out than
+the design point; :doc:`/copulas` quantifies this for the asymmetric logistic
+copula.
 :doc:`/guides/high_reliability` shows these properties in use.
 
 **Use this method:** :doc:`/copulas` · :doc:`/notebooks/ex_copulas` · :doc:`/api/probability`

@@ -105,6 +105,24 @@ References
 
 .. [Rosenblatt1952] Rosenblatt, Murray (1952). "Remarks on a Multivariate Transformation". In: The Annals of Mathematical Statistics Vol 23.No 3, pp. 470–472.
 
+.. [Ghoudi1998] Ghoudi, K., Khoudraji, A. and Rivest, L.-P. (1998). "Propriétés statistiques des copules de valeurs extrêmes bidimensionnelles". Canadian Journal of Statistics, 26(1), 187–197. `doi:10.2307/3315683 <https://doi.org/10.2307/3315683>`_.
+
+.. [GudendorfSegers2010] Gudendorf, G. and Segers, J. (2010). "Extreme-value copulas". In: Jaworski, P., Durante, F., Härdle, W. K. and Rychlik, T. (eds.), Copula Theory and Its Applications, Lecture Notes in Statistics 198, pp. 127–145. Springer. `doi:10.1007/978-3-642-12465-5_6 <https://doi.org/10.1007/978-3-642-12465-5_6>`_.
+
+.. [Gumbel1960] Gumbel, E. J. (1960). "Distributions des valeurs extrêmes en plusieurs dimensions". Publications de l'Institut de Statistique de l'Université de Paris, 9, 171–173.
+
+.. [Hougaard1986] Hougaard, P. (1986). "A class of multivariate failure time distributions". Biometrika, 73(3), 671–678. `doi:10.1093/biomet/73.3.671 <https://doi.org/10.1093/biomet/73.3.671>`_.
+
+.. [Kanter1975] Kanter, M. (1975). "Stable densities under change of scale and total variation inequalities". The Annals of Probability, 3(4), 697–707. `doi:10.1214/aop/1176996309 <https://doi.org/10.1214/aop/1176996309>`_.
+
+.. [Pickands1981] Pickands, J. (1981). "Multivariate extreme value distributions". Bulletin of the International Statistical Institute, 49, 859–878.
+
+.. [Stephenson2003] Stephenson, A. (2003). "Simulating multivariate extreme value distributions of logistic type". Extremes, 6(1), 49–59. `doi:10.1023/A:1026277229992 <https://doi.org/10.1023/A:1026277229992>`_.
+
+.. [Tawn1988] Tawn, J. A. (1988). "Bivariate extreme value theory: models and estimation". Biometrika, 75(3), 397–415. `doi:10.1093/biomet/75.3.397 <https://doi.org/10.1093/biomet/75.3.397>`_.
+
+.. [Tawn1990] Tawn, J. A. (1990). "Modelling multivariate extreme value distributions". Biometrika, 77(2), 245–253. `doi:10.1093/biomet/77.2.245 <https://doi.org/10.1093/biomet/77.2.245>`_.
+
 .. [AuBeck2001] Au, S. K., & Beck, J. L. (2001). Estimation of small failure probabilities in high dimensions by subset simulation. Probabilistic Engineering Mechanics, 16(4), 263–277.
 
 .. [Koutsourelakis2004] Koutsourelakis, P. S., Pradlwarter, H. J., & Schuëller, G. I. (2004). Reliability of structures in high dimensions, Part I: algorithms and applications. Probabilistic Engineering Mechanics, 19(4), 409–417.
@@ -157,21 +175,3 @@ References
    citing
 
 .. [Maechler2012] Mächler, M. (2012). Accurately computing log(1 − exp(−|a|)), assessed by the Rmpfr package. Vignette of the R package Rmpfr. `CRAN <https://cran.r-project.org/web/packages/Rmpfr/vignettes/log1mexp-note.pdf>`_.
-
-.. [Tawn1988] Tawn, J. A. (1988). "Bivariate extreme value theory: models and estimation". Biometrika, 75(3), 397–415. `doi:10.1093/biomet/75.3.397 <https://doi.org/10.1093/biomet/75.3.397>`_.
-
-.. [Tawn1990] Tawn, J. A. (1990). "Modelling multivariate extreme value distributions". Biometrika, 77(2), 245–253. `doi:10.1093/biomet/77.2.245 <https://doi.org/10.1093/biomet/77.2.245>`_.
-
-.. [Gumbel1960] Gumbel, E. J. (1960). "Distributions des valeurs extrêmes en plusieurs dimensions". Publications de l'Institut de Statistique de l'Université de Paris, 9, 171–173.
-
-.. [Hougaard1986] Hougaard, P. (1986). "A class of multivariate failure time distributions". Biometrika, 73(3), 671–678. `doi:10.1093/biomet/73.3.671 <https://doi.org/10.1093/biomet/73.3.671>`_.
-
-.. [Pickands1981] Pickands, J. (1981). "Multivariate extreme value distributions". Bulletin of the International Statistical Institute, 49, 859–878.
-
-.. [GudendorfSegers2010] Gudendorf, G. and Segers, J. (2010). "Extreme-value copulas". In: Jaworski, P., Durante, F., Härdle, W. K. and Rychlik, T. (eds.), Copula Theory and Its Applications, Lecture Notes in Statistics 198, pp. 127–145. Springer. `doi:10.1007/978-3-642-12465-5_6 <https://doi.org/10.1007/978-3-642-12465-5_6>`_.
-
-.. [Ghoudi1998] Ghoudi, K., Khoudraji, A. and Rivest, L.-P. (1998). "Propriétés statistiques des copules de valeurs extrêmes bidimensionnelles". Canadian Journal of Statistics, 26(1), 187–197. `doi:10.2307/3315683 <https://doi.org/10.2307/3315683>`_.
-
-.. [Stephenson2003] Stephenson, A. (2003). "Simulating multivariate extreme value distributions of logistic type". Extremes, 6(1), 49–59. `doi:10.1023/A:1026277229992 <https://doi.org/10.1023/A:1026277229992>`_.
-
-.. [Kanter1975] Kanter, M. (1975). "Stable densities under change of scale and total variation inequalities". The Annals of Probability, 3(4), 697–707. `doi:10.1214/aop/1176996309 <https://doi.org/10.1214/aop/1176996309>`_.

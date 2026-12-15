@@ -93,14 +93,15 @@ indices: ``u[order[k]]`` is the k-th conditional innovation. Every component
 of a system must use the same order.
 
 With default analysis options, an explicit Gaussian copula uses Nataf;
-Student-t, Frank and asymmetric logistic copulas use Rosenblatt. Existing models without an explicit
-copula retain their previous Gaussian Nataf behavior.
+Student-t, Frank and asymmetric logistic copulas use Rosenblatt. Existing
+models without an explicit copula retain their previous Gaussian Nataf
+behavior.
 
 ``FORMOptions(transform="nataf")`` selects generalized Nataf for an elliptical
 copula. ``"cholesky"`` and ``"svd"`` select Nataf factorizations explicitly;
-these choices are unavailable for non-elliptical copulas. Conditioning order applies only to
-Rosenblatt. Gaussian Nataf with Cholesky factorization equals Rosenblatt in
-the same order. Different Gaussian orders are related by an orthogonal
+these choices are unavailable for non-elliptical copulas. Conditioning order
+applies only to Rosenblatt. Gaussian Nataf with Cholesky factorization equals
+Rosenblatt in the same order. Different Gaussian orders are related by an orthogonal
 change of normal coordinates, so the optimum FORM probability is invariant.
 For non-Gaussian copulas, changing Rosenblatt order can change the FORM
 approximation, although it cannot change the exact failure probability.
@@ -176,11 +177,22 @@ with means 10 and 8, standard deviations 2 and 3, ``alpha=0.5``, ``t1=0.8``,
 :math:`4.65\times10^{-3}` and :math:`6.69\times10^{-3}`.
 
 Conditional probabilities of this copula are evaluated in uniform
-coordinates. Doubles near one are :math:`1.1\times10^{-16}` apart, so in the
-joint upper tail, where the conditioned coordinate needs :math:`1-v` much
-smaller than :math:`1-u`, a normal coordinate loses resolution from about 5
-(see :ref:`very-small-probabilities`). Check FORM results whose design point
-has an upper-tail coordinate beyond about 5.
+coordinates, where doubles near one are :math:`1.1\times10^{-16}` apart (see
+:ref:`very-small-probabilities`). The coordinate that runs out of resolution
+first is the marginal probability :math:`v` of the conditioned variable, the
+second in ``rosenblatt_order``, and it lies further into its tail than the
+design point suggests: with upper tail dependence, a point deep in the joint
+upper tail needs :math:`1-v` much smaller than :math:`1-u`. In the example
+above, a design point at :math:`(4.95, 4.95)`, :math:`\beta=7`, needs
+:math:`1-v` below :math:`10^{-9}`, a normal score of 6.0 to 6.2 for the
+conditioned variable. One double step in :math:`v` then moves the conditional
+normal coordinate by up to :math:`2\times10^{-7}`. At a normal score of 6.5
+it moves it by about :math:`2\times10^{-6}`, which is no longer small against
+the central-difference step of about :math:`4\times10^{-5}` that FORM uses
+for the Jacobian. Stronger dependence pushes the conditioned variable further
+out still. Check FORM results whose design point has an upper-tail
+coordinate beyond about 5 against direct sampling with ``rvs``, which does
+not pass through the conditional.
 
 System reliability and conditioning order
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
