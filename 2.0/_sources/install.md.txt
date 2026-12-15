@@ -55,7 +55,7 @@ Install from source
 To use the latest development version, clone the repository and install it in
 editable mode, with the extras you need::
 
-    git clone --branch v2.0 https://github.com/pystra/pystra.git
+    git clone https://github.com/pystra/pystra.git
     cd pystra
     python -m pip install -e ".[al]"
 
@@ -63,7 +63,7 @@ Using PySTRA 1.x
 ----------------
 
 To keep the 1.x API, install a 1.x release and follow the
-`1.x documentation <https://pystra.github.io/pystra/>`_::
+`1.x documentation <https://pystra.github.io/pystra/1.x/>`_::
 
     python -m pip install "pystra<2"
 

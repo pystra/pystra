@@ -10,7 +10,7 @@ the assumptions and diagnostics behind the result.
 
 These pages describe **PySTRA** |release|. Follow :doc:`install` to install
 it. :doc:`whatsnew` summarizes the release, and :doc:`migrating` shows how to
-update 1.x code; the `1.x documentation <https://pystra.github.io/pystra/>`_
+update 1.x code; the `1.x documentation <https://pystra.github.io/pystra/1.x/>`_
 remains available.
 
 .. container:: workflow-grid
