@@ -1,23 +1,23 @@
 .. _chap_system:
 
-******************
-System Reliability
-******************
+System reliability
+==================
 
-Pystra separates the system failure event from its probability calculation.
-The ``pystra.system`` topology classes compose component limit states for
-simulation. ``SystemFORM`` estimates series and parallel probabilities from
-separate component FORM analyses in one shared standard-normal space.
+PySTRA separates the system failure event from its probability calculation.
+The ``pystra.systems`` topology classes compose component limit states for
+simulation. ``SystemFORM`` estimates the probability of any of these
+topologies from separate component FORM analyses in one shared standard normal
+space.
 
 Do not use ordinary FORM or SORM on the combined min/max function as a general
 system reliability method. One tangent plane can miss other failure regions,
 and ties can give misleading or zero finite-difference gradients.
 
-The sign convention is the usual Pystra convention: positive values are safe
+The sign convention is the usual PySTRA convention: positive values are safe
 and negative values indicate failure.
 
-Series and Parallel Systems
-===========================
+Series and parallel systems
+---------------------------
 
 A series system fails when any child component or subsystem fails.  Its
 equivalent limit-state value is therefore
@@ -39,7 +39,7 @@ system benchmarks such as the :ref:`four-branch series example
 <ref-schueremans-2005>`.
 
 Original-system Monte Carlo
-===========================
+---------------------------
 
 .. code-block:: python
 
@@ -62,24 +62,18 @@ Original-system Monte Carlo
    limit_state = system.as_limit_state()
 
    model = ra.StochasticModel()
-   model.addVariable(ra.Normal("R", 10.0, 1.0))
-   model.addVariable(ra.Normal("V", 12.0, 1.0))
-   model.addVariable(ra.Normal("S", 4.0, 1.0))
-   model.addVariable(ra.Normal("A", 1.0, 0.5))
-   model.addVariable(ra.Normal("B", 1.0, 0.5))
+   model.add_variable(ra.Normal("R", 10.0, 1.0))
+   model.add_variable(ra.Normal("V", 12.0, 1.0))
+   model.add_variable(ra.Normal("S", 4.0, 1.0))
+   model.add_variable(ra.Normal("A", 1.0, 0.5))
+   model.add_variable(ra.Normal("B", 1.0, 0.5))
 
    import numpy as np
 
-   options = ra.AnalysisOptions()
-   options.setSamples(100_000)  # maximum budget; may stop at target CoV
-   options.setPrintOutput(False)
-   np.random.seed(2026)
-   mc = ra.CrudeMonteCarlo(
-       stochastic_model=model, limit_state=limit_state,
-       analysis_options=options,
-   )
-   mc.run()
-   print(mc.getFailure(), mc.cov_q_bar[mc.k - 1], mc.k)
+   # 100 000 samples is the maximum budget; the run may stop at the target CoV
+   options = ra.SimulationOptions(n_samples=100_000)
+   result = ra.CrudeMonteCarlo(model, limit_state, options=options, rng=2026).run()
+   print(result.failure_probability, result.coefficient_of_variation, result.n_samples)
 
 Monte Carlo evaluates the original nonlinear failure event, including mixed
 and cut/tie-set topologies. The reported CoV describes sampling uncertainty.
@@ -92,84 +86,121 @@ model variables are filtered at the component boundary, which keeps small
 component functions reusable inside larger systems.
 
 Component-based system FORM
-===========================
+---------------------------
 
 .. code-block:: python
 
    from scipy.stats import norm
 
    model = ra.StochasticModel()
-   model.addVariable(ra.Normal("X", 0.0, 1.0))
-   model.addVariable(ra.Normal("Y", 0.0, 1.0))
+   model.add_variable(ra.Normal("X", 0.0, 1.0))
+   model.add_variable(ra.Normal("Y", 0.0, 1.0))
    components = [
        ra.Component("a", lambda X: 3.0 - X),
        ra.Component("b", lambda Y: 3.0 - Y),
    ]
-   analysis = ra.SystemFORM(ra.SeriesSystem(components), model)
-   analysis.run()
-   print(analysis.getFailure())  # approximately 0.002697974
-   print(analysis.getBeta())     # equivalent system index
-   print(analysis.bounds)        # Ditlevsen bounds on the linearized event
-   print(analysis.correlation)   # correlations of normal scores
-   print(analysis.component_results["a"].getDesignPoint())
+   analysis = ra.SystemFORM(model, ra.SeriesSystem(components))
+   analysis_result = analysis.run()
+   print(analysis_result.failure_probability)  # approximately 0.002697974
+   print(analysis_result.beta)     # equivalent system index
+   print(analysis_result.bounds)        # Ditlevsen bounds on the linearized event
+   print(analysis_result.correlation)   # correlations of normal scores
+   print(analysis_result.component_results["a"].design_point_u)
 
    p = norm.sf(3.0)
-   assert abs(analysis.getFailure() - (2*p - p*p)) < 1e-10
+   assert abs(analysis_result.failure_probability - (2*p - p*p)) < 1e-10
 
 Use ``ParallelSystem(components)`` for joint failure; the exact result in this
-example is ``p*p``. Homogeneous nesting is flattened and shared component
-objects are analysed once. Component names must be unique. Mixed topology,
-k-of-n and cut/tie-set inputs are currently rejected by ``SystemFORM``; use
-original-system simulation for these events.
+example is ``p*p``. Shared component objects are analyzed once, and component
+names must be unique.
+
+Nested, k-of-n, cut-set and tie-set systems are accepted as well: the topology
+is reduced to its minimal cut sets over the components. Two kinds of input
+are rejected, and need original-system simulation. One is a system that is too
+large: it has more than 4096 minimal cut sets, reducing it to them examines
+more than 65536 candidate sets, or its evaluation needs more than 4096 joint
+normal integrals. The other is a user-defined ``System`` subclass, whose event
+logic ``SystemFORM`` cannot know.
 
 For each component, FORM finds a tangent failure half-space in the same
-independent standard-normal coordinates:
+independent standard normal coordinates:
 
 .. math::
 
    F_i \approx \{\alpha_i^T U > \beta_i\},
    \qquad R_{ij}=\alpha_i^T\alpha_j.
 
-This includes dependence caused by shared variables and the Nataf input
-correlation model. ``correlation`` is the correlation of the linearized normal
+This includes dependence caused by shared variables and the input copula.
+``correlation`` is the correlation of the linearized normal
 scores, not of the physical variables or binary failure indicators. All
 components retain the full model variable order. DDM functions must return
 gradients in that full order, including zeros for unused variables.
 
-``component_results`` retains the individual ``Form`` objects, including
-``converged``, ``e1`` and ``e2`` diagnostics. A failed component analysis raises
-an error and leaves the system result invalid. Ordinary ``Form`` now warns
-when it exhausts its iterations, and marks ``results_valid`` false.
+The record's ``component_results`` holds each component's ``FORMResult``,
+including its convergence status and residuals. A failed component analysis
+raises ``AnalysisError``, or with ``on_failure="return"`` gives a record without
+a system probability. Ordinary ``FORM`` likewise raises when it exhausts its
+iterations, or warns and returns its unconverged record.
 
-Series probabilities are integrated as disjoint first-failure events, avoiding
-subtraction of an almost-unit survival probability. Parallel probabilities
-use the joint normal failure event. Singular component correlation matrices
-are supported. ``maxpts``, ``abseps`` and ``releps`` control integration effort
-and requested tolerances; they do not certify numerical accuracy in rare
+The system probability is a sum over mutually exclusive events. The cut sets
+are taken in order of decreasing probability. Each contributes the event that
+it has fully failed while no earlier cut set has, split into terms in which
+some components fail and others are safe. Each term is one multivariate normal
+integral. For a series system the terms are the first-failure events, which
+avoids subtracting an almost-unit survival probability. A parallel system is a
+single joint failure event. :doc:`theory/systems` gives the decomposition.
+
+Singular component correlation matrices are supported, but integrate less
+accurately. With more components than random variables, expect a relative
+accuracy of about ``1e-4`` at the default ``maxpts``, whatever ``releps``
+requests. ``maxpts``, ``abseps`` and ``releps`` control integration effort and
+requested tolerances; they do not certify numerical accuracy in rare
 multivariate tails. Bivariate integration uses relative-tolerance quadrature.
 Check sensitivity to tighter tolerances for demanding problems.
 
-Series results include Ditlevsen bounds and ``intersections``. Parallel results
-include the marginal/Frechet bounds. These bounds apply to the linearized
-events, with numerically evaluated probabilities. They are not guaranteed
+An integral can return exactly zero for an event that is empty or too rare to
+resolve. A component failing while a weaker, almost fully correlated one stays
+safe is such an event; so is the joint failure of two almost opposed
+components. The zero is accepted when the event is bounded within
+the integration tolerance of the system probability, by the pairwise
+probabilities of its components or by the normal tail beyond its distance from
+the origin. Otherwise the analysis fails with an unresolved zero; loosen
+``releps`` or use original-system simulation. This is most likely with more
+components than random variables, where rare events bounded by several
+failure planes are often not resolved. Because the integration is randomized,
+such a system can fail in one run and pass in the next.
+
+Series results include Ditlevsen bounds from the component and pairwise
+probabilities. A single cut set, such as a parallel system, has the
+marginal/Frechet bounds. Other topologies have Ditlevsen bounds on the union
+of the cut-set events, from integrated cut-set probabilities and their pairwise
+intersections. Those bounds carry integration error, and the analysis fails
+only if the probability lies outside them by more than ``1e-3`` in relative
+terms. Every result includes ``intersections``, the pairwise component
+probabilities.
+
+All of these bounds apply to the linearized events, with numerically
+evaluated probabilities. They are not guaranteed
 bounds on the original nonlinear system. Component FORM may also find a local
-design point; convergence alone does not establish global accuracy.
+design point; convergence alone does not establish global accuracy. The optional
+:ref:`Strong Maximum Test <chap_strong_maximum>` can check each component
+for competing regions on an enlarged sphere.
 
 The method is exact up to integration error for affine limit states in
-standard-normal space. For nonlinear components, compare with original-system
+standard normal space. For nonlinear components, compare with original-system
 simulation. The four-branch notebook illustrates the difference between the
 first-order approximation and the nonlinear event probability.
 
-Event Topologies
-================
+Event topologies
+----------------
 
 Structural systems are often specified as event logic once the engineer has
-identified the relevant component limit states.  Pystra provides three small
+identified the relevant component limit states.  PySTRA provides three small
 helpers for that layer:
 
-``KofNSystem``
-   fails when at least ``k`` children fail.  ``KofNSystem(children, k=1)`` has
-   the same failure event as a series system, and ``KofNSystem(children, k=n)``
+``KOfNSystem``
+   fails when at least ``k`` children fail.  ``KOfNSystem(children, k=1)`` has
+   the same failure event as a series system, and ``KOfNSystem(children, k=n)``
    has the same failure event as a parallel system.
 
 ``CutSetSystem``
@@ -205,15 +236,51 @@ This can be represented directly from named components:
        components=components,
    )
 
+``SystemFORM`` accepts this system as it stands. With the paper's independent
+normal variables the limit states are affine, so the result is exact up to
+integration error:
+
+.. code-block:: python
+
+   model = ra.StochasticModel()
+   model.add_variable(ra.Normal("M", 1000.0, 300.0))
+   model.add_variable(ra.Normal("T", 110.0, 20.0))
+   model.add_variable(ra.Normal("X", 150.0, 30.0))
+   model.add_variable(ra.Constant("L", 5.0))
+
+   result = ra.SystemFORM(model, system).run()
+   print(result.failure_probability)  # approximately 7.7486e-3
+
+The paper's linear-programming bounds from component and pairwise
+probabilities are ``7.74855152e-3`` to ``7.74855155e-3``. The result agrees
+with them to six significant figures, and ``result.intersections`` reproduces
+the paper's Table 5 of component and pairwise probabilities. The means and
+standard deviations above are the assignment that reproduces that table. The
+paper's text prints the same six numbers against different symbols, which
+gives different component probabilities.
+
+Cut sets also describe failure that needs several neighbouring members, such
+as a deck that fails when any three adjacent girders of five have failed:
+
+.. code-block:: python
+
+   girders = [ra.Component(f"girder{i + 1}", margin(i)) for i in range(5)]
+   deck = ra.CutSetSystem([girders[i : i + 3] for i in range(3)])
+   result = ra.SystemFORM(model, deck).run()
+
+Here ``margin(i)`` returns the limit-state function of girder ``i``.
+
 These topologies preserve the failure sign for direct Monte Carlo and Boolean
 enumeration. The current k-of-n performance function is a discrete count;
 its plateaus make it unsuitable as a general subset-simulation performance
 measure. Existing line sampling assumes one failure tail per line, and existing
 importance sampling uses one FORM design point. Neither should be assumed to
-cover arbitrary system failure regions.
+cover arbitrary system failure regions. ``SystemFORM`` is not affected: it
+works from the component limit states and the minimal cut sets, not from the
+system performance function.
 
-Ditlevsen Bounds
-================
+Ditlevsen bounds
+----------------
 
 When component event probabilities and pairwise intersection probabilities are
 available, :func:`pystra.ditlevsen_bounds` computes :ref:`Ditlevsen's
@@ -238,39 +305,62 @@ test suite includes :ref:`Mainçon's identical 100-element series benchmark
 <ref-maincon-2000>`, where the Ditlevsen
 upper bound is approximately ``6.216e-2``.
 
-Scope and Transformations
-=========================
+Scope and transformations
+-------------------------
 
 The system module composes limit-state functions in the original physical
 variables.  The isoprobabilistic transformation to standard space remains the
-responsibility of the selected Pystra analysis method and its
-``AnalysisOptions``.  This keeps system topology separate from the probability
+responsibility of the selected PySTRA analysis method and its options
+(``FORMOptions`` or ``SimulationOptions``).  This keeps system topology separate from the probability
 transformation, following the same conceptual split used in structural
 reliability methods generally.
 
-``SystemFORM`` uses Pystra's existing Nataf transformation, with the same
-factorisation choice for every component. Automatic failure-path enumeration,
+``SystemFORM`` requires independent normal coordinates, with the same
+transformation and conditioning order for every component. Gaussian Nataf
+and :ref:`Rosenblatt transformations <chap_copulas>` are supported. For a
+Student-t copula, use Rosenblatt; spherical Student-t Nataf space is rejected.
+
+The :doc:`Rosenblatt ordering tutorial <notebooks/ex_rosenblatt_system_order>`
+reproduces Meinen and Steenbergen's (2025) system example. It shows why a
+shared transformation matters, why a non-Gaussian copula can retain order
+sensitivity in FORM, and how original-event calculations check the approximation.
+Automatic failure-path enumeration,
 load redistribution and importance sampling around multiple design points
 remain future extensions.
 
-Validation Benchmarks
-=====================
+Validation benchmarks
+---------------------
 
-The current validation suite checks exact Boolean behaviour for series,
-parallel, k-of-n, cut-set, and tie-set systems; integration with Pystra's
+The current validation suite checks exact Boolean behavior for series,
+parallel, k-of-n, cut-set, and tie-set systems; integration with PySTRA's
 ``LimitState`` evaluation; independent and correlated linear system
 probabilities; identical and opposing component directions; positive rescaling;
 shared components; failed FORM diagnostics; and Ditlevsen input validation.
+For ``SystemFORM`` it also checks cut-set, tie-set, k-of-n and mixed systems
+against exact results for independent components; :ref:`Song and Der
+Kiureghian's cantilever-bar cut-set system <ref-song-2003>` against the
+paper's bounds and pairwise probabilities; a three-adjacent-of-five
+cut-set system against a conditional-independence integral; a component
+dominated by an almost identical weaker one; two almost opposed components;
+a combination of failures that cannot occur together; and subsystems shared
+many times over. Against published results, it checks :ref:`Ditlevsen's
+portal frame <ref-ditlevsen-1979>` against his bounds, :ref:`Ang and Tang's
+three-wire brittle bundle <ref-ang-tang-1984>` [AngTang1984]_, written as six
+cut sets, against their integrated probability, and series, parallel and
+nested systems from Kang and Song (2010), Ditlevsen (1984), Zhang (1993),
+Zhao, Zhong and Ang (2007) and Thoft-Christensen and Murotsu (1986) against
+their exact, simulated or bounded values. ``tests/test_system_form_literature.py``
+gives the full citation, page and published value for each.
 The legacy combined-limit-state FORM smoke test checks execution only, not
 system probability accuracy.
 
 The next benchmarks to add before extending the approximation methods are:
 
-- :ref:`Ditlevsen frame examples <ref-ditlevsen-1979>`;
-- :ref:`Song and Der Kiureghian's rigid-plastic cantilever-bar cut-set example
-  <ref-song-2003>`
-  and linear-programming bounds;
+- :ref:`Song and Der Kiureghian's linear-programming bounds
+  <ref-song-2003>` for general systems;
 - :ref:`Daniels equal-load-sharing bundle examples <ref-daniels-1945>`
-  [Daniels1945]_;
+  [Daniels1945]_ with more wires or ductile behaviour;
 - :ref:`Mainçon's correlated series-system cases <ref-maincon-2000>` and
   related equivalent planes comparisons.
+
+**Continue:** :doc:`notebooks/ex_system_reliability` · :doc:`api/reliability` · :doc:`theory/systems`

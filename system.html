@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 
 
@@ -8,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>System Reliability &#8212; PySTRA 1.6.0 documentation</title>
+    <title>System reliability &#8212; PySTRA 2.0.0 documentation</title>
   
   
   
@@ -27,21 +26,25 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="_static/styles/theme.css?digest=cb8930eaaf36d9849b67" rel="stylesheet" />
-<link href="_static/styles/pydata-sphinx-theme.css?digest=cb8930eaaf36d9849b67" rel="stylesheet" />
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
-    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=9bc076a2" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a54fd074" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="_static/scripts/fontawesome.js?digest=cb8930eaaf36d9849b67"></script>
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=cb8930eaaf36d9849b67" />
-<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=cb8930eaaf36d9849b67" />
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=72d88caf"></script>
+    <script src="_static/documentation_options.js?v=51b770b3"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=ccd31ad0"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
@@ -49,11 +52,12 @@
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="pystra.model" href="gen/pystra.model.html" />
-    <link rel="prev" title="API Reference" href="api.html" />
+    <link rel="next" title="Strong Maximum Test" href="strong_maximum.html" />
+    <link rel="prev" title="Copulas and isoprobabilistic transformations" href="copulas.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.6.0" />
+  <meta name="docsearch:version" content="2.0.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -97,11 +101,14 @@
   <div class="pst-async-banner-revealer d-none">
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">These pages document PySTRA 2.0. The 1.x documentation is at <a href="https://pystra.github.io/pystra/">pystra.github.io/pystra</a>.</div>
+</aside>
 
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -125,11 +132,13 @@
       
     
     
-    <img src="_static/icon_pystra_small.png" class="logo__image only-light" alt="PySTRA 1.6.0 documentation - Home"/>
-    <img src="_static/icon_pystra_small.png" class="logo__image only-dark pst-js-only" alt="PySTRA 1.6.0 documentation - Home"/>
+    <img src="_static/icon_pystra_small.png" class="logo__image only-light" alt="PySTRA 2.0.0 documentation - Home"/>
+    <img src="_static/icon_pystra_small.png" class="logo__image only-dark pst-js-only" alt="PySTRA 2.0.0 documentation - Home"/>
   
   
 </a></div>
+    
+      <div class="navbar-item"><a class="version-status" href="install.html" aria-label="Documentation version 2.0.0: installation instructions">2.0.0</a></div>
     
   </div>
   
@@ -142,36 +151,36 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="install.html">
-    Installation
+  <a class="nav-link nav-internal" href="get_started.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="whatsnew.html">
+    What’s new in PySTRA 2.0
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="user_guide.html">
+    User guide
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="tutorial.html">
-    Tutorials
+    Examples
   </a>
 </li>
 
 
-<li class="nav-item current active">
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="api.html">
-    API Reference
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="theory.html">
-    Theoretical Background
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="references.html">
-    References
+    API reference
   </a>
 </li>
 
@@ -184,6 +193,20 @@
                 <ul id="pst-nav-more-links" class="dropdown-menu">
                     
 <li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="theory.html">
+    Theory
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="migrating.html">
+    Migrating from 1.x to 2.0
+  </a>
+</li>
+
+
+<li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="changelog.html">
     Changelog
   </a>
@@ -191,8 +214,15 @@
 
 
 <li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="references.html">
+    References
+  </a>
+</li>
+
+
+<li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="developer.html">
-    Instructions for Developers
+    Contributing to PySTRA
   </a>
 </li>
 
@@ -210,7 +240,7 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -221,15 +251,15 @@
         <div class="navbar-item">
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
-  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -266,7 +296,7 @@
   
     <div class="navbar-persistent--mobile">
 
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -275,7 +305,7 @@
   
 
   
-    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
       <span class="fa-solid fa-outdent"></span>
     </button>
   
@@ -289,7 +319,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
@@ -306,36 +336,50 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="install.html">
-    Installation
+  <a class="nav-link nav-internal" href="get_started.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="whatsnew.html">
+    What’s new in PySTRA 2.0
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="user_guide.html">
+    User guide
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="tutorial.html">
-    Tutorials
+    Examples
   </a>
 </li>
 
 
-<li class="nav-item current active">
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="api.html">
-    API Reference
+    API reference
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="theory.html">
-    Theoretical Background
+    Theory
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="references.html">
-    References
+  <a class="nav-link nav-internal" href="migrating.html">
+    Migrating from 1.x to 2.0
   </a>
 </li>
 
@@ -348,8 +392,15 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="references.html">
+    References
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="developer.html">
-    Instructions for Developers
+    Contributing to PySTRA
   </a>
 </li>
 
@@ -366,15 +417,15 @@
           <div class="navbar-item">
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
-  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -409,7 +460,7 @@
   </div>
   
     <div class="sidebar-primary-items__start sidebar-primary__section">
-        <div class="sidebar-primary-item pst-sidebar-collapse"><button id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
   <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
     <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
   </svg>
@@ -421,217 +472,33 @@
 <nav class="bd-docs-nav bd-links"
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
-  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">System Reliability</a></li>
-</ul>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Build and check an analysis</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="gen/pystra.model.html">pystra.model</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.model.LimitState.html">pystra.model.LimitState</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.model.StochasticModel.html">pystra.model.StochasticModel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guides/methods.html">Choosing a reliability method</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guides/models.html">Specifying a reliability model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guides/gev_family.html">Choosing an extreme-value distribution</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guides/form_sorm.html">Running FORM and SORM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guides/sensitivity.html">Computing reliability sensitivities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guides/simulation.html">Estimating failure probability by simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guides/high_reliability.html">Working at high reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guides/results.html">Interpreting results and convergence</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guides/troubleshooting.html">Troubleshooting reliability analyses</a></li>
 </ul>
-</details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="gen/pystra.analysis.html">pystra.analysis</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.analysis.AnalysisObject.html">pystra.analysis.AnalysisObject</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.analysis.AnalysisOptions.html">pystra.analysis.AnalysisOptions</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="gen/pystra.system.html">pystra.system</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.system.ditlevsen_bounds.html">pystra.system.ditlevsen_bounds</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.system.Component.html">pystra.system.Component</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.system.CutSetSystem.html">pystra.system.CutSetSystem</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.system.KofNSystem.html">pystra.system.KofNSystem</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.system.ParallelSystem.html">pystra.system.ParallelSystem</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.system.SeriesSystem.html">pystra.system.SeriesSystem</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.system.System.html">pystra.system.System</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.system.TieSetSystem.html">pystra.system.TieSetSystem</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="gen/pystra.system_form.html">pystra.system_form</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.system_form.SystemFORM.html">pystra.system_form.SystemFORM</a></li>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Dependence and advanced methods</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="copulas.html">Copulas and isoprobabilistic transformations</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">System reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="strong_maximum.html">Strong Maximum Test</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="active_learning.html">Active-learning methods and literature</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="literature-benchmarks.html">Literature benchmark definitions and provenance</a></li>
 </ul>
 </details></li>
 </ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Engineering workflows</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="gen/pystra.form.html">pystra.form</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.form.Form.html">pystra.form.Form</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="gen/pystra.sorm.html">pystra.sorm</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.sorm.Sorm.html">pystra.sorm.Sorm</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="gen/pystra.mc.html">pystra.mc</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.mc.CrudeMonteCarlo.html">pystra.mc.CrudeMonteCarlo</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.mc.DistributionAnalysis.html">pystra.mc.DistributionAnalysis</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.mc.ImportanceSampling.html">pystra.mc.ImportanceSampling</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.mc.MonteCarlo.html">pystra.mc.MonteCarlo</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="gen/pystra.ls.html">pystra.ls</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.ls.LineSampling.html">pystra.ls.LineSampling</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="gen/pystra.ss.html">pystra.ss</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.ss.SubsetSimulation.html">pystra.ss.SubsetSimulation</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="gen/pystra.sensitivity.html">pystra.sensitivity</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.sensitivity.SensitivityAnalysis.html">pystra.sensitivity.SensitivityAnalysis</a></li>
-</ul>
-</details></li>
-</ul>
-<ul class="nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="gen/pystra.transformation.html">pystra.transformation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.transformation.Transformation.html">pystra.transformation.Transformation</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="gen/pystra.correlation.html">pystra.correlation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.correlation.absoluteIntegralValue.html">pystra.correlation.absoluteIntegralValue</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.correlation.computeModifiedCorrelationMatrix.html">pystra.correlation.computeModifiedCorrelationMatrix</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.correlation.setModifiedCorrelationMatrix.html">pystra.correlation.setModifiedCorrelationMatrix</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.correlation.CorrelationMatrix.html">pystra.correlation.CorrelationMatrix</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="gen/pystra.integration.html">pystra.integration</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.integration.drho0_dtheta.html">pystra.integration.drho0_dtheta</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.integration.drho_drho0.html">pystra.integration.drho_drho0</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.integration.rho_integral.html">pystra.integration.rho_integral</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.integration.zi_and_xi.html">pystra.integration.zi_and_xi</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="gen/pystra.quadrature.html">pystra.quadrature</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.quadrature.quadratureRule.html">pystra.quadrature.quadratureRule</a></li>
-</ul>
-</details></li>
-</ul>
-<ul class="nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="gen/pystra.fbc.html">pystra.fbc</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.fbc.FBCProcess.html">pystra.fbc.FBCProcess</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="gen/pystra.loadcomb.html">pystra.loadcomb</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.loadcomb.LoadCombination.html">pystra.loadcomb.LoadCombination</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="gen/pystra.calibration.html">pystra.calibration</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.calibration.Calibration.html">pystra.calibration.Calibration</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.calibration.GenericCalibration.html">pystra.calibration.GenericCalibration</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.calibration.GenericModel.html">pystra.calibration.GenericModel</a></li>
-</ul>
-</details></li>
-</ul>
-<ul class="nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="gen/pystra.ddo.html">pystra.ddo</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.ddo.annualized_safety_cost.html">pystra.ddo.annualized_safety_cost</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.ddo.finite_difference_derivative.html">pystra.ddo.finite_difference_derivative</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.ddo.get_swtp.html">pystra.ddo.get_swtp</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.ddo.get_swtp_index_record.html">pystra.ddo.get_swtp_index_record</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.ddo.get_swtp_record.html">pystra.ddo.get_swtp_record</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.ddo.index_swtp_record.html">pystra.ddo.index_swtp_record</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.ddo.jcss_lqi_acceptability.html">pystra.ddo.jcss_lqi_acceptability</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.ddo.jcss_lqi_acceptability_margin.html">pystra.ddo.jcss_lqi_acceptability_margin</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.ddo.jcss_lqi_is_acceptable.html">pystra.ddo.jcss_lqi_is_acceptable</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.ddo.jcss_lqi_risk_cost.html">pystra.ddo.jcss_lqi_risk_cost</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.ddo.jcss_lqi_risk_cost_from_result.html">pystra.ddo.jcss_lqi_risk_cost_from_result</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.ddo.jcss_systematic_reconstruction_objective.html">pystra.ddo.jcss_systematic_reconstruction_objective</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.ddo.lqi_k1.html">pystra.ddo.lqi_k1</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.ddo.lqi_target_reliability.html">pystra.ddo.lqi_target_reliability</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.ddo.plot_summary.html">pystra.ddo.plot_summary</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.ddo.present_value_factor.html">pystra.ddo.present_value_factor</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.ddo.swtp_table.html">pystra.ddo.swtp_table</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.ddo.CostBenefitModel.html">pystra.ddo.CostBenefitModel</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.ddo.DDO.html">pystra.ddo.DDO</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.ddo.DDOCriterion.html">pystra.ddo.DDOCriterion</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.ddo.DDOObjective.html">pystra.ddo.DDOObjective</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.ddo.DesignStudy.html">pystra.ddo.DesignStudy</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.ddo.FatalityConsequence.html">pystra.ddo.FatalityConsequence</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.ddo.LQI.html">pystra.ddo.LQI</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.ddo.LQITarget.html">pystra.ddo.LQITarget</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.ddo.RiskResult.html">pystra.ddo.RiskResult</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.ddo.RiskStudy.html">pystra.ddo.RiskStudy</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.ddo.SWTP.html">pystra.ddo.SWTP</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.ddo.SWTPIndexRecord.html">pystra.ddo.SWTPIndexRecord</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.ddo.SWTPRecord.html">pystra.ddo.SWTPRecord</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.ddo.ScenarioRiskModel.html">pystra.ddo.ScenarioRiskModel</a></li>
-</ul>
-</details></li>
-</ul>
-<ul class="nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="gen/pystra.distributions.html">pystra.distributions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.distributions.beta.html">pystra.distributions.beta</a></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="gen/pystra.distributions.chisquare.html">pystra.distributions.chisquare</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="gen/pystra.distributions.chisquare.ChiSquare.html">pystra.distributions.chisquare.ChiSquare</a></li>
-</ul>
-</details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="gen/pystra.distributions.distribution.html">pystra.distributions.distribution</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="gen/pystra.distributions.distribution.Constant.html">pystra.distributions.distribution.Constant</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gen/pystra.distributions.distribution.Distribution.html">pystra.distributions.distribution.Distribution</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gen/pystra.distributions.distribution.StdNormal.html">pystra.distributions.distribution.StdNormal</a></li>
-</ul>
-</details></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.distributions.gamma.html">pystra.distributions.gamma</a></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="gen/pystra.distributions.gev.html">pystra.distributions.gev</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="gen/pystra.distributions.gev.GEVmax.html">pystra.distributions.gev.GEVmax</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gen/pystra.distributions.gev.GEVmin.html">pystra.distributions.gev.GEVmin</a></li>
-</ul>
-</details></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.distributions.gumbel.html">pystra.distributions.gumbel</a></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="gen/pystra.distributions.lognormal.html">pystra.distributions.lognormal</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="gen/pystra.distributions.lognormal.Lognormal.html">pystra.distributions.lognormal.Lognormal</a></li>
-</ul>
-</details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="gen/pystra.distributions.maximum.html">pystra.distributions.maximum</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="gen/pystra.distributions.maximum.Maximum.html">pystra.distributions.maximum.Maximum</a></li>
-</ul>
-</details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="gen/pystra.distributions.normal.html">pystra.distributions.normal</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="gen/pystra.distributions.normal.Normal.html">pystra.distributions.normal.Normal</a></li>
-</ul>
-</details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="gen/pystra.distributions.parent.html">pystra.distributions.parent</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="gen/pystra.distributions.parent.MaxParent.html">pystra.distributions.parent.MaxParent</a></li>
-</ul>
-</details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="gen/pystra.distributions.scipydist.html">pystra.distributions.scipydist</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="gen/pystra.distributions.scipydist.ScipyDist.html">pystra.distributions.scipydist.ScipyDist</a></li>
-</ul>
-</details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="gen/pystra.distributions.shiftedexponential.html">pystra.distributions.shiftedexponential</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="gen/pystra.distributions.shiftedexponential.ShiftedExponential.html">pystra.distributions.shiftedexponential.ShiftedExponential</a></li>
-</ul>
-</details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="gen/pystra.distributions.shiftedlognormal.html">pystra.distributions.shiftedlognormal</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="gen/pystra.distributions.shiftedlognormal.ShiftedLognormal.html">pystra.distributions.shiftedlognormal.ShiftedLognormal</a></li>
-</ul>
-</details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="gen/pystra.distributions.shiftedrayleigh.html">pystra.distributions.shiftedrayleigh</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="gen/pystra.distributions.shiftedrayleigh.ShiftedRayleigh.html">pystra.distributions.shiftedrayleigh.ShiftedRayleigh</a></li>
-</ul>
-</details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="gen/pystra.distributions.typeiiismallestvalue.html">pystra.distributions.typeiiismallestvalue</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="gen/pystra.distributions.typeiiismallestvalue.TypeIIIsmallestValue.html">pystra.distributions.typeiiismallestvalue.TypeIIIsmallestValue</a></li>
-</ul>
-</details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="gen/pystra.distributions.typeiilargestvalue.html">pystra.distributions.typeiilargestvalue</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="gen/pystra.distributions.typeiilargestvalue.TypeIIlargestValue.html">pystra.distributions.typeiilargestvalue.TypeIIlargestValue</a></li>
-</ul>
-</details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="gen/pystra.distributions.typeilargestvalue.html">pystra.distributions.typeilargestvalue</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="gen/pystra.distributions.typeilargestvalue.TypeIlargestValue.html">pystra.distributions.typeilargestvalue.TypeIlargestValue</a></li>
-</ul>
-</details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="gen/pystra.distributions.typeismallestvalue.html">pystra.distributions.typeismallestvalue</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="gen/pystra.distributions.typeismallestvalue.TypeIsmallestValue.html">pystra.distributions.typeismallestvalue.TypeIsmallestValue</a></li>
-</ul>
-</details></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.distributions.uniform.html">pystra.distributions.uniform</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen/pystra.distributions.weibull.html">pystra.distributions.weibull</a></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="gen/pystra.distributions.zeroinflated.html">pystra.distributions.zeroinflated</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="gen/pystra.distributions.zeroinflated.ZeroInflated.html">pystra.distributions.zeroinflated.ZeroInflated</a></li>
-</ul>
-</details></li>
-</ul>
-</details></li>
+<li class="toctree-l1"><a class="reference internal" href="guides/calibration.html">Calibrating code factors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guides/assessment.html">Comparing structural assessment scenarios</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plotting.html">Reliability figures</a></li>
 </ul>
 </div>
 </nav></div>
@@ -669,13 +536,13 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
-    <li class="breadcrumb-item"><a href="api.html" class="nav-link">API Reference</a></li>
+    <li class="breadcrumb-item"><a href="user_guide.html" class="nav-link">User guide</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">System Reliability</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">System reliability</span></li>
   </ul>
 </nav>
 </div>
@@ -693,18 +560,19 @@
                 <article class="bd-article">
                   
   <section id="system-reliability">
-<span id="chap-system"></span><h1>System Reliability<a class="headerlink" href="#system-reliability" title="Link to this heading">#</a></h1>
-<p>Pystra separates the system failure event from its probability calculation.
-The <code class="docutils literal notranslate"><span class="pre">pystra.system</span></code> topology classes compose component limit states for
-simulation. <code class="docutils literal notranslate"><span class="pre">SystemFORM</span></code> estimates series and parallel probabilities from
-separate component FORM analyses in one shared standard-normal space.</p>
+<span id="chap-system"></span><h1>System reliability<a class="headerlink" href="#system-reliability" title="Link to this heading">#</a></h1>
+<p>PySTRA separates the system failure event from its probability calculation.
+The <code class="docutils literal notranslate"><span class="pre">pystra.systems</span></code> topology classes compose component limit states for
+simulation. <code class="docutils literal notranslate"><span class="pre">SystemFORM</span></code> estimates the probability of any of these
+topologies from separate component FORM analyses in one shared standard normal
+space.</p>
 <p>Do not use ordinary FORM or SORM on the combined min/max function as a general
 system reliability method. One tangent plane can miss other failure regions,
 and ties can give misleading or zero finite-difference gradients.</p>
-<p>The sign convention is the usual Pystra convention: positive values are safe
+<p>The sign convention is the usual PySTRA convention: positive values are safe
 and negative values indicate failure.</p>
 <section id="series-and-parallel-systems">
-<h2>Series and Parallel Systems<a class="headerlink" href="#series-and-parallel-systems" title="Link to this heading">#</a></h2>
+<h2>Series and parallel systems<a class="headerlink" href="#series-and-parallel-systems" title="Link to this heading">#</a></h2>
 <p>A series system fails when any child component or subsystem fails.  Its
 equivalent limit-state value is therefore</p>
 <div class="math notranslate nohighlight">
@@ -738,24 +606,18 @@ system benchmarks such as the <a class="reference internal" href="references.htm
 <span class="n">limit_state</span> <span class="o">=</span> <span class="n">system</span><span class="o">.</span><span class="n">as_limit_state</span><span class="p">()</span>
 
 <span class="n">model</span> <span class="o">=</span> <span class="n">ra</span><span class="o">.</span><span class="n">StochasticModel</span><span class="p">()</span>
-<span class="n">model</span><span class="o">.</span><span class="n">addVariable</span><span class="p">(</span><span class="n">ra</span><span class="o">.</span><span class="n">Normal</span><span class="p">(</span><span class="s2">"R"</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span>
-<span class="n">model</span><span class="o">.</span><span class="n">addVariable</span><span class="p">(</span><span class="n">ra</span><span class="o">.</span><span class="n">Normal</span><span class="p">(</span><span class="s2">"V"</span><span class="p">,</span> <span class="mf">12.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span>
-<span class="n">model</span><span class="o">.</span><span class="n">addVariable</span><span class="p">(</span><span class="n">ra</span><span class="o">.</span><span class="n">Normal</span><span class="p">(</span><span class="s2">"S"</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span>
-<span class="n">model</span><span class="o">.</span><span class="n">addVariable</span><span class="p">(</span><span class="n">ra</span><span class="o">.</span><span class="n">Normal</span><span class="p">(</span><span class="s2">"A"</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">))</span>
-<span class="n">model</span><span class="o">.</span><span class="n">addVariable</span><span class="p">(</span><span class="n">ra</span><span class="o">.</span><span class="n">Normal</span><span class="p">(</span><span class="s2">"B"</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">))</span>
+<span class="n">model</span><span class="o">.</span><span class="n">add_variable</span><span class="p">(</span><span class="n">ra</span><span class="o">.</span><span class="n">Normal</span><span class="p">(</span><span class="s2">"R"</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span>
+<span class="n">model</span><span class="o">.</span><span class="n">add_variable</span><span class="p">(</span><span class="n">ra</span><span class="o">.</span><span class="n">Normal</span><span class="p">(</span><span class="s2">"V"</span><span class="p">,</span> <span class="mf">12.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span>
+<span class="n">model</span><span class="o">.</span><span class="n">add_variable</span><span class="p">(</span><span class="n">ra</span><span class="o">.</span><span class="n">Normal</span><span class="p">(</span><span class="s2">"S"</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span>
+<span class="n">model</span><span class="o">.</span><span class="n">add_variable</span><span class="p">(</span><span class="n">ra</span><span class="o">.</span><span class="n">Normal</span><span class="p">(</span><span class="s2">"A"</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">))</span>
+<span class="n">model</span><span class="o">.</span><span class="n">add_variable</span><span class="p">(</span><span class="n">ra</span><span class="o">.</span><span class="n">Normal</span><span class="p">(</span><span class="s2">"B"</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">))</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
-<span class="n">options</span> <span class="o">=</span> <span class="n">ra</span><span class="o">.</span><span class="n">AnalysisOptions</span><span class="p">()</span>
-<span class="n">options</span><span class="o">.</span><span class="n">setSamples</span><span class="p">(</span><span class="mi">100_000</span><span class="p">)</span>  <span class="c1"># maximum budget; may stop at target CoV</span>
-<span class="n">options</span><span class="o">.</span><span class="n">setPrintOutput</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
-<span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">2026</span><span class="p">)</span>
-<span class="n">mc</span> <span class="o">=</span> <span class="n">ra</span><span class="o">.</span><span class="n">CrudeMonteCarlo</span><span class="p">(</span>
-    <span class="n">stochastic_model</span><span class="o">=</span><span class="n">model</span><span class="p">,</span> <span class="n">limit_state</span><span class="o">=</span><span class="n">limit_state</span><span class="p">,</span>
-    <span class="n">analysis_options</span><span class="o">=</span><span class="n">options</span><span class="p">,</span>
-<span class="p">)</span>
-<span class="n">mc</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">mc</span><span class="o">.</span><span class="n">getFailure</span><span class="p">(),</span> <span class="n">mc</span><span class="o">.</span><span class="n">cov_q_bar</span><span class="p">[</span><span class="n">mc</span><span class="o">.</span><span class="n">k</span> <span class="o">-</span> <span class="mi">1</span><span class="p">],</span> <span class="n">mc</span><span class="o">.</span><span class="n">k</span><span class="p">)</span>
+<span class="c1"># 100 000 samples is the maximum budget; the run may stop at the target CoV</span>
+<span class="n">options</span> <span class="o">=</span> <span class="n">ra</span><span class="o">.</span><span class="n">SimulationOptions</span><span class="p">(</span><span class="n">n_samples</span><span class="o">=</span><span class="mi">100_000</span><span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">ra</span><span class="o">.</span><span class="n">CrudeMonteCarlo</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">limit_state</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">options</span><span class="p">,</span> <span class="n">rng</span><span class="o">=</span><span class="mi">2026</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">failure_probability</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">coefficient_of_variation</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">n_samples</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Monte Carlo evaluates the original nonlinear failure event, including mixed
@@ -772,68 +634,101 @@ component functions reusable inside larger systems.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">norm</span>
 
 <span class="n">model</span> <span class="o">=</span> <span class="n">ra</span><span class="o">.</span><span class="n">StochasticModel</span><span class="p">()</span>
-<span class="n">model</span><span class="o">.</span><span class="n">addVariable</span><span class="p">(</span><span class="n">ra</span><span class="o">.</span><span class="n">Normal</span><span class="p">(</span><span class="s2">"X"</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span>
-<span class="n">model</span><span class="o">.</span><span class="n">addVariable</span><span class="p">(</span><span class="n">ra</span><span class="o">.</span><span class="n">Normal</span><span class="p">(</span><span class="s2">"Y"</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span>
+<span class="n">model</span><span class="o">.</span><span class="n">add_variable</span><span class="p">(</span><span class="n">ra</span><span class="o">.</span><span class="n">Normal</span><span class="p">(</span><span class="s2">"X"</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span>
+<span class="n">model</span><span class="o">.</span><span class="n">add_variable</span><span class="p">(</span><span class="n">ra</span><span class="o">.</span><span class="n">Normal</span><span class="p">(</span><span class="s2">"Y"</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span>
 <span class="n">components</span> <span class="o">=</span> <span class="p">[</span>
     <span class="n">ra</span><span class="o">.</span><span class="n">Component</span><span class="p">(</span><span class="s2">"a"</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">X</span><span class="p">:</span> <span class="mf">3.0</span> <span class="o">-</span> <span class="n">X</span><span class="p">),</span>
     <span class="n">ra</span><span class="o">.</span><span class="n">Component</span><span class="p">(</span><span class="s2">"b"</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">Y</span><span class="p">:</span> <span class="mf">3.0</span> <span class="o">-</span> <span class="n">Y</span><span class="p">),</span>
 <span class="p">]</span>
-<span class="n">analysis</span> <span class="o">=</span> <span class="n">ra</span><span class="o">.</span><span class="n">SystemFORM</span><span class="p">(</span><span class="n">ra</span><span class="o">.</span><span class="n">SeriesSystem</span><span class="p">(</span><span class="n">components</span><span class="p">),</span> <span class="n">model</span><span class="p">)</span>
-<span class="n">analysis</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">analysis</span><span class="o">.</span><span class="n">getFailure</span><span class="p">())</span>  <span class="c1"># approximately 0.002697974</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">analysis</span><span class="o">.</span><span class="n">getBeta</span><span class="p">())</span>     <span class="c1"># equivalent system index</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">analysis</span><span class="o">.</span><span class="n">bounds</span><span class="p">)</span>        <span class="c1"># Ditlevsen bounds on the linearized event</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">analysis</span><span class="o">.</span><span class="n">correlation</span><span class="p">)</span>   <span class="c1"># correlations of normal scores</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">analysis</span><span class="o">.</span><span class="n">component_results</span><span class="p">[</span><span class="s2">"a"</span><span class="p">]</span><span class="o">.</span><span class="n">getDesignPoint</span><span class="p">())</span>
+<span class="n">analysis</span> <span class="o">=</span> <span class="n">ra</span><span class="o">.</span><span class="n">SystemFORM</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">ra</span><span class="o">.</span><span class="n">SeriesSystem</span><span class="p">(</span><span class="n">components</span><span class="p">))</span>
+<span class="n">analysis_result</span> <span class="o">=</span> <span class="n">analysis</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">analysis_result</span><span class="o">.</span><span class="n">failure_probability</span><span class="p">)</span>  <span class="c1"># approximately 0.002697974</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">analysis_result</span><span class="o">.</span><span class="n">beta</span><span class="p">)</span>     <span class="c1"># equivalent system index</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">analysis_result</span><span class="o">.</span><span class="n">bounds</span><span class="p">)</span>        <span class="c1"># Ditlevsen bounds on the linearized event</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">analysis_result</span><span class="o">.</span><span class="n">correlation</span><span class="p">)</span>   <span class="c1"># correlations of normal scores</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">analysis_result</span><span class="o">.</span><span class="n">component_results</span><span class="p">[</span><span class="s2">"a"</span><span class="p">]</span><span class="o">.</span><span class="n">design_point_u</span><span class="p">)</span>
 
 <span class="n">p</span> <span class="o">=</span> <span class="n">norm</span><span class="o">.</span><span class="n">sf</span><span class="p">(</span><span class="mf">3.0</span><span class="p">)</span>
-<span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">analysis</span><span class="o">.</span><span class="n">getFailure</span><span class="p">()</span> <span class="o">-</span> <span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">p</span> <span class="o">-</span> <span class="n">p</span><span class="o">*</span><span class="n">p</span><span class="p">))</span> <span class="o">&lt;</span> <span class="mf">1e-10</span>
+<span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">analysis_result</span><span class="o">.</span><span class="n">failure_probability</span> <span class="o">-</span> <span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">p</span> <span class="o">-</span> <span class="n">p</span><span class="o">*</span><span class="n">p</span><span class="p">))</span> <span class="o">&lt;</span> <span class="mf">1e-10</span>
 </pre></div>
 </div>
 <p>Use <code class="docutils literal notranslate"><span class="pre">ParallelSystem(components)</span></code> for joint failure; the exact result in this
-example is <code class="docutils literal notranslate"><span class="pre">p*p</span></code>. Homogeneous nesting is flattened and shared component
-objects are analysed once. Component names must be unique. Mixed topology,
-k-of-n and cut/tie-set inputs are currently rejected by <code class="docutils literal notranslate"><span class="pre">SystemFORM</span></code>; use
-original-system simulation for these events.</p>
+example is <code class="docutils literal notranslate"><span class="pre">p*p</span></code>. Shared component objects are analyzed once, and component
+names must be unique.</p>
+<p>Nested, k-of-n, cut-set and tie-set systems are accepted as well: the topology
+is reduced to its minimal cut sets over the components. Two kinds of input
+are rejected, and need original-system simulation. One is a system that is too
+large: it has more than 4096 minimal cut sets, reducing it to them examines
+more than 65536 candidate sets, or its evaluation needs more than 4096 joint
+normal integrals. The other is a user-defined <code class="docutils literal notranslate"><span class="pre">System</span></code> subclass, whose event
+logic <code class="docutils literal notranslate"><span class="pre">SystemFORM</span></code> cannot know.</p>
 <p>For each component, FORM finds a tangent failure half-space in the same
-independent standard-normal coordinates:</p>
+independent standard normal coordinates:</p>
 <div class="math notranslate nohighlight">
 \[F_i \approx \{\alpha_i^T U &gt; \beta_i\},
 \qquad R_{ij}=\alpha_i^T\alpha_j.\]</div>
-<p>This includes dependence caused by shared variables and the Nataf input
-correlation model. <code class="docutils literal notranslate"><span class="pre">correlation</span></code> is the correlation of the linearized normal
+<p>This includes dependence caused by shared variables and the input copula.
+<code class="docutils literal notranslate"><span class="pre">correlation</span></code> is the correlation of the linearized normal
 scores, not of the physical variables or binary failure indicators. All
 components retain the full model variable order. DDM functions must return
 gradients in that full order, including zeros for unused variables.</p>
-<p><code class="docutils literal notranslate"><span class="pre">component_results</span></code> retains the individual <code class="docutils literal notranslate"><span class="pre">Form</span></code> objects, including
-<code class="docutils literal notranslate"><span class="pre">converged</span></code>, <code class="docutils literal notranslate"><span class="pre">e1</span></code> and <code class="docutils literal notranslate"><span class="pre">e2</span></code> diagnostics. A failed component analysis raises
-an error and leaves the system result invalid. Ordinary <code class="docutils literal notranslate"><span class="pre">Form</span></code> now warns
-when it exhausts its iterations, and marks <code class="docutils literal notranslate"><span class="pre">results_valid</span></code> false.</p>
-<p>Series probabilities are integrated as disjoint first-failure events, avoiding
-subtraction of an almost-unit survival probability. Parallel probabilities
-use the joint normal failure event. Singular component correlation matrices
-are supported. <code class="docutils literal notranslate"><span class="pre">maxpts</span></code>, <code class="docutils literal notranslate"><span class="pre">abseps</span></code> and <code class="docutils literal notranslate"><span class="pre">releps</span></code> control integration effort
-and requested tolerances; they do not certify numerical accuracy in rare
+<p>The record’s <code class="docutils literal notranslate"><span class="pre">component_results</span></code> holds each component’s <code class="docutils literal notranslate"><span class="pre">FORMResult</span></code>,
+including its convergence status and residuals. A failed component analysis
+raises <code class="docutils literal notranslate"><span class="pre">AnalysisError</span></code>, or with <code class="docutils literal notranslate"><span class="pre">on_failure=&quot;return&quot;</span></code> gives a record without
+a system probability. Ordinary <code class="docutils literal notranslate"><span class="pre">FORM</span></code> likewise raises when it exhausts its
+iterations, or warns and returns its unconverged record.</p>
+<p>The system probability is a sum over mutually exclusive events. The cut sets
+are taken in order of decreasing probability. Each contributes the event that
+it has fully failed while no earlier cut set has, split into terms in which
+some components fail and others are safe. Each term is one multivariate normal
+integral. For a series system the terms are the first-failure events, which
+avoids subtracting an almost-unit survival probability. A parallel system is a
+single joint failure event. <a class="reference internal" href="theory/systems.html"><span class="doc">System reliability</span></a> gives the decomposition.</p>
+<p>Singular component correlation matrices are supported, but integrate less
+accurately. With more components than random variables, expect a relative
+accuracy of about <code class="docutils literal notranslate"><span class="pre">1e-4</span></code> at the default <code class="docutils literal notranslate"><span class="pre">maxpts</span></code>, whatever <code class="docutils literal notranslate"><span class="pre">releps</span></code>
+requests. <code class="docutils literal notranslate"><span class="pre">maxpts</span></code>, <code class="docutils literal notranslate"><span class="pre">abseps</span></code> and <code class="docutils literal notranslate"><span class="pre">releps</span></code> control integration effort and
+requested tolerances; they do not certify numerical accuracy in rare
 multivariate tails. Bivariate integration uses relative-tolerance quadrature.
 Check sensitivity to tighter tolerances for demanding problems.</p>
-<p>Series results include Ditlevsen bounds and <code class="docutils literal notranslate"><span class="pre">intersections</span></code>. Parallel results
-include the marginal/Frechet bounds. These bounds apply to the linearized
-events, with numerically evaluated probabilities. They are not guaranteed
+<p>An integral can return exactly zero for an event that is empty or too rare to
+resolve. A component failing while a weaker, almost fully correlated one stays
+safe is such an event; so is the joint failure of two almost opposed
+components. The zero is accepted when the event is bounded within
+the integration tolerance of the system probability, by the pairwise
+probabilities of its components or by the normal tail beyond its distance from
+the origin. Otherwise the analysis fails with an unresolved zero; loosen
+<code class="docutils literal notranslate"><span class="pre">releps</span></code> or use original-system simulation. This is most likely with more
+components than random variables, where rare events bounded by several
+failure planes are often not resolved. Because the integration is randomized,
+such a system can fail in one run and pass in the next.</p>
+<p>Series results include Ditlevsen bounds from the component and pairwise
+probabilities. A single cut set, such as a parallel system, has the
+marginal/Frechet bounds. Other topologies have Ditlevsen bounds on the union
+of the cut-set events, from integrated cut-set probabilities and their pairwise
+intersections. Those bounds carry integration error, and the analysis fails
+only if the probability lies outside them by more than <code class="docutils literal notranslate"><span class="pre">1e-3</span></code> in relative
+terms. Every result includes <code class="docutils literal notranslate"><span class="pre">intersections</span></code>, the pairwise component
+probabilities.</p>
+<p>All of these bounds apply to the linearized events, with numerically
+evaluated probabilities. They are not guaranteed
 bounds on the original nonlinear system. Component FORM may also find a local
-design point; convergence alone does not establish global accuracy.</p>
+design point; convergence alone does not establish global accuracy. The optional
+<a class="reference internal" href="strong_maximum.html#chap-strong-maximum"><span class="std std-ref">Strong Maximum Test</span></a> can check each component
+for competing regions on an enlarged sphere.</p>
 <p>The method is exact up to integration error for affine limit states in
-standard-normal space. For nonlinear components, compare with original-system
+standard normal space. For nonlinear components, compare with original-system
 simulation. The four-branch notebook illustrates the difference between the
 first-order approximation and the nonlinear event probability.</p>
 </section>
 <section id="event-topologies">
-<h2>Event Topologies<a class="headerlink" href="#event-topologies" title="Link to this heading">#</a></h2>
+<h2>Event topologies<a class="headerlink" href="#event-topologies" title="Link to this heading">#</a></h2>
 <p>Structural systems are often specified as event logic once the engineer has
-identified the relevant component limit states.  Pystra provides three small
+identified the relevant component limit states.  PySTRA provides three small
 helpers for that layer:</p>
 <dl class="simple">
-<dt><code class="docutils literal notranslate"><span class="pre">KofNSystem</span></code></dt><dd><p>fails when at least <code class="docutils literal notranslate"><span class="pre">k</span></code> children fail.  <code class="docutils literal notranslate"><span class="pre">KofNSystem(children,</span> <span class="pre">k=1)</span></code> has
-the same failure event as a series system, and <code class="docutils literal notranslate"><span class="pre">KofNSystem(children,</span> <span class="pre">k=n)</span></code>
+<dt><code class="docutils literal notranslate"><span class="pre">KOfNSystem</span></code></dt><dd><p>fails when at least <code class="docutils literal notranslate"><span class="pre">k</span></code> children fail.  <code class="docutils literal notranslate"><span class="pre">KOfNSystem(children,</span> <span class="pre">k=1)</span></code> has
+the same failure event as a series system, and <code class="docutils literal notranslate"><span class="pre">KOfNSystem(children,</span> <span class="pre">k=n)</span></code>
 has the same failure event as a parallel system.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">CutSetSystem</span></code></dt><dd><p>fails when any supplied cut set has fully failed.  This is useful when the
@@ -863,15 +758,45 @@ has the system failure event</p>
 <span class="p">)</span>
 </pre></div>
 </div>
+<p><code class="docutils literal notranslate"><span class="pre">SystemFORM</span></code> accepts this system as it stands. With the paper’s independent
+normal variables the limit states are affine, so the result is exact up to
+integration error:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">model</span> <span class="o">=</span> <span class="n">ra</span><span class="o">.</span><span class="n">StochasticModel</span><span class="p">()</span>
+<span class="n">model</span><span class="o">.</span><span class="n">add_variable</span><span class="p">(</span><span class="n">ra</span><span class="o">.</span><span class="n">Normal</span><span class="p">(</span><span class="s2">"M"</span><span class="p">,</span> <span class="mf">1000.0</span><span class="p">,</span> <span class="mf">300.0</span><span class="p">))</span>
+<span class="n">model</span><span class="o">.</span><span class="n">add_variable</span><span class="p">(</span><span class="n">ra</span><span class="o">.</span><span class="n">Normal</span><span class="p">(</span><span class="s2">"T"</span><span class="p">,</span> <span class="mf">110.0</span><span class="p">,</span> <span class="mf">20.0</span><span class="p">))</span>
+<span class="n">model</span><span class="o">.</span><span class="n">add_variable</span><span class="p">(</span><span class="n">ra</span><span class="o">.</span><span class="n">Normal</span><span class="p">(</span><span class="s2">"X"</span><span class="p">,</span> <span class="mf">150.0</span><span class="p">,</span> <span class="mf">30.0</span><span class="p">))</span>
+<span class="n">model</span><span class="o">.</span><span class="n">add_variable</span><span class="p">(</span><span class="n">ra</span><span class="o">.</span><span class="n">Constant</span><span class="p">(</span><span class="s2">"L"</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">))</span>
+
+<span class="n">result</span> <span class="o">=</span> <span class="n">ra</span><span class="o">.</span><span class="n">SystemFORM</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">system</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">failure_probability</span><span class="p">)</span>  <span class="c1"># approximately 7.7486e-3</span>
+</pre></div>
+</div>
+<p>The paper’s linear-programming bounds from component and pairwise
+probabilities are <code class="docutils literal notranslate"><span class="pre">7.74855152e-3</span></code> to <code class="docutils literal notranslate"><span class="pre">7.74855155e-3</span></code>. The result agrees
+with them to six significant figures, and <code class="docutils literal notranslate"><span class="pre">result.intersections</span></code> reproduces
+the paper’s Table 5 of component and pairwise probabilities. The means and
+standard deviations above are the assignment that reproduces that table. The
+paper’s text prints the same six numbers against different symbols, which
+gives different component probabilities.</p>
+<p>Cut sets also describe failure that needs several neighbouring members, such
+as a deck that fails when any three adjacent girders of five have failed:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">girders</span> <span class="o">=</span> <span class="p">[</span><span class="n">ra</span><span class="o">.</span><span class="n">Component</span><span class="p">(</span><span class="sa">f</span><span class="s2">"girder</span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">margin</span><span class="p">(</span><span class="n">i</span><span class="p">))</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">)]</span>
+<span class="n">deck</span> <span class="o">=</span> <span class="n">ra</span><span class="o">.</span><span class="n">CutSetSystem</span><span class="p">([</span><span class="n">girders</span><span class="p">[</span><span class="n">i</span> <span class="p">:</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">3</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)])</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">ra</span><span class="o">.</span><span class="n">SystemFORM</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">deck</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Here <code class="docutils literal notranslate"><span class="pre">margin(i)</span></code> returns the limit-state function of girder <code class="docutils literal notranslate"><span class="pre">i</span></code>.</p>
 <p>These topologies preserve the failure sign for direct Monte Carlo and Boolean
 enumeration. The current k-of-n performance function is a discrete count;
 its plateaus make it unsuitable as a general subset-simulation performance
 measure. Existing line sampling assumes one failure tail per line, and existing
 importance sampling uses one FORM design point. Neither should be assumed to
-cover arbitrary system failure regions.</p>
+cover arbitrary system failure regions. <code class="docutils literal notranslate"><span class="pre">SystemFORM</span></code> is not affected: it
+works from the component limit states and the minimal cut sets, not from the
+system performance function.</p>
 </section>
 <section id="ditlevsen-bounds">
-<h2>Ditlevsen Bounds<a class="headerlink" href="#ditlevsen-bounds" title="Link to this heading">#</a></h2>
+<h2>Ditlevsen bounds<a class="headerlink" href="#ditlevsen-bounds" title="Link to this heading">#</a></h2>
 <p>When component event probabilities and pairwise intersection probabilities are
 available, <code class="xref py py-func docutils literal notranslate"><span class="pre">pystra.ditlevsen_bounds()</span></code> computes <a class="reference internal" href="references.html#ref-ditlevsen-1979"><span class="std std-ref">Ditlevsen’s
 second-order bounds</span></a> for a union of failure
@@ -893,37 +818,58 @@ test suite includes <a class="reference internal" href="references.html#ref-main
 upper bound is approximately <code class="docutils literal notranslate"><span class="pre">6.216e-2</span></code>.</p>
 </section>
 <section id="scope-and-transformations">
-<h2>Scope and Transformations<a class="headerlink" href="#scope-and-transformations" title="Link to this heading">#</a></h2>
+<h2>Scope and transformations<a class="headerlink" href="#scope-and-transformations" title="Link to this heading">#</a></h2>
 <p>The system module composes limit-state functions in the original physical
 variables.  The isoprobabilistic transformation to standard space remains the
-responsibility of the selected Pystra analysis method and its
-<code class="docutils literal notranslate"><span class="pre">AnalysisOptions</span></code>.  This keeps system topology separate from the probability
+responsibility of the selected PySTRA analysis method and its options
+(<code class="docutils literal notranslate"><span class="pre">FORMOptions</span></code> or <code class="docutils literal notranslate"><span class="pre">SimulationOptions</span></code>).  This keeps system topology separate from the probability
 transformation, following the same conceptual split used in structural
 reliability methods generally.</p>
-<p><code class="docutils literal notranslate"><span class="pre">SystemFORM</span></code> uses Pystra’s existing Nataf transformation, with the same
-factorisation choice for every component. Automatic failure-path enumeration,
+<p><code class="docutils literal notranslate"><span class="pre">SystemFORM</span></code> requires independent normal coordinates, with the same
+transformation and conditioning order for every component. Gaussian Nataf
+and <a class="reference internal" href="copulas.html#chap-copulas"><span class="std std-ref">Rosenblatt transformations</span></a> are supported. For a
+Student-t copula, use Rosenblatt; spherical Student-t Nataf space is rejected.</p>
+<p>The <a class="reference internal" href="notebooks/ex_rosenblatt_system_order.html"><span class="doc">Rosenblatt ordering tutorial</span></a>
+reproduces Meinen and Steenbergen’s (2025) system example. It shows why a
+shared transformation matters, why a non-Gaussian copula can retain order
+sensitivity in FORM, and how original-event calculations check the approximation.
+Automatic failure-path enumeration,
 load redistribution and importance sampling around multiple design points
 remain future extensions.</p>
 </section>
 <section id="validation-benchmarks">
-<h2>Validation Benchmarks<a class="headerlink" href="#validation-benchmarks" title="Link to this heading">#</a></h2>
-<p>The current validation suite checks exact Boolean behaviour for series,
-parallel, k-of-n, cut-set, and tie-set systems; integration with Pystra’s
+<h2>Validation benchmarks<a class="headerlink" href="#validation-benchmarks" title="Link to this heading">#</a></h2>
+<p>The current validation suite checks exact Boolean behavior for series,
+parallel, k-of-n, cut-set, and tie-set systems; integration with PySTRA’s
 <code class="docutils literal notranslate"><span class="pre">LimitState</span></code> evaluation; independent and correlated linear system
 probabilities; identical and opposing component directions; positive rescaling;
 shared components; failed FORM diagnostics; and Ditlevsen input validation.
+For <code class="docutils literal notranslate"><span class="pre">SystemFORM</span></code> it also checks cut-set, tie-set, k-of-n and mixed systems
+against exact results for independent components; <a class="reference internal" href="references.html#ref-song-2003"><span class="std std-ref">Song and Der
+Kiureghian’s cantilever-bar cut-set system</span></a> against the
+paper’s bounds and pairwise probabilities; a three-adjacent-of-five
+cut-set system against a conditional-independence integral; a component
+dominated by an almost identical weaker one; two almost opposed components;
+a combination of failures that cannot occur together; and subsystems shared
+many times over. Against published results, it checks <a class="reference internal" href="references.html#ref-ditlevsen-1979"><span class="std std-ref">Ditlevsen’s
+portal frame</span></a> against his bounds, <a class="reference internal" href="references.html#ref-ang-tang-1984"><span class="std std-ref">Ang and Tang’s
+three-wire brittle bundle</span></a> <a class="reference internal" href="references.html#angtang1984" id="id1"><span>[AngTang1984]</span></a>, written as six
+cut sets, against their integrated probability, and series, parallel and
+nested systems from Kang and Song (2010), Ditlevsen (1984), Zhang (1993),
+Zhao, Zhong and Ang (2007) and Thoft-Christensen and Murotsu (1986) against
+their exact, simulated or bounded values. <code class="docutils literal notranslate"><span class="pre">tests/test_system_form_literature.py</span></code>
+gives the full citation, page and published value for each.
 The legacy combined-limit-state FORM smoke test checks execution only, not
 system probability accuracy.</p>
 <p>The next benchmarks to add before extending the approximation methods are:</p>
 <ul class="simple">
-<li><p><a class="reference internal" href="references.html#ref-ditlevsen-1979"><span class="std std-ref">Ditlevsen frame examples</span></a>;</p></li>
-<li><p><a class="reference internal" href="references.html#ref-song-2003"><span class="std std-ref">Song and Der Kiureghian’s rigid-plastic cantilever-bar cut-set example</span></a>
-and linear-programming bounds;</p></li>
+<li><p><a class="reference internal" href="references.html#ref-song-2003"><span class="std std-ref">Song and Der Kiureghian’s linear-programming bounds</span></a> for general systems;</p></li>
 <li><p><a class="reference internal" href="references.html#ref-daniels-1945"><span class="std std-ref">Daniels equal-load-sharing bundle examples</span></a>
-<a class="reference internal" href="references.html#daniels1945" id="id1"><span>[Daniels1945]</span></a>;</p></li>
+<a class="reference internal" href="references.html#daniels1945" id="id2"><span>[Daniels1945]</span></a> with more wires or ductile behaviour;</p></li>
 <li><p><a class="reference internal" href="references.html#ref-maincon-2000"><span class="std std-ref">Mainçon’s correlated series-system cases</span></a> and
 related equivalent planes comparisons.</p></li>
 </ul>
+<p><strong>Continue:</strong> <a class="reference internal" href="notebooks/ex_system_reliability.html"><span class="doc">System reliability</span></a> · <a class="reference internal" href="api/reliability.html"><span class="doc">Reliability algorithms and results</span></a> · <a class="reference internal" href="theory/systems.html"><span class="doc">System reliability</span></a></p>
 </section>
 </section>
 
@@ -938,20 +884,20 @@ related equivalent planes comparisons.</p></li>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="api.html"
+       href="copulas.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">API Reference</p>
+        <p class="prev-next-title">Copulas and isoprobabilistic transformations</p>
       </div>
     </a>
     <a class="right-next"
-       href="gen/pystra.model.html"
+       href="strong_maximum.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">pystra.model</p>
+        <p class="prev-next-title">Strong Maximum Test</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -962,7 +908,7 @@ related equivalent planes comparisons.</p></li>
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
@@ -974,13 +920,13 @@ related equivalent planes comparisons.</p></li>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#series-and-parallel-systems">Series and Parallel Systems</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#series-and-parallel-systems">Series and parallel systems</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#original-system-monte-carlo">Original-system Monte Carlo</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#component-based-system-form">Component-based system FORM</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#event-topologies">Event Topologies</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ditlevsen-bounds">Ditlevsen Bounds</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scope-and-transformations">Scope and Transformations</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#validation-benchmarks">Validation Benchmarks</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#event-topologies">Event topologies</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ditlevsen-bounds">Ditlevsen bounds</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scope-and-transformations">Scope and transformations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#validation-benchmarks">Validation benchmarks</a></li>
 </ul>
   </nav></div>
 
@@ -988,7 +934,7 @@ related equivalent planes comparisons.</p></li>
 
   
   <div class="tocsection editthispage">
-    <a href="https://github.com/pystra/pystra/edit/main/docs/source/system.rst">
+    <a href="https://github.com/pystra/pystra/edit/v2.0/docs/source/system.rst">
       <i class="fa-solid fa-pencil"></i>
       
       
@@ -1013,8 +959,8 @@ related equivalent planes comparisons.</p></li>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="_static/scripts/bootstrap.js?digest=cb8930eaaf36d9849b67"></script>
-<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=cb8930eaaf36d9849b67"></script>
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1034,8 +980,7 @@ related equivalent planes comparisons.</p></li>
         <div class="footer-item">
 
   <p class="sphinx-version">
-    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
-    <br/>
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
   </p>
 </div>
       
@@ -1045,11 +990,12 @@ related equivalent planes comparisons.</p></li>
   
     <div class="footer-items__end">
       
-        <div class="footer-item">
-<p class="theme-version">
-  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.21.0.
-</p></div>
+        <div class="footer-item"><nav aria-label="Project links" class="project-links">
+  <a href="migrating.html">Migration</a>
+  <a href="citing.html">Cite PySTRA</a>
+  <a href="developer.html">Contributing</a>
+  <a href="https://pystra.github.io/pystra/">Stable 1.x documentation</a>
+</nav></div>
       
     </div>
   

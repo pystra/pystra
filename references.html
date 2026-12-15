@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 
 
@@ -8,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>References &#8212; PySTRA 1.6.0 documentation</title>
+    <title>References &#8212; PySTRA 2.0.0 documentation</title>
   
   
   
@@ -27,31 +26,36 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="_static/styles/theme.css?digest=cb8930eaaf36d9849b67" rel="stylesheet" />
-<link href="_static/styles/pydata-sphinx-theme.css?digest=cb8930eaaf36d9849b67" rel="stylesheet" />
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
-    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=9bc076a2" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a54fd074" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="_static/scripts/fontawesome.js?digest=cb8930eaaf36d9849b67"></script>
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=cb8930eaaf36d9849b67" />
-<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=cb8930eaaf36d9849b67" />
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=72d88caf"></script>
+    <script src="_static/documentation_options.js?v=51b770b3"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=ccd31ad0"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'references';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Changelog" href="changelog.html" />
-    <link rel="prev" title="Theoretical Background" href="theory.html" />
+    <link rel="next" title="Citing PySTRA and its methods" href="citing.html" />
+    <link rel="prev" title="Changelog" href="changelog.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.6.0" />
+  <meta name="docsearch:version" content="2.0.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -95,11 +99,14 @@
   <div class="pst-async-banner-revealer d-none">
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">These pages document PySTRA 2.0. The 1.x documentation is at <a href="https://pystra.github.io/pystra/">pystra.github.io/pystra</a>.</div>
+</aside>
 
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -123,11 +130,13 @@
       
     
     
-    <img src="_static/icon_pystra_small.png" class="logo__image only-light" alt="PySTRA 1.6.0 documentation - Home"/>
-    <img src="_static/icon_pystra_small.png" class="logo__image only-dark pst-js-only" alt="PySTRA 1.6.0 documentation - Home"/>
+    <img src="_static/icon_pystra_small.png" class="logo__image only-light" alt="PySTRA 2.0.0 documentation - Home"/>
+    <img src="_static/icon_pystra_small.png" class="logo__image only-dark pst-js-only" alt="PySTRA 2.0.0 documentation - Home"/>
   
   
 </a></div>
+    
+      <div class="navbar-item"><a class="version-status" href="install.html" aria-label="Documentation version 2.0.0: installation instructions">2.0.0</a></div>
     
   </div>
   
@@ -140,36 +149,36 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="install.html">
-    Installation
+  <a class="nav-link nav-internal" href="get_started.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="whatsnew.html">
+    What’s new in PySTRA 2.0
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="user_guide.html">
+    User guide
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="tutorial.html">
-    Tutorials
+    Examples
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="api.html">
-    API Reference
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="theory.html">
-    Theoretical Background
-  </a>
-</li>
-
-
-<li class="nav-item current active">
-  <a class="nav-link nav-internal" href="#">
-    References
+    API reference
   </a>
 </li>
 
@@ -182,15 +191,36 @@
                 <ul id="pst-nav-more-links" class="dropdown-menu">
                     
 <li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="theory.html">
+    Theory
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="migrating.html">
+    Migrating from 1.x to 2.0
+  </a>
+</li>
+
+
+<li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="changelog.html">
     Changelog
   </a>
 </li>
 
 
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="#" aria-current="page">
+    References
+  </a>
+</li>
+
+
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="developer.html">
-    Instructions for Developers
+    Contributing to PySTRA
   </a>
 </li>
 
@@ -208,7 +238,7 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -219,15 +249,15 @@
         <div class="navbar-item">
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
-  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -264,7 +294,7 @@
   
     <div class="navbar-persistent--mobile">
 
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -273,7 +303,7 @@
   
 
   
-    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
       <span class="fa-solid fa-outdent"></span>
     </button>
   
@@ -287,7 +317,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
@@ -304,36 +334,50 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="install.html">
-    Installation
+  <a class="nav-link nav-internal" href="get_started.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="whatsnew.html">
+    What’s new in PySTRA 2.0
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="user_guide.html">
+    User guide
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="tutorial.html">
-    Tutorials
+    Examples
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="api.html">
-    API Reference
+    API reference
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="theory.html">
-    Theoretical Background
+    Theory
   </a>
 </li>
 
 
-<li class="nav-item current active">
-  <a class="nav-link nav-internal" href="#">
-    References
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="migrating.html">
+    Migrating from 1.x to 2.0
   </a>
 </li>
 
@@ -345,9 +389,16 @@
 </li>
 
 
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    References
+  </a>
+</li>
+
+
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="developer.html">
-    Instructions for Developers
+    Contributing to PySTRA
   </a>
 </li>
 
@@ -364,15 +415,15 @@
           <div class="navbar-item">
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
-  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -407,7 +458,7 @@
   </div>
   
     <div class="sidebar-primary-items__start sidebar-primary__section">
-        <div class="sidebar-primary-item pst-sidebar-collapse"><button id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
   <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
     <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
   </svg>
@@ -419,7 +470,10 @@
 <nav class="bd-docs-nav bd-links"
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
-  <div class="bd-toc-item navbar-nav"></div>
+  <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="citing.html">Citing PySTRA and its methods</a></li>
+</ul>
+</div>
 </nav></div>
     </div>
   
@@ -455,7 +509,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">References</span></li>
@@ -477,7 +531,17 @@
                   
   <section id="references">
 <h1>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h1>
-<div role="list" class="citation-list">
+<span class="target" id="references-rst-ref-lebrun-dutfoy-2009a"><span id="ref-lebrun-dutfoy-2009a"></span></span><div role="list" class="citation-list">
+<div class="citation" id="lebrundutfoy2009a" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>LebrunDutfoy2009a<span class="fn-bracket">]</span></span>
+<p>Lebrun, R. and Dutfoy, A. (2009). “A generalization of the Nataf transformation to distributions with elliptical copula”. Probabilistic Engineering Mechanics, 24, 172–178. <a class="reference external" href="https://doi.org/10.1016/j.probengmech.2008.05.001">doi:10.1016/j.probengmech.2008.05.001</a>.</p>
+</div>
+</div>
+<span class="target" id="references-rst-ref-lebrun-dutfoy-2009b"><span id="ref-lebrun-dutfoy-2009b"></span></span><div role="list" class="citation-list">
+<div class="citation" id="lebrundutfoy2009b" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>LebrunDutfoy2009b<span class="fn-bracket">]</span></span>
+<p>Lebrun, R. and Dutfoy, A. (2009). “Do Rosenblatt and Nataf isoprobabilistic transformations really differ?” Probabilistic Engineering Mechanics, 24, 577–584. <a class="reference external" href="https://doi.org/10.1016/j.probengmech.2009.04.006">doi:10.1016/j.probengmech.2009.04.006</a>.</p>
+</div>
 <div class="citation" id="bourinet2009" role="doc-biblioentry">
 <span class="label"><span class="fn-bracket">[</span>Bourinet2009<span class="fn-bracket">]</span></span>
 <p>J.-M. Bourinet, C. Mattrand, and V Dubourg. A review of recent features and improvements added to FERUM software. In Proc. of the 10th International Conference on Structural Safety and Reliability (ICOSSAR’09), Osaka, Japan, 2009.</p>
@@ -535,16 +599,16 @@
 <p>Nowak, Andrzej S. and Kevin R. Collins (2000). Reliability of Structures. first edition. McGraw-Hill civil engineering series. McGraw-Hill Higher Education. isbn: 9780070481633.</p>
 </div>
 </div>
-<span class="target" id="ref-ditlevsen-2007"></span><div role="list" class="citation-list">
+<span class="target" id="references-rst-ref-ditlevsen-2007"><span id="ref-ditlevsen-2007"></span></span><div role="list" class="citation-list">
 <div class="citation" id="ditlevsen2007" role="doc-biblioentry">
 <span class="label"><span class="fn-bracket">[</span>Ditlevsen2007<span class="fn-bracket">]</span></span>
 <p>Ditlevsen, Ove and Henrik O. Madsen (2007). Structural Reliability Methods. Internet edition 2.3.7. published online. Chichester, UK: John Wiley and Sons.</p>
 </div>
 </div>
-<span class="target" id="ref-ditlevsen-1979"></span><div role="list" class="citation-list">
+<span class="target" id="references-rst-ref-ditlevsen-1979"><span id="ref-ditlevsen-1979"></span></span><div role="list" class="citation-list">
 <div class="citation" id="ditlevsen1979" role="doc-biblioentry">
 <span class="label"><span class="fn-bracket">[</span>Ditlevsen1979<span class="fn-bracket">]</span></span>
-<p>Ditlevsen, O. (1979). “Narrow reliability bounds for structural systems”. Journal of Structural Mechanics, 7(4), 435-451. <a class="reference external" href="https://doi.org/10.1080/03601217908905328">doi:10.1080/03601217908905328</a>.</p>
+<p>Ditlevsen, O. (1979). “Narrow reliability bounds for structural systems”. Journal of Structural Mechanics, 7(4), 453-472. <a class="reference external" href="https://doi.org/10.1080/03601217908905329">doi:10.1080/03601217908905329</a>.</p>
 </div>
 <div class="citation" id="baker2010" role="doc-biblioentry">
 <span class="label"><span class="fn-bracket">[</span>Baker2010<span class="fn-bracket">]</span></span>
@@ -565,6 +629,18 @@
 <div class="citation" id="fischer2012lqi" role="doc-biblioentry">
 <span class="label"><span class="fn-bracket">[</span>Fischer2012LQI<span class="fn-bracket">]</span></span>
 <p>Fischer, K., Barnardo-Viljoen, C., and Faber, M. H. (2012). Deriving target reliabilities from the LQI. LQI Symposium, Kgs. Lyngby, Denmark, August 21-23, 2012. Available via <a class="reference external" href="https://www.researchgate.net/publication/289533079_Deriving_target_reliabilities_from_the_LQI">ResearchGate</a>.</p>
+</div>
+<div class="citation" id="fischer2013marginalcost" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>Fischer2013MarginalCost<span class="fn-bracket">]</span></span>
+<p>Fischer, K., Virguez, E., Sánchez-Silva, M., and Faber, M. H. (2013). “On the assessment of marginal life saving costs for risk acceptance criteria”. Structural Safety, 44, 37-46. <a class="reference external" href="https://doi.org/10.1016/j.strusafe.2013.05.001">doi:10.1016/j.strusafe.2013.05.001</a>.</p>
+</div>
+<div class="citation" id="iso2394" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>ISO2394<span class="fn-bracket">]</span></span>
+<p>International Organization for Standardization (2015). ISO 2394:2015, General principles on reliability for structures. Geneva: ISO.</p>
+</div>
+<div class="citation" id="jcsspmc2001" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>JCSSPMC2001<span class="fn-bracket">]</span></span>
+<p>Joint Committee on Structural Safety (JCSS). (2001). Probabilistic Model Code. 12th draft. PDF: <a class="reference external" href="https://www.jcss-lc.org/publications/jcsspmc/part_i.pdf">JCSS</a>.</p>
 </div>
 <div class="citation" id="jcss2008riskassessment" role="doc-biblioentry">
 <span class="label"><span class="fn-bracket">[</span>JCSS2008RiskAssessment<span class="fn-bracket">]</span></span>
@@ -594,9 +670,17 @@
 <span class="label"><span class="fn-bracket">[</span>PandeyWangCheng2015Renewal<span class="fn-bracket">]</span></span>
 <p>Pandey, M. D., Wang, Z., and Cheng, T. (2015). Stochastic Renewal Process Models for Life Cycle Cost and Utility Analysis. In Proceedings of the 12th International Conference on Applications of Statistics and Probability in Civil Engineering (ICASP12), Vancouver, Canada. <a class="reference external" href="https://doi.org/10.14288/1.0076240">doi:10.14288/1.0076240</a>.</p>
 </div>
+<div class="citation" id="rackwitz2000codemaking" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>Rackwitz2000CodeMaking<span class="fn-bracket">]</span></span>
+<p>Rackwitz, R. (2000). “Optimization - the basis of code-making and reliability verification”. Structural Safety, 22(1), 27-60. <a class="reference external" href="https://doi.org/10.1016/S0167-4730(99)00037-5">doi:10.1016/S0167-4730(99)00037-5</a>.</p>
+</div>
 <div class="citation" id="rackwitz2002lqi" role="doc-biblioentry">
 <span class="label"><span class="fn-bracket">[</span>Rackwitz2002LQI<span class="fn-bracket">]</span></span>
 <p>Rackwitz, R. (2002). “Optimization and risk acceptability based on the Life Quality Index”. Structural Safety, 24(2-4), 297-331. <a class="reference external" href="https://doi.org/10.1016/S0167-4730(02)00029-2">doi:10.1016/S0167-4730(02)00029-2</a>.</p>
+</div>
+<div class="citation" id="rackwitz2004discounting" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>Rackwitz2004Discounting<span class="fn-bracket">]</span></span>
+<p>Rackwitz, R. (2004). “The effect of discounting, different mortality reduction schemes and predictive cohort life tables on risk acceptability criteria”. Reliability Engineering &amp; System Safety, 84(3), 337-360. <a class="reference external" href="https://doi.org/10.1016/j.ress.2003.12.001">doi:10.1016/j.ress.2003.12.001</a>.</p>
 </div>
 <div class="citation" id="rackwitz2008lqi" role="doc-biblioentry">
 <span class="label"><span class="fn-bracket">[</span>Rackwitz2008LQI<span class="fn-bracket">]</span></span>
@@ -605,6 +689,10 @@
 <div class="citation" id="schubert2009lqi" role="doc-biblioentry">
 <span class="label"><span class="fn-bracket">[</span>Schubert2009LQI<span class="fn-bracket">]</span></span>
 <p>Schubert, M. and Faber, M. H. (2009). Examples on the Application of the LQI Criterion. JCSS Documents on Risk Assessment in Engineering, Joint Committee on Structural Safety, June 2009. PDF: <a class="reference external" href="https://www.jcss-lc.org/publications/raie/11_example_jcss_ms_2.pdf">JCSS</a>.</p>
+</div>
+<div class="citation" id="steenbergen2018target" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>Steenbergen2018Target<span class="fn-bracket">]</span></span>
+<p>Steenbergen, R. D. J. M., Rózsás, Á., and Vrouwenvelder, A. C. W. M. (2018). Target reliability of new and existing structures - A general framework for code making. HERON, 63(3), 219-242. PDF: <a class="reference external" href="https://publications.tno.nl/publication/34636462/D4WiY8/steenbergen-2018-target.pdf">TNO</a>.</p>
 </div>
 <div class="citation" id="streicher2008lqi" role="doc-biblioentry">
 <span class="label"><span class="fn-bracket">[</span>Streicher2008LQI<span class="fn-bracket">]</span></span>
@@ -645,6 +733,44 @@
 <span class="label"><span class="fn-bracket">[</span>Rosenblatt1952<span class="fn-bracket">]</span></span>
 <p>Rosenblatt, Murray (1952). “Remarks on a Multivariate Transformation”. In: The Annals of Mathematical Statistics Vol 23.No 3, pp. 470–472.</p>
 </div>
+<div class="citation" id="ghoudi1998" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>Ghoudi1998<span class="fn-bracket">]</span></span>
+<p>Ghoudi, K., Khoudraji, A. and Rivest, L.-P. (1998). “Propriétés statistiques des copules de valeurs extrêmes bidimensionnelles”. Canadian Journal of Statistics, 26(1), 187–197. <a class="reference external" href="https://doi.org/10.2307/3315683">doi:10.2307/3315683</a>.</p>
+</div>
+<div class="citation" id="gudendorfsegers2010" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>GudendorfSegers2010<span class="fn-bracket">]</span></span>
+<p>Gudendorf, G. and Segers, J. (2010). “Extreme-value copulas”. In: Jaworski, P., Durante, F., Härdle, W. K. and Rychlik, T. (eds.), Copula Theory and Its Applications, Lecture Notes in Statistics 198, pp. 127–145. Springer. <a class="reference external" href="https://doi.org/10.1007/978-3-642-12465-5_6">doi:10.1007/978-3-642-12465-5_6</a>.</p>
+</div>
+<div class="citation" id="gumbel1960" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>Gumbel1960<span class="fn-bracket">]</span></span>
+<p>Gumbel, E. J. (1960). “Distributions des valeurs extrêmes en plusieurs dimensions”. Publications de l’Institut de Statistique de l’Université de Paris, 9, 171–173.</p>
+</div>
+<div class="citation" id="hougaard1986" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>Hougaard1986<span class="fn-bracket">]</span></span>
+<p>Hougaard, P. (1986). “A class of multivariate failure time distributions”. Biometrika, 73(3), 671–678. <a class="reference external" href="https://doi.org/10.1093/biomet/73.3.671">doi:10.1093/biomet/73.3.671</a>.</p>
+</div>
+<div class="citation" id="kanter1975" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>Kanter1975<span class="fn-bracket">]</span></span>
+<p>Kanter, M. (1975). “Stable densities under change of scale and total variation inequalities”. The Annals of Probability, 3(4), 697–707. <a class="reference external" href="https://doi.org/10.1214/aop/1176996309">doi:10.1214/aop/1176996309</a>.</p>
+</div>
+<div class="citation" id="pickands1981" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>Pickands1981<span class="fn-bracket">]</span></span>
+<p>Pickands, J. (1981). “Multivariate extreme value distributions”. Bulletin of the International Statistical Institute, 49, 859–878.</p>
+</div>
+<div class="citation" id="stephenson2003" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>Stephenson2003<span class="fn-bracket">]</span></span>
+<p>Stephenson, A. (2003). “Simulating multivariate extreme value distributions of logistic type”. Extremes, 6(1), 49–59. <a class="reference external" href="https://doi.org/10.1023/A:1026277229992">doi:10.1023/A:1026277229992</a>.</p>
+</div>
+</div>
+<span class="target" id="references-rst-ref-tawn-1988"><span id="ref-tawn-1988"></span></span><div role="list" class="citation-list">
+<div class="citation" id="tawn1988" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>Tawn1988<span class="fn-bracket">]</span></span>
+<p>Tawn, J. A. (1988). “Bivariate extreme value theory: models and estimation”. Biometrika, 75(3), 397–415. <a class="reference external" href="https://doi.org/10.1093/biomet/75.3.397">doi:10.1093/biomet/75.3.397</a>.</p>
+</div>
+<div class="citation" id="tawn1990" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>Tawn1990<span class="fn-bracket">]</span></span>
+<p>Tawn, J. A. (1990). “Modelling multivariate extreme value distributions”. Biometrika, 77(2), 245–253. <a class="reference external" href="https://doi.org/10.1093/biomet/77.2.245">doi:10.1093/biomet/77.2.245</a>.</p>
+</div>
 <div class="citation" id="aubeck2001" role="doc-biblioentry">
 <span class="label"><span class="fn-bracket">[</span>AuBeck2001<span class="fn-bracket">]</span></span>
 <p>Au, S. K., &amp; Beck, J. L. (2001). Estimation of small failure probabilities in high dimensions by subset simulation. Probabilistic Engineering Mechanics, 16(4), 263–277.</p>
@@ -660,28 +786,78 @@
 <p>Schuëller, G. I., &amp; Pradlwarter, H. J. (2007). Benchmark study on reliability estimation in higher dimensions of structural systems — An overview. Structural Safety, 29(3), 167–182.</p>
 </div>
 </div>
-<span class="target" id="ref-schueremans-2005"></span><div role="list" class="citation-list">
+<span class="target" id="references-rst-ref-schueremans-2005"><span id="ref-schueremans-2005"></span></span><div role="list" class="citation-list">
 <div class="citation" id="schueremans2005" role="doc-biblioentry">
 <span class="label"><span class="fn-bracket">[</span>Schueremans2005<span class="fn-bracket">]</span></span>
 <p>Schueremans, L. &amp; Van Gemert, D. (2005). “Benefit of splines and neural networks in simulation based structural reliability analysis”. Structural Safety, 27(3), 246-261. <a class="reference external" href="https://doi.org/10.1016/j.strusafe.2004.11.001">doi:10.1016/j.strusafe.2004.11.001</a>.</p>
 </div>
 </div>
-<span class="target" id="ref-maincon-2000"></span><div role="list" class="citation-list">
+<span class="target" id="references-rst-ref-maincon-2000"><span id="ref-maincon-2000"></span></span><div role="list" class="citation-list">
 <div class="citation" id="maincon2000" role="doc-biblioentry">
 <span class="label"><span class="fn-bracket">[</span>Maincon2000<span class="fn-bracket">]</span></span>
 <p>Mainçon, P. (2000). “A first order reliability method for series systems”. Structural Safety, 22(1), 5-26. <a class="reference external" href="https://doi.org/10.1016/S0167-4730(99)00036-3">doi:10.1016/S0167-4730(99)00036-3</a>.</p>
 </div>
 </div>
-<span class="target" id="ref-song-2003"></span><div role="list" class="citation-list">
+<span class="target" id="references-rst-ref-song-2003"><span id="ref-song-2003"></span></span><div role="list" class="citation-list">
 <div class="citation" id="song2003" role="doc-biblioentry">
 <span class="label"><span class="fn-bracket">[</span>Song2003<span class="fn-bracket">]</span></span>
 <p>Song, J. and Der Kiureghian, A. (2003). “Bounds on system reliability by linear programming”. Journal of Engineering Mechanics, 129(6), 627-636. <a class="reference external" href="https://doi.org/10.1061/(ASCE)0733-9399(2003)129:6(627)">doi:10.1061/(ASCE)0733-9399(2003)129:6(627)</a>.</p>
 </div>
+<div class="citation" id="lawson1995" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>Lawson1995<span class="fn-bracket">]</span></span>
+<p>Lawson, C. L. and Hanson, R. J. (1995). Solving Least Squares Problems. Philadelphia: SIAM. <a class="reference external" href="https://doi.org/10.1137/1.9781611971217">doi:10.1137/1.9781611971217</a>.</p>
 </div>
-<span class="target" id="ref-daniels-1945"></span><div role="list" class="citation-list">
+</div>
+<span class="target" id="references-rst-ref-daniels-1945"><span id="ref-daniels-1945"></span></span><div role="list" class="citation-list">
 <div class="citation" id="daniels1945" role="doc-biblioentry">
 <span class="label"><span class="fn-bracket">[</span>Daniels1945<span class="fn-bracket">]</span></span>
 <p>Daniels, H. E. (1945). “The statistical theory of the strength of bundles of threads. I”. Proceedings of the Royal Society of London. Series A, Mathematical and Physical Sciences, 183(995), 405-435. <a class="reference external" href="https://doi.org/10.1098/rspa.1945.0011">doi:10.1098/rspa.1945.0011</a>.</p>
+</div>
+</div>
+<span class="target" id="references-rst-ref-ang-tang-1984"><span id="ref-ang-tang-1984"></span></span><div role="list" class="citation-list">
+<div class="citation" id="angtang1984" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>AngTang1984<span class="fn-bracket">]</span></span>
+<p>Ang, A. H.-S. and Tang, W. H. (1984). Probability Concepts in Engineering Planning and Design, Volume II: Decision, Risk, and Reliability. New York: John Wiley and Sons.</p>
+</div>
+<div class="citation" id="dutfoylebrun2006" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>DutfoyLebrun2006<span class="fn-bracket">]</span></span>
+<p>Dutfoy, A. and Lebrun, R. (2006). “The Strong Maximum Test: an efficient way to assess the quality of a design point”. PSAM8, New Orleans. Algorithm described in the <a class="reference external" href="https://openturns.github.io/openturns/latest/theory/reliability_sensitivity/strong_maximum_test.html">OpenTURNS theory documentation</a>.</p>
+</div>
+<div class="citation" id="echard2011" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>Echard2011<span class="fn-bracket">]</span></span>
+<p>Echard, B., Gayton, N., &amp; Lemaire, M. (2011). AK-MCS: An active learning reliability method combining Kriging and Monte Carlo Simulation. Structural Safety, 33(2), 145–154.</p>
+</div>
+<div class="citation" id="bichon2008" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>Bichon2008<span class="fn-bracket">]</span></span>
+<p>Bichon, B. J., Eldred, M. S., Swiler, L. P., Mahadevan, S., &amp; McFarland, J. M. (2008). Efficient global reliability analysis for nonlinear implicit performance functions. AIAA Journal, 46(10), 2459–2468.</p>
+</div>
+<div class="citation" id="moustapha2022" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>Moustapha2022<span class="fn-bracket">]</span></span>
+<p>Moustapha, M., Marelli, S., &amp; Sudret, B. (2022). Active learning for structural reliability: Survey, general framework and benchmark. Structural Safety, 96, 102174. <a class="reference external" href="https://doi.org/10.1016/j.strusafe.2021.102174">doi:10.1016/j.strusafe.2021.102174</a>.</p>
+</div>
+<div class="citation" id="marellisudret2018" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>MarelliSudret2018<span class="fn-bracket">]</span></span>
+<p>Marelli, S. and Sudret, B. (2018). An active-learning algorithm that combines sparse polynomial chaos expansions and bootstrap for structural reliability analysis. Structural Safety, 75, 67–74. <a class="reference external" href="https://doi.org/10.1016/j.strusafe.2018.06.003">doi:10.1016/j.strusafe.2018.06.003</a>.</p>
+</div>
+<div class="citation" id="blatmansudret2011" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>BlatmanSudret2011<span class="fn-bracket">]</span></span>
+<p>Blatman, G. and Sudret, B. (2011). Adaptive sparse polynomial chaos expansion based on Least Angle Regression. Journal of Computational Physics, 230, 2345–2367. <a class="reference external" href="https://doi.org/10.1016/j.jcp.2010.12.021">doi:10.1016/j.jcp.2010.12.021</a>.</p>
+</div>
+<div class="citation" id="teixeiranogaloconnor2021" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>TeixeiraNogalOConnor2021<span class="fn-bracket">]</span></span>
+<p>Teixeira, R., Nogal, M., and O’Connor, A. (2021). Adaptive approaches in metamodel-based reliability analysis: A review. Structural Safety, 89, 102019. <a class="reference external" href="https://doi.org/10.1016/j.strusafe.2020.102019">doi:10.1016/j.strusafe.2020.102019</a>.</p>
+</div>
+<div class="citation" id="cotteretal2013" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>CotterEtAl2013<span class="fn-bracket">]</span></span>
+<p>Cotter, S. L., Roberts, G. O., Stuart, A. M., &amp; White, D. (2013). MCMC methods for functions: Modifying old algorithms to make them faster. Statistical Science, 28(3), 424–446. <a class="reference external" href="https://doi.org/10.1214/13-STS421">doi:10.1214/13-STS421</a>.</p>
+</div>
+</div>
+<div class="toctree-wrapper compound">
+</div>
+<div role="list" class="citation-list">
+<div class="citation" id="maechler2012" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>Maechler2012<span class="fn-bracket">]</span></span>
+<p>Mächler, M. (2012). Accurately computing log(1 − exp(−|a|)), assessed by the Rmpfr package. Vignette of the R package Rmpfr. <a class="reference external" href="https://cran.r-project.org/web/packages/Rmpfr/vignettes/log1mexp-note.pdf">CRAN</a>.</p>
 </div>
 </div>
 </section>
@@ -697,20 +873,20 @@
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="theory.html"
+       href="changelog.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Theoretical Background</p>
+        <p class="prev-next-title">Changelog</p>
       </div>
     </a>
     <a class="right-next"
-       href="changelog.html"
+       href="citing.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Changelog</p>
+        <p class="prev-next-title">Citing PySTRA and its methods</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -721,7 +897,7 @@
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
@@ -729,7 +905,7 @@
 
   
   <div class="tocsection editthispage">
-    <a href="https://github.com/pystra/pystra/edit/main/docs/source/references.rst">
+    <a href="https://github.com/pystra/pystra/edit/v2.0/docs/source/references.rst">
       <i class="fa-solid fa-pencil"></i>
       
       
@@ -754,8 +930,8 @@
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="_static/scripts/bootstrap.js?digest=cb8930eaaf36d9849b67"></script>
-<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=cb8930eaaf36d9849b67"></script>
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -775,8 +951,7 @@
         <div class="footer-item">
 
   <p class="sphinx-version">
-    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
-    <br/>
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
   </p>
 </div>
       
@@ -786,11 +961,12 @@
   
     <div class="footer-items__end">
       
-        <div class="footer-item">
-<p class="theme-version">
-  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.21.0.
-</p></div>
+        <div class="footer-item"><nav aria-label="Project links" class="project-links">
+  <a href="migrating.html">Migration</a>
+  <a href="citing.html">Cite PySTRA</a>
+  <a href="developer.html">Contributing</a>
+  <a href="https://pystra.github.io/pystra/">Stable 1.x documentation</a>
+</nav></div>
       
     </div>
   

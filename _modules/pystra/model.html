@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 
 
@@ -7,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>pystra.model &#8212; PySTRA 1.6.0 documentation</title>
+    <title>pystra.model &#8212; PySTRA 2.0.0 documentation</title>
   
   
   
@@ -26,29 +25,34 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=cb8930eaaf36d9849b67" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=cb8930eaaf36d9849b67" rel="stylesheet" />
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
-    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=9bc076a2" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=a54fd074" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../_static/scripts/fontawesome.js?digest=cb8930eaaf36d9849b67"></script>
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=cb8930eaaf36d9849b67" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=cb8930eaaf36d9849b67" />
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=72d88caf"></script>
+    <script src="../../_static/documentation_options.js?v=51b770b3"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=ccd31ad0"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/pystra/model';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.6.0" />
+  <meta name="docsearch:version" content="2.0.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -92,11 +96,14 @@
   <div class="pst-async-banner-revealer d-none">
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">These pages document PySTRA 2.0. The 1.x documentation is at <a href="https://pystra.github.io/pystra/">pystra.github.io/pystra</a>.</div>
+</aside>
 
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -120,11 +127,13 @@
       
     
     
-    <img src="../../_static/icon_pystra_small.png" class="logo__image only-light" alt="PySTRA 1.6.0 documentation - Home"/>
-    <img src="../../_static/icon_pystra_small.png" class="logo__image only-dark pst-js-only" alt="PySTRA 1.6.0 documentation - Home"/>
+    <img src="../../_static/icon_pystra_small.png" class="logo__image only-light" alt="PySTRA 2.0.0 documentation - Home"/>
+    <img src="../../_static/icon_pystra_small.png" class="logo__image only-dark pst-js-only" alt="PySTRA 2.0.0 documentation - Home"/>
   
   
 </a></div>
+    
+      <div class="navbar-item"><a class="version-status" href="../../install.html" aria-label="Documentation version 2.0.0: installation instructions">2.0.0</a></div>
     
   </div>
   
@@ -137,36 +146,36 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../install.html">
-    Installation
+  <a class="nav-link nav-internal" href="../../get_started.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../whatsnew.html">
+    What’s new in PySTRA 2.0
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../user_guide.html">
+    User guide
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../tutorial.html">
-    Tutorials
+    Examples
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../api.html">
-    API Reference
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../theory.html">
-    Theoretical Background
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../references.html">
-    References
+    API reference
   </a>
 </li>
 
@@ -179,6 +188,20 @@
                 <ul id="pst-nav-more-links" class="dropdown-menu">
                     
 <li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../theory.html">
+    Theory
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../migrating.html">
+    Migrating from 1.x to 2.0
+  </a>
+</li>
+
+
+<li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="../../changelog.html">
     Changelog
   </a>
@@ -186,8 +209,15 @@
 
 
 <li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../references.html">
+    References
+  </a>
+</li>
+
+
+<li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="../../developer.html">
-    Instructions for Developers
+    Contributing to PySTRA
   </a>
 </li>
 
@@ -205,7 +235,7 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -216,15 +246,15 @@
         <div class="navbar-item">
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
-  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -261,7 +291,7 @@
   
     <div class="navbar-persistent--mobile">
 
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -282,7 +312,7 @@
       
         
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
         
 
@@ -299,36 +329,50 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../install.html">
-    Installation
+  <a class="nav-link nav-internal" href="../../get_started.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../whatsnew.html">
+    What’s new in PySTRA 2.0
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../user_guide.html">
+    User guide
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../tutorial.html">
-    Tutorials
+    Examples
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../api.html">
-    API Reference
+    API reference
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../theory.html">
-    Theoretical Background
+    Theory
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../references.html">
-    References
+  <a class="nav-link nav-internal" href="../../migrating.html">
+    Migrating from 1.x to 2.0
   </a>
 </li>
 
@@ -341,8 +385,15 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../references.html">
+    References
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../../developer.html">
-    Instructions for Developers
+    Contributing to PySTRA
   </a>
 </li>
 
@@ -359,15 +410,15 @@
           <div class="navbar-item">
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
-  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -433,7 +484,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -457,40 +508,69 @@
                 <article class="bd-article">
                   
   <h1>Source code for pystra.model</h1><div class="highlight"><pre>
-<span></span><span class="c1"># -*- coding: utf-8 -*-</span>
+<span></span><span class="sd">"""Named stochastic models and physical limit-state evaluation."""</span>
 
-<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">.distributions</span><span class="w"> </span><span class="kn">import</span> <span class="n">Distribution</span><span class="p">,</span> <span class="n">Constant</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">inspect</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Mapping</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">OrderedDict</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">types</span><span class="w"> </span><span class="kn">import</span> <span class="n">MappingProxyType</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">NDArray</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">pystra</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">_pystra</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.distributions</span><span class="w"> </span><span class="kn">import</span> <span class="n">Distribution</span><span class="p">,</span> <span class="n">Constant</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">ModelError</span><span class="p">,</span> <span class="n">AnalysisError</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"StochasticModel"</span><span class="p">,</span> <span class="s2">"LimitState"</span><span class="p">]</span>
 
 
 <div class="viewcode-block" id="StochasticModel">
 <a class="viewcode-back" href="../../gen/pystra.model.StochasticModel.html#pystra.model.StochasticModel">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">StochasticModel</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Stochastic model</span>
+<span class="w">    </span><span class="sd">"""Named random variables, constants and their dependence model.</span>
 
-<span class="sd">    Attributes can be accessed via properties or the legacy getter methods::</span>
+<span class="sd">    Random variables and constants are added with :meth:`add_variable`.</span>
+<span class="sd">    Random-variable insertion order defines correlation rows and columns</span>
+<span class="sd">    and the columns accepted by :meth:`LimitState.evaluate`.</span>
 
-<span class="sd">        model.constants          # preferred</span>
-<span class="sd">        model.getConstants()     # legacy, equivalent</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    joint_distribution : JointDistribution, optional</span>
+<span class="sd">        Initial marginals and explicit copula. Omit it to add variables</span>
+<span class="sd">        individually and specify physical correlation or a copula later.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    The names and marginal-distribution properties expose the stored lists;</span>
+<span class="sd">    the constants property is a read-only view of stored constant values.</span>
 <span class="sd">    """</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Use ordered dictionary to make sure that the order corresponds to the</span>
-<span class="sd">        correlation matrix</span>
-<span class="sd">        """</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">joint_distribution</span><span class="p">:</span> <span class="s2">"_pystra.JointDistribution | None"</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">variables</span> <span class="o">=</span> <span class="n">OrderedDict</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_names</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_marg</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_correlation</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_correlation_explicit</span> <span class="o">=</span> <span class="kc">False</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_Ro</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_call_function</span> <span class="o">=</span> <span class="mi">0</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_consts</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_copula</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">joint_distribution</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">.dependence.joint</span><span class="w"> </span><span class="kn">import</span> <span class="n">JointDistribution</span>
 
-<div class="viewcode-block" id="StochasticModel.addVariable">
-<a class="viewcode-back" href="../../gen/pystra.model.StochasticModel.html#pystra.model.StochasticModel.addVariable">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">addVariable</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">obj</span><span class="p">):</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">joint_distribution</span><span class="p">,</span> <span class="n">JointDistribution</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"Expected a JointDistribution"</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">marginal</span> <span class="ow">in</span> <span class="n">joint_distribution</span><span class="o">.</span><span class="n">marginals</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">add_variable</span><span class="p">(</span><span class="n">marginal</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">set_copula</span><span class="p">(</span><span class="n">joint_distribution</span><span class="o">.</span><span class="n">copula</span><span class="p">)</span>
+
+<div class="viewcode-block" id="StochasticModel.add_variable">
+<a class="viewcode-back" href="../../gen/pystra.model.StochasticModel.html#pystra.model.StochasticModel.add_variable">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_variable</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">obj</span><span class="p">:</span> <span class="n">Distribution</span> <span class="o">|</span> <span class="n">Constant</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Add a random variable or constant to the model.</span>
 
 <span class="sd">        Parameters</span>
@@ -498,126 +578,248 @@
 <span class="sd">        obj : Distribution or Constant</span>
 <span class="sd">            The variable to add.  Distributions are treated as random</span>
 <span class="sd">            variables; Constants are stored separately and passed as</span>
-<span class="sd">            fixed values to the limit state function.</span>
+<span class="sd">            fixed values to the limit-state function.</span>
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
-<span class="sd">        Exception</span>
+<span class="sd">        ModelError</span>
 <span class="sd">            If *obj* is not a Distribution or Constant, or if a</span>
-<span class="sd">            variable with the same name already exists.</span>
+<span class="sd">            variable with the same name already exists. Add all random</span>
+<span class="sd">            variables before explicitly setting correlation or a copula.</span>
 <span class="sd">        """</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">Distribution</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">Constant</span><span class="p">)):</span>
-            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s2">"Input is not a Distribution or Constant object"</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="n">ModelError</span><span class="p">(</span><span class="s2">"Input is not a Distribution or Constant object"</span><span class="p">)</span>
 
-        <span class="k">if</span> <span class="n">obj</span><span class="o">.</span><span class="n">getName</span><span class="p">()</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_names</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="sa">f</span><span class="s1">'variable name "</span><span class="si">{</span><span class="n">obj</span><span class="o">.</span><span class="n">getName</span><span class="p">()</span><span class="si">}</span><span class="s1">" already exists'</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">obj</span><span class="o">.</span><span class="n">get_name</span><span class="p">()</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_names</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ModelError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'variable name "</span><span class="si">{</span><span class="n">obj</span><span class="o">.</span><span class="n">get_name</span><span class="p">()</span><span class="si">}</span><span class="s1">" already exists'</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">Distribution</span><span class="p">)</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_copula</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Add all random variables before setting the copula"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">Distribution</span><span class="p">)</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_correlation_explicit</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ModelError</span><span class="p">(</span><span class="s2">"Add all random variables before setting correlation"</span><span class="p">)</span>
 
         <span class="c1"># append the variable name</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_names</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">obj</span><span class="o">.</span><span class="n">getName</span><span class="p">())</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_names</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">obj</span><span class="o">.</span><span class="n">get_name</span><span class="p">())</span>
 
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">Distribution</span><span class="p">):</span>
             <span class="c1"># append marginal distribution</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_marg</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
             <span class="c1"># append the Distribution object to the variables (ordered) dictionary</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="n">obj</span><span class="o">.</span><span class="n">getName</span><span class="p">()]</span> <span class="o">=</span> <span class="n">obj</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="n">obj</span><span class="o">.</span><span class="n">get_name</span><span class="p">()]</span> <span class="o">=</span> <span class="n">obj</span>
             <span class="c1"># update the default correlation matrix, in accordance with the number of variables</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_correlation</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_marg</span><span class="p">))</span>
         <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">Constant</span><span class="p">):</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_consts</span><span class="p">[</span><span class="n">obj</span><span class="o">.</span><span class="n">getName</span><span class="p">()]</span> <span class="o">=</span> <span class="n">obj</span><span class="o">.</span><span class="n">getValue</span><span class="p">()</span></div>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_consts</span><span class="p">[</span><span class="n">obj</span><span class="o">.</span><span class="n">get_name</span><span class="p">()]</span> <span class="o">=</span> <span class="n">obj</span><span class="o">.</span><span class="n">value</span></div>
 
 
     <span class="c1"># ---- Properties (preferred access) ----</span>
 
-    <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">constants</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Dictionary of constant name → value pairs."""</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_consts</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="n">items</span> <span class="o">=</span> <span class="p">[</span><span class="nb">repr</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_marg</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span>
+            <span class="sa">f</span><span class="s2">"Constant(</span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">, value=</span><span class="si">{</span><span class="n">value</span><span class="si">!r}</span><span class="s2">)"</span>
+            <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_consts</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+        <span class="p">]</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"StochasticModel([</span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">items</span><span class="p">)</span><span class="si">}</span><span class="s2">])"</span>
 
     <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">names</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">constants</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Read-only mapping of constant names to values."""</span>
+        <span class="k">return</span> <span class="n">MappingProxyType</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_consts</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">names</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""List of all variable and constant names, in insertion order."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_names</span>
 
     <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">n_marg</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">n_marg</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Number of marginal (stochastic) distributions."""</span>
         <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_marg</span><span class="p">)</span>
 
     <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">marginal_distributions</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">marginal_distributions</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Distribution</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""List of marginal Distribution objects."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_marg</span>
 
     <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">correlation</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">correlation</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Correlation matrix (n × n numpy array)."""</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_correlation</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_correlation</span><span class="p">()</span>
 
     <span class="nd">@correlation</span><span class="o">.</span><span class="n">setter</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">correlation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_correlation</span> <span class="o">=</span> <span class="n">value</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">correlation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="s2">"_pystra.CorrelationMatrix | ArrayLike"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">set_correlation</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
 
     <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">modified_correlation</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">copula</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"_pystra.dependence.copula.Copula | None"</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Explicit dependence specification, or None for legacy Pearson input."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_copula</span>
+
+    <span class="nd">@copula</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">copula</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="s2">"_pystra.dependence.copula.Copula"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">set_copula</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">modified_correlation</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Modified (Nataf) correlation matrix Ro."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_Ro</span>
 
     <span class="nd">@modified_correlation</span><span class="o">.</span><span class="n">setter</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">modified_correlation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">modified_correlation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_Ro</span> <span class="o">=</span> <span class="n">value</span>
 
     <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">call_function</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">call_function</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Cumulative number of limit-state function evaluations."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_call_function</span>
 
     <span class="nd">@call_function</span><span class="o">.</span><span class="n">setter</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">call_function</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">call_function</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_call_function</span> <span class="o">=</span> <span class="n">value</span>
 
-    <span class="c1"># ---- Legacy getter/setter methods (kept for backward compatibility) ----</span>
+    <span class="c1"># Named access and dependence configuration</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">getConstants</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_consts</span>
+<div class="viewcode-block" id="StochasticModel.get_variables">
+<a class="viewcode-back" href="../../gen/pystra.model.StochasticModel.html#pystra.model.StochasticModel.get_variables">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_variables</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">OrderedDict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Distribution</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Return the stored mapping of random-variable names to distributions."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">variables</span></div>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">getVariables</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">variables</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">getVariable</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+<div class="viewcode-block" id="StochasticModel.variable">
+<a class="viewcode-back" href="../../gen/pystra.model.StochasticModel.html#pystra.model.StochasticModel.variable">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">variable</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Distribution</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the random variable called *name*."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="n">name</span><span class="p">]</span></div>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">getNames</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_names</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">getLenMarginalDistributions</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_marg</span><span class="p">)</span>
+<div class="viewcode-block" id="StochasticModel.get_names">
+<a class="viewcode-back" href="../../gen/pystra.model.StochasticModel.html#pystra.model.StochasticModel.get_names">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_names</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Return the stored names in variable and constant insertion order."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_names</span></div>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">getMarginalDistributions</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_marg</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">setMarginalDistributions</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">marg</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_marg</span> <span class="o">=</span> <span class="n">marg</span>
+<div class="viewcode-block" id="StochasticModel.get_len_marginal_distributions">
+<a class="viewcode-back" href="../../gen/pystra.model.StochasticModel.html#pystra.model.StochasticModel.get_len_marginal_distributions">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_len_marginal_distributions</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the number of random variables, excluding constants."""</span>
+        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_marg</span><span class="p">)</span></div>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">setCorrelation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">obj</span><span class="p">):</span>
-        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="s2">"getMatrix"</span><span class="p">):</span>
-            <span class="n">obj</span> <span class="o">=</span> <span class="n">obj</span><span class="o">.</span><span class="n">getMatrix</span><span class="p">()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_correlation</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">getCorrelation</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_correlation</span>
+<div class="viewcode-block" id="StochasticModel.get_marginal_distributions">
+<a class="viewcode-back" href="../../gen/pystra.model.StochasticModel.html#pystra.model.StochasticModel.get_marginal_distributions">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_marginal_distributions</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Distribution</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Return the stored marginal list in random-variable insertion order."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_marg</span></div>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">setModifiedCorrelation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">correlation</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_Ro</span> <span class="o">=</span> <span class="n">correlation</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">getModifiedCorrelation</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_Ro</span>
+<div class="viewcode-block" id="StochasticModel.set_marginal_distributions">
+<a class="viewcode-back" href="../../gen/pystra.model.StochasticModel.html#pystra.model.StochasticModel.set_marginal_distributions">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_marginal_distributions</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">marg</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Distribution</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Replace the stored marginal list without copying or reordering it.</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">addCallFunction</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">add</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_call_function</span> <span class="o">+=</span> <span class="n">add</span>
+<span class="sd">        This low-level setter does not update names, the variable mapping or</span>
+<span class="sd">        dependence. Callers must keep those structures consistent.</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_marg</span> <span class="o">=</span> <span class="n">marg</span></div>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">getCallFunction</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+
+<div class="viewcode-block" id="StochasticModel.set_correlation">
+<a class="viewcode-back" href="../../gen/pystra.model.StochasticModel.html#pystra.model.StochasticModel.set_correlation">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_correlation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">obj</span><span class="p">:</span> <span class="s2">"_pystra.CorrelationMatrix | ArrayLike"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Set the physical correlation matrix, replacing any copula.</span>
+
+<span class="sd">        Accepts a :class:`~pystra.CorrelationMatrix`, or an array that is</span>
+<span class="sd">        valid as one, and raises :class:`~pystra.ModelError` otherwise.</span>
+<span class="sd">        """</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.dependence.correlation</span><span class="w"> </span><span class="kn">import</span> <span class="n">CorrelationMatrix</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">CorrelationMatrix</span><span class="p">):</span>
+            <span class="n">obj</span> <span class="o">=</span> <span class="n">CorrelationMatrix</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">obj</span><span class="o">.</span><span class="n">matrix</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_marg</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_marg</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="n">ModelError</span><span class="p">(</span><span class="s2">"Correlation dimensions must match the random variables"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_correlation</span> <span class="o">=</span> <span class="n">obj</span><span class="o">.</span><span class="n">matrix</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_correlation_explicit</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_copula</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_Ro</span> <span class="o">=</span> <span class="kc">None</span></div>
+
+
+<div class="viewcode-block" id="StochasticModel.get_correlation">
+<a class="viewcode-back" href="../../gen/pystra.model.StochasticModel.html#pystra.model.StochasticModel.get_correlation">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_correlation</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the stored physical Pearson matrix, or None before variables exist.</span>
+
+<span class="sd">        Raises ValueError when dependence is specified by an explicit copula,</span>
+<span class="sd">        which does not in general determine the physical Pearson matrix.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_copula</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"Physical Pearson correlation is not specified by an explicit copula; use get_copula()"</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_correlation</span></div>
+
+
+<div class="viewcode-block" id="StochasticModel.set_copula">
+<a class="viewcode-back" href="../../gen/pystra.model.StochasticModel.html#pystra.model.StochasticModel.set_copula">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_copula</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">copula</span><span class="p">:</span> <span class="s2">"_pystra.dependence.copula.Copula"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Replace legacy Pearson dependence with an explicit copula."""</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.dependence.joint</span><span class="w"> </span><span class="kn">import</span> <span class="n">JointDistribution</span>
+
+        <span class="n">JointDistribution</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_marg</span><span class="p">,</span> <span class="n">copula</span><span class="p">)</span>  <span class="c1"># validate before changing state</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_copula</span> <span class="o">=</span> <span class="n">copula</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_correlation</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_Ro</span> <span class="o">=</span> <span class="kc">None</span></div>
+
+
+<div class="viewcode-block" id="StochasticModel.get_copula">
+<a class="viewcode-back" href="../../gen/pystra.model.StochasticModel.html#pystra.model.StochasticModel.get_copula">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_copula</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"_pystra.dependence.copula.Copula | None"</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the explicit copula, or None for physical Pearson input."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_copula</span></div>
+
+
+<div class="viewcode-block" id="StochasticModel.get_joint_distribution">
+<a class="viewcode-back" href="../../gen/pystra.model.StochasticModel.html#pystra.model.StochasticModel.get_joint_distribution">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_joint_distribution</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"_pystra.JointDistribution"</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return marginals plus the explicit or calibrated Gaussian copula."""</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.dependence.joint</span><span class="w"> </span><span class="kn">import</span> <span class="n">JointDistribution</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.dependence.copula</span><span class="w"> </span><span class="kn">import</span> <span class="n">GaussianCopula</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.dependence.correlation</span><span class="w"> </span><span class="kn">import</span> <span class="n">compute_modified_correlation_matrix</span>
+
+        <span class="n">copula</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_copula</span>
+        <span class="k">if</span> <span class="n">copula</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">copula</span> <span class="o">=</span> <span class="n">GaussianCopula</span><span class="p">(</span><span class="n">compute_modified_correlation_matrix</span><span class="p">(</span><span class="bp">self</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">JointDistribution</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_marg</span><span class="p">,</span> <span class="n">copula</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="StochasticModel.set_modified_correlation">
+<a class="viewcode-back" href="../../gen/pystra.model.StochasticModel.html#pystra.model.StochasticModel.set_modified_correlation">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_modified_correlation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">correlation</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Store a Nataf correlation matrix without copying or validating it."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_Ro</span> <span class="o">=</span> <span class="n">correlation</span></div>
+
+
+<div class="viewcode-block" id="StochasticModel.get_modified_correlation">
+<a class="viewcode-back" href="../../gen/pystra.model.StochasticModel.html#pystra.model.StochasticModel.get_modified_correlation">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_modified_correlation</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the stored Nataf correlation, or None before it is computed."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_Ro</span></div>
+
+
+<div class="viewcode-block" id="StochasticModel.add_call_function">
+<a class="viewcode-back" href="../../gen/pystra.model.StochasticModel.html#pystra.model.StochasticModel.add_call_function">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_call_function</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">add</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Add to the cumulative number of limit-state evaluations."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_call_function</span> <span class="o">+=</span> <span class="n">add</span></div>
+
+
+<div class="viewcode-block" id="StochasticModel.get_call_function">
+<a class="viewcode-back" href="../../gen/pystra.model.StochasticModel.html#pystra.model.StochasticModel.get_call_function">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_call_function</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the cumulative number of limit-state evaluations."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_call_function</span></div>
+</div>
 
 
 
@@ -625,19 +827,19 @@
 <a class="viewcode-back" href="../../gen/pystra.model.LimitState.html#pystra.model.LimitState">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">LimitState</span><span class="p">:</span>
 <span class="w">    </span><span class="sa">r</span><span class="sd">"""</span>
-<span class="sd">    The Limit State function definition class.</span>
+<span class="sd">    A physical limit-state callable and its evaluation interface.</span>
 
-<span class="sd">    The limit state function can be defined in two main ways:</span>
+<span class="sd">    The limit-state function can be defined in two main ways:</span>
 
-<span class="sd">    1. Numerical differentiation (FFD): the limit state function need only return</span>
+<span class="sd">    1. Numerical differentiation (FFD): the limit-state function need only return</span>
 <span class="sd">    its value at a set of evaluation points, X. In this form, the function can be</span>
 <span class="sd">    either:</span>
 
 <span class="sd">        (a) A python lambda object;</span>
 <span class="sd">        (b) A python function object.</span>
 
-<span class="sd">    2. Using the Direct Differentiation Method (DDM): the limit state function</span>
-<span class="sd">    is a python function object return both its value and gradient vector at each</span>
+<span class="sd">    2. Using the Direct Differentiation Method (DDM): the limit-state function</span>
+<span class="sd">    is a Python function object returning both its value and gradient vector at each</span>
 <span class="sd">    of the evaluation points.</span>
 
 <span class="sd">    Note in both cases that each parameter (i.e. function argument) may be passed</span>
@@ -654,34 +856,124 @@
 
 <span class="sd">        def lsf(**kwargs):</span>
 <span class="sd">            return sum(v**2 for v in kwargs.values())</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    expression : callable, optional</span>
+<span class="sd">        Physical response called with named variables and constants. Set an</span>
+<span class="sd">        expression before evaluation. In DDM mode it also returns derivatives</span>
+<span class="sd">        in random-variable order; see :meth:`evaluate` for shapes.</span>
 <span class="sd">    """</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">expression</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">expression</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">expression</span> <span class="o">=</span> <span class="n">expression</span>
 <span class="w">        </span><span class="sd">"""Expression of the limit-state function"""</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">model</span> <span class="o">=</span> <span class="kc">None</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">options</span> <span class="o">=</span> <span class="kc">None</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="kc">None</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">nx</span> <span class="o">=</span> <span class="mi">0</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">nrv</span> <span class="o">=</span> <span class="mi">0</span>
-
     <span class="c1"># Legacy getter/setter methods (expression is already a public attribute)</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">getExpression</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">expression</span>
+<div class="viewcode-block" id="LimitState.get_expression">
+<a class="viewcode-back" href="../../gen/pystra.model.LimitState.html#pystra.model.LimitState.get_expression">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_expression</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the stored limit-state callable."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">expression</span></div>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">setExpression</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">expression</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">expression</span> <span class="o">=</span> <span class="n">expression</span>
 
-<div class="viewcode-block" id="LimitState.evaluate_lsf">
-<a class="viewcode-back" href="../../gen/pystra.model.LimitState.html#pystra.model.LimitState.evaluate_lsf">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">evaluate_lsf</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">stochastic_model</span><span class="p">,</span> <span class="n">analysis_options</span><span class="p">,</span> <span class="n">diff_mode</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Evaluate the limit state function and (optionally) its gradient.</span>
+<div class="viewcode-block" id="LimitState.set_expression">
+<a class="viewcode-back" href="../../gen/pystra.model.LimitState.html#pystra.model.LimitState.set_expression">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_expression</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">expression</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Replace the limit-state callable without evaluating it."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">expression</span> <span class="o">=</span> <span class="n">expression</span></div>
+
+
+<div class="viewcode-block" id="LimitState.evaluate">
+<a class="viewcode-back" href="../../gen/pystra.model.LimitState.html#pystra.model.LimitState.evaluate">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">evaluate</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">x</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span>
+        <span class="n">model</span><span class="p">:</span> <span class="n">StochasticModel</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">differentiation</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"no"</span><span class="p">,</span>
+        <span class="n">ffd_parameter</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">1000</span><span class="p">,</span>
+        <span class="n">block_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1000</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">],</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">"""Evaluate physical points, with optional physical-space gradients.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        x : array_like</span>
+<span class="sd">            One point of shape ``(n_variables,)`` or a batch of shape</span>
+<span class="sd">            ``(n_samples, n_variables)``. Columns follow random-variable</span>
+<span class="sd">            insertion order in ``model``; constants have no column.</span>
+<span class="sd">            A square batch always contains rows of points.</span>
+<span class="sd">        model : StochasticModel</span>
+<span class="sd">            Named random variables and constants passed to the expression.</span>
+<span class="sd">        differentiation : {"no", "ffd", "ddm"}, default "no"</span>
+<span class="sd">            Zero gradients, forward differences, or analytic gradients</span>
+<span class="sd">            returned with the expression value. Analytic gradients follow</span>
+<span class="sd">            model variable order; the expression is evaluated point by point.</span>
+<span class="sd">        ffd_parameter : float, default 1000</span>
+<span class="sd">            Positive divisor of each marginal standard deviation for the</span>
+<span class="sd">            forward-difference step, in that variable's physical units.</span>
+<span class="sd">        block_size : int, default 1000</span>
+<span class="sd">            Positive maximum number of points per value-only expression call.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        values : float or ndarray</span>
+<span class="sd">            Scalar for one point, or shape ``(n_samples,)`` for a batch.</span>
+<span class="sd">            Failure is the event ``values &lt;= 0``.</span>
+<span class="sd">        gradients : ndarray</span>
+<span class="sd">            Physical derivatives, shape ``(n_variables,)`` for one point or</span>
+<span class="sd">            ``(n_samples, n_variables)`` for a batch. Zero in ``"no"`` mode.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ModelError</span>
+<span class="sd">            Input or expression output shapes or settings are invalid.</span>
+<span class="sd">        AnalysisError</span>
+<span class="sd">            Points, values or gradients are nonfinite, or the expression</span>
+<span class="sd">            raises an exception (retained as the cause).</span>
+
+<span class="sd">        Notes</span>
+<span class="sd">        -----</span>
+<span class="sd">        Inputs are not modified. The limit state stores no evaluation state.</span>
+<span class="sd">        Numerical algorithms use a private adapter for their column batches.</span>
+<span class="sd">        """</span>
+        <span class="n">points</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">points</span><span class="o">.</span><span class="n">ndim</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="ow">or</span> <span class="n">points</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="n">model</span><span class="o">.</span><span class="n">n_marg</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ModelError</span><span class="p">(</span>
+                <span class="s2">"Evaluation points must have shape (n_variables,) or "</span>
+                <span class="s2">"(n_samples, n_variables)"</span>
+            <span class="p">)</span>
+        <span class="n">single</span> <span class="o">=</span> <span class="n">points</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">1</span>
+        <span class="n">values</span><span class="p">,</span> <span class="n">gradients</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_evaluate_lsf</span><span class="p">(</span>
+            <span class="n">np</span><span class="o">.</span><span class="n">atleast_2d</span><span class="p">(</span><span class="n">points</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="p">,</span>
+            <span class="n">model</span><span class="p">,</span>
+            <span class="n">differentiation</span><span class="o">=</span><span class="n">differentiation</span><span class="p">,</span>
+            <span class="n">ffd_parameter</span><span class="o">=</span><span class="n">ffd_parameter</span><span class="p">,</span>
+            <span class="n">block_size</span><span class="o">=</span><span class="n">block_size</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">values</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">values</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="n">gradients</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">])</span> <span class="k">if</span> <span class="n">single</span> <span class="k">else</span> <span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">gradients</span><span class="o">.</span><span class="n">T</span><span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_evaluate_lsf</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">x</span><span class="p">,</span>
+        <span class="n">stochastic_model</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">differentiation</span><span class="o">=</span><span class="s2">"no"</span><span class="p">,</span>
+        <span class="n">ffd_parameter</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>
+        <span class="n">block_size</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>
+        <span class="n">counter</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Evaluate the limit-state function and (optionally) its gradient.</span>
 
 <span class="sd">        Dispatches to the appropriate evaluation strategy based on the</span>
 <span class="sd">        differentiation mode: no gradient (``"no"``), forward finite</span>
 <span class="sd">        difference (``"ffd"``), or direct differentiation (``"ddm"``).</span>
+<span class="sd">        The limit state keeps no evaluation state and ``x`` is not modified,</span>
+<span class="sd">        so analyses sharing a limit state or model cannot interfere.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -690,166 +982,145 @@
 <span class="sd">            number of random variables and *nx* the number of points.</span>
 <span class="sd">        stochastic_model : StochasticModel</span>
 <span class="sd">            The probabilistic model.</span>
-<span class="sd">        analysis_options : AnalysisOptions</span>
-<span class="sd">            Algorithm settings (differentiation mode, block size, etc.).</span>
-<span class="sd">        diff_mode : str or None, optional</span>
-<span class="sd">            Override the differentiation mode.  If a string is passed</span>
-<span class="sd">            (any value), gradient computation is suppressed</span>
-<span class="sd">            (``"no"``).</span>
+<span class="sd">        differentiation : {"no", "ffd", "ddm"}, default "no"</span>
+<span class="sd">            Values only, forward finite-difference gradients, or the gradient</span>
+<span class="sd">            returned by the function itself (direct differentiation).</span>
+<span class="sd">        ffd_parameter : float, default 1000</span>
+<span class="sd">            Finite-difference step divisor: each variable is perturbed by its</span>
+<span class="sd">            standard deviation divided by this value.</span>
+<span class="sd">        block_size : int, default 1000</span>
+<span class="sd">            Points passed to the limit-state function per call.</span>
+<span class="sd">        counter : callable, optional</span>
+<span class="sd">            Called with the number of limit-state function calls made, so</span>
+<span class="sd">            an analysis can count its own evaluations.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        G : ndarray</span>
-<span class="sd">            Limit state function values, shape ``(1, nx)``.</span>
+<span class="sd">            Limit-state function values, shape ``(1, nx)``.</span>
 <span class="sd">        grad_G : ndarray</span>
 <span class="sd">            Gradient matrix, shape ``(nrv, nx)``.  Zero when no</span>
 <span class="sd">            gradient is computed.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ModelError</span>
+<span class="sd">            Points or returned values/gradients have incompatible dimensions.</span>
+<span class="sd">        AnalysisError</span>
+<span class="sd">            Physical points, limit-state values or gradients are nonfinite,</span>
+<span class="sd">            or the external evaluator raises. The evaluator exception is</span>
+<span class="sd">            retained as the cause; no probability estimate is produced.</span>
 <span class="sd">        """</span>
-
-        <span class="bp">self</span><span class="o">.</span><span class="n">model</span> <span class="o">=</span> <span class="n">stochastic_model</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">options</span> <span class="o">=</span> <span class="n">analysis_options</span>
-
-        <span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="n">x</span>
-
-        <span class="k">if</span> <span class="n">diff_mode</span> <span class="o">==</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">diff_mode</span> <span class="o">=</span> <span class="n">analysis_options</span><span class="o">.</span><span class="n">getDiffMode</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">differentiation</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"no"</span><span class="p">,</span> <span class="s2">"ffd"</span><span class="p">,</span> <span class="s2">"ddm"</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"differentiation must be 'no', 'ffd' or 'ddm'"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="nb">isinstance</span><span class="p">(</span><span class="n">block_size</span><span class="p">,</span> <span class="p">(</span><span class="nb">bool</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">bool_</span><span class="p">))</span>
+            <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">block_size</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">))</span>
+            <span class="ow">or</span> <span class="n">block_size</span> <span class="o">&lt;=</span> <span class="mi">0</span>
+        <span class="p">):</span>
+            <span class="k">raise</span> <span class="n">ModelError</span><span class="p">(</span><span class="s2">"block_size must be a positive integer"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">ffd_parameter</span><span class="p">)</span> <span class="ow">or</span> <span class="n">ffd_parameter</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ModelError</span><span class="p">(</span><span class="s2">"ffd_parameter must be finite and positive"</span><span class="p">)</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">2</span> <span class="ow">or</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">stochastic_model</span><span class="o">.</span><span class="n">n_marg</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ModelError</span><span class="p">(</span>
+                <span class="s2">"Evaluation points must have shape (n_variables, n_points)"</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">x</span><span class="p">)):</span>
+            <span class="k">raise</span> <span class="n">AnalysisError</span><span class="p">(</span>
+                <span class="s2">"Limit-state evaluation requires finite physical points"</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="n">differentiation</span> <span class="o">==</span> <span class="s2">"no"</span><span class="p">:</span>
+            <span class="n">G</span><span class="p">,</span> <span class="n">grad_G</span><span class="p">,</span> <span class="n">calls</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_values</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">stochastic_model</span><span class="p">,</span> <span class="n">block_size</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">differentiation</span> <span class="o">==</span> <span class="s2">"ddm"</span><span class="p">:</span>
+            <span class="n">G</span><span class="p">,</span> <span class="n">grad_G</span><span class="p">,</span> <span class="n">calls</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_ddm</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">stochastic_model</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">diff_mode</span> <span class="o">=</span> <span class="s2">"no"</span>
+            <span class="n">G</span><span class="p">,</span> <span class="n">grad_G</span><span class="p">,</span> <span class="n">calls</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_ffd</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">stochastic_model</span><span class="p">,</span> <span class="n">block_size</span><span class="p">,</span> <span class="n">ffd_parameter</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">grad_G</span><span class="p">)):</span>
+            <span class="k">raise</span> <span class="n">AnalysisError</span><span class="p">(</span>
+                <span class="s2">"Limit-state differentiation produced a nonfinite gradient"</span>
+            <span class="p">)</span>
+        <span class="n">stochastic_model</span><span class="o">.</span><span class="n">add_call_function</span><span class="p">(</span><span class="n">calls</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">counter</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">counter</span><span class="p">(</span><span class="n">calls</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">G</span><span class="p">,</span> <span class="n">grad_G</span>
 
-        <span class="k">if</span> <span class="n">analysis_options</span><span class="o">.</span><span class="n">getMultiProc</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">"getMultiProc"</span><span class="p">)</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="c1"># No differentiation for MCS</span>
-            <span class="k">if</span> <span class="n">diff_mode</span> <span class="o">==</span> <span class="s2">"no"</span><span class="p">:</span>
-                <span class="n">G</span><span class="p">,</span> <span class="n">grad_G</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">evaluate_nogradient</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-            <span class="k">elif</span> <span class="n">diff_mode</span> <span class="o">==</span> <span class="s2">"ddm"</span><span class="p">:</span>
-                <span class="n">G</span><span class="p">,</span> <span class="n">grad_G</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">evaluate_ddm</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="n">G</span><span class="p">,</span> <span class="n">grad_G</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">evaluate_ffd</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">G</span><span class="p">,</span> <span class="n">grad_G</span></div>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_values</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="n">block_size</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Limit-state values without gradients (used by simulation)."""</span>
+        <span class="n">nrv</span><span class="p">,</span> <span class="n">n_points</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span>
+        <span class="n">values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="n">n_points</span><span class="p">))</span>
+        <span class="n">gradient</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">nrv</span><span class="p">,</span> <span class="n">n_points</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">start</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">n_points</span><span class="p">,</span> <span class="n">block_size</span><span class="p">):</span>
+            <span class="n">stop</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">start</span> <span class="o">+</span> <span class="n">block_size</span><span class="p">,</span> <span class="n">n_points</span><span class="p">)</span>
+            <span class="n">block</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_call</span><span class="p">(</span><span class="n">x</span><span class="p">[:,</span> <span class="n">start</span><span class="p">:</span><span class="n">stop</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">(),</span> <span class="n">model</span><span class="p">)</span>
+            <span class="n">values</span><span class="p">[:,</span> <span class="n">start</span><span class="p">:</span><span class="n">stop</span><span class="p">]</span> <span class="o">=</span> <span class="n">block</span>
+        <span class="k">return</span> <span class="n">values</span><span class="p">,</span> <span class="n">gradient</span><span class="p">,</span> <span class="n">n_points</span>
 
+    <span class="k">def</span><span class="w"> </span><span class="nf">_ffd</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="n">block_size</span><span class="p">,</span> <span class="n">ffdpara</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Limit-state values and forward finite-difference gradients."""</span>
+        <span class="n">nrv</span><span class="p">,</span> <span class="n">n_points</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span>
+        <span class="n">stride</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">nrv</span>
+        <span class="n">points</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">stride</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">steps</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span>
+            <span class="p">[</span><span class="n">marg</span><span class="o">.</span><span class="n">std</span> <span class="o">/</span> <span class="n">ffdpara</span> <span class="k">for</span> <span class="n">marg</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">get_marginal_distributions</span><span class="p">()]</span>
+        <span class="p">)</span>
+        <span class="k">for</span> <span class="n">variable</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nrv</span><span class="p">):</span>
+            <span class="n">points</span><span class="p">[</span><span class="n">variable</span><span class="p">,</span> <span class="n">variable</span> <span class="o">+</span> <span class="mi">1</span> <span class="p">::</span> <span class="n">stride</span><span class="p">]</span> <span class="o">=</span> <span class="n">x</span><span class="p">[</span><span class="n">variable</span><span class="p">]</span> <span class="o">+</span> <span class="n">steps</span><span class="p">[</span><span class="n">variable</span><span class="p">]</span>
+        <span class="n">values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">n_points</span> <span class="o">*</span> <span class="n">stride</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">start</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">values</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">block_size</span><span class="p">):</span>
+            <span class="n">stop</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">start</span> <span class="o">+</span> <span class="n">block_size</span><span class="p">,</span> <span class="n">values</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
+            <span class="n">block</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_call</span><span class="p">(</span><span class="n">points</span><span class="p">[:,</span> <span class="n">start</span><span class="p">:</span><span class="n">stop</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">(),</span> <span class="n">model</span><span class="p">)</span>
+            <span class="n">values</span><span class="p">[</span><span class="n">start</span><span class="p">:</span><span class="n">stop</span><span class="p">]</span> <span class="o">=</span> <span class="n">block</span><span class="o">.</span><span class="n">squeeze</span><span class="p">()</span>
+        <span class="n">grouped</span> <span class="o">=</span> <span class="n">values</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">n_points</span><span class="p">,</span> <span class="n">stride</span><span class="p">)</span><span class="o">.</span><span class="n">T</span>
+        <span class="n">base</span> <span class="o">=</span> <span class="n">grouped</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">gradient</span> <span class="o">=</span> <span class="p">(</span><span class="n">grouped</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">-</span> <span class="n">base</span><span class="p">)</span> <span class="o">/</span> <span class="n">steps</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">base</span><span class="p">,</span> <span class="n">gradient</span><span class="p">,</span> <span class="n">n_points</span> <span class="o">*</span> <span class="n">stride</span>
 
-<div class="viewcode-block" id="LimitState.evaluate_nogradient">
-<a class="viewcode-back" href="../../gen/pystra.model.LimitState.html#pystra.model.LimitState.evaluate_nogradient">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">evaluate_nogradient</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Evaluate the LSF without computing gradients (used for MCS)."""</span>
-        <span class="n">nrv</span><span class="p">,</span> <span class="n">nx</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span>
-        <span class="n">G</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="n">nx</span><span class="p">))</span>
-        <span class="n">grad_G</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">nrv</span><span class="p">,</span> <span class="n">nx</span><span class="p">))</span>
-        <span class="n">block_size</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">getBlockSize</span><span class="p">()</span>
-        <span class="n">k</span> <span class="o">=</span> <span class="mi">0</span>
-        <span class="k">while</span> <span class="n">k</span> <span class="o">&lt;</span> <span class="n">nx</span><span class="p">:</span>
-            <span class="n">block_size</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">([</span><span class="n">block_size</span><span class="p">,</span> <span class="n">nx</span> <span class="o">-</span> <span class="n">k</span><span class="p">])</span>
-            <span class="n">indx</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">k</span> <span class="o">+</span> <span class="n">block_size</span><span class="p">))</span>
-            <span class="n">blockx</span> <span class="o">=</span> <span class="n">x</span><span class="p">[:,</span> <span class="n">indx</span><span class="p">]</span>
-
-            <span class="n">blockG</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">compute_lsf</span><span class="p">(</span><span class="n">blockx</span><span class="p">)</span>
-
-            <span class="n">G</span><span class="p">[:,</span> <span class="n">indx</span><span class="p">]</span> <span class="o">=</span> <span class="n">blockG</span>
-            <span class="n">k</span> <span class="o">+=</span> <span class="n">block_size</span>
-
-        <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">addCallFunction</span><span class="p">(</span><span class="n">nx</span><span class="p">)</span>
-
-        <span class="k">return</span> <span class="n">G</span><span class="p">,</span> <span class="n">grad_G</span></div>
-
-
-<div class="viewcode-block" id="LimitState.evaluate_ffd">
-<a class="viewcode-back" href="../../gen/pystra.model.LimitState.html#pystra.model.LimitState.evaluate_ffd">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">evaluate_ffd</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Evaluate the LSF and approximate the gradient by forward finite difference."""</span>
-        <span class="n">nrv</span><span class="p">,</span> <span class="n">nx</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span>
-        <span class="n">G</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="n">nx</span><span class="p">))</span>
-        <span class="n">grad_G</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">nrv</span><span class="p">,</span> <span class="n">nx</span><span class="p">))</span>
-        <span class="n">block_size</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">getBlockSize</span><span class="p">()</span>
-
-        <span class="n">ffdpara</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">getffdpara</span><span class="p">()</span>
-        <span class="n">allx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">nrv</span><span class="p">,</span> <span class="n">nx</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">nrv</span><span class="p">)))</span>
-        <span class="n">allx</span><span class="p">[:]</span> <span class="o">=</span> <span class="n">x</span>
-        <span class="n">allh</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">nrv</span><span class="p">)</span>
-
-        <span class="n">marg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">getMarginalDistributions</span><span class="p">()</span>
-
-        <span class="n">x0</span> <span class="o">=</span> <span class="n">x</span>
-        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nrv</span><span class="p">):</span>
-            <span class="n">x</span> <span class="o">=</span> <span class="n">x0</span>
-            <span class="n">allh</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">marg</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">stdv</span> <span class="o">/</span> <span class="n">ffdpara</span>
-            <span class="n">x</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">x</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">+</span> <span class="n">allh</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">nx</span><span class="p">)</span>
-            <span class="n">indx</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span> <span class="o">+</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">j</span> <span class="o">+</span> <span class="p">(</span><span class="n">nx</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">nrv</span><span class="p">)),</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">nrv</span><span class="p">)))</span>
-            <span class="n">allx</span><span class="p">[</span><span class="n">j</span><span class="p">,</span> <span class="n">indx</span><span class="p">]</span> <span class="o">=</span> <span class="n">x</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
-
-        <span class="n">allG</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">nx</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">nrv</span><span class="p">))</span>
-
-        <span class="n">k</span> <span class="o">=</span> <span class="mi">0</span>
-        <span class="k">while</span> <span class="n">k</span> <span class="o">&lt;</span> <span class="p">(</span><span class="n">nx</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">nrv</span><span class="p">)):</span>
-            <span class="n">block_size</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">([</span><span class="n">block_size</span><span class="p">,</span> <span class="n">nx</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">nrv</span><span class="p">)</span> <span class="o">-</span> <span class="n">k</span><span class="p">])</span>
-            <span class="n">indx</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">k</span> <span class="o">+</span> <span class="n">block_size</span><span class="p">))</span>
-            <span class="n">blockx</span> <span class="o">=</span> <span class="n">allx</span><span class="p">[:,</span> <span class="n">indx</span><span class="p">]</span>
-
-            <span class="n">blockG</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">compute_lsf</span><span class="p">(</span><span class="n">blockx</span><span class="p">)</span>
-
-            <span class="n">allG</span><span class="p">[</span><span class="n">indx</span><span class="p">]</span> <span class="o">=</span> <span class="n">blockG</span><span class="o">.</span><span class="n">squeeze</span><span class="p">()</span>
-            <span class="n">k</span> <span class="o">+=</span> <span class="n">block_size</span>
-
-        <span class="n">indx</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="p">(</span><span class="n">nx</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">nrv</span><span class="p">)),</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">nrv</span><span class="p">)))</span>
-        <span class="n">G</span> <span class="o">=</span> <span class="n">allG</span><span class="p">[</span><span class="n">indx</span><span class="p">]</span>
-
-        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nrv</span><span class="p">):</span>
-            <span class="n">indx</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span> <span class="o">+</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">j</span> <span class="o">+</span> <span class="p">(</span><span class="n">nx</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">nrv</span><span class="p">)),</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">nrv</span><span class="p">)))</span>
-            <span class="n">grad_G</span><span class="p">[</span><span class="n">j</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="p">(</span><span class="n">allG</span><span class="p">[</span><span class="n">indx</span><span class="p">]</span> <span class="o">-</span> <span class="n">G</span><span class="p">)</span> <span class="o">/</span> <span class="n">allh</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
-
-        <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">addCallFunction</span><span class="p">(</span><span class="n">nx</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">nrv</span><span class="p">))</span>
-
-        <span class="k">return</span> <span class="n">G</span><span class="p">,</span> <span class="n">grad_G</span></div>
-
-
-<div class="viewcode-block" id="LimitState.evaluate_ddm">
-<a class="viewcode-back" href="../../gen/pystra.model.LimitState.html#pystra.model.LimitState.evaluate_ddm">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">evaluate_ddm</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Evaluate the LSF using direct differentiation (user-supplied gradient)."""</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_ddm</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">model</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Limit-state values with the user-supplied gradient (direct differentiation)."""</span>
         <span class="n">nrv</span><span class="p">,</span> <span class="n">nx</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span>
         <span class="n">G</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="n">nx</span><span class="p">))</span>
         <span class="n">grad_G</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">nrv</span><span class="p">,</span> <span class="n">nx</span><span class="p">))</span>
         <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nx</span><span class="p">):</span>
-            <span class="n">G</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="n">grad_G</span><span class="p">[:,</span> <span class="n">k</span> <span class="p">:</span> <span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">compute_lsf</span><span class="p">(</span><span class="n">x</span><span class="p">[:,</span> <span class="n">k</span> <span class="p">:</span> <span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">],</span> <span class="n">ddm</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">addCallFunction</span><span class="p">(</span><span class="n">nx</span><span class="p">)</span>
+            <span class="n">values</span><span class="p">,</span> <span class="n">gradient</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_call</span><span class="p">(</span><span class="n">x</span><span class="p">[:,</span> <span class="n">k</span> <span class="p">:</span> <span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">],</span> <span class="n">model</span><span class="p">,</span> <span class="n">ddm</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="n">G</span><span class="p">[:,</span> <span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">values</span>
+            <span class="n">grad_G</span><span class="p">[:,</span> <span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">gradient</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">nrv</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">G</span><span class="p">,</span> <span class="n">grad_G</span><span class="p">,</span> <span class="n">nx</span>
 
-        <span class="k">return</span> <span class="n">G</span><span class="p">,</span> <span class="n">grad_G</span></div>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_call</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="n">ddm</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Call the user-defined limit-state function.</span>
 
-
-<div class="viewcode-block" id="LimitState.compute_lsf">
-<a class="viewcode-back" href="../../gen/pystra.model.LimitState.html#pystra.model.LimitState.compute_lsf">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">compute_lsf</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">ddm</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Call the user-defined limit state function.</span>
-
-<span class="sd">        Builds a keyword-argument dictionary mapping variable names</span>
-<span class="sd">        to their column vectors in ``x``, then calls</span>
-<span class="sd">        ``self.expression(**kwargs)``.</span>
-
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        x : ndarray</span>
-<span class="sd">            Evaluation points, shape ``(nrv, nc)``.</span>
-<span class="sd">        ddm : bool, optional</span>
-<span class="sd">            If ``True``, expects the expression to return both the</span>
-<span class="sd">            function value and a gradient vector.</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        G : ndarray</span>
-<span class="sd">            Function value(s).</span>
-<span class="sd">        gradient : ndarray or int</span>
-<span class="sd">            Gradient vector (if *ddm*) or ``0``.</span>
+<span class="sd">        Builds a keyword-argument dictionary mapping variable names to their</span>
+<span class="sd">        rows of ``x`` (and constants to matching vectors), then calls</span>
+<span class="sd">        ``self.expression(**kwargs)``. With ``ddm`` the expression must return</span>
+<span class="sd">        both the function value and a gradient vector.</span>
 <span class="sd">        """</span>
         <span class="n">_</span><span class="p">,</span> <span class="n">nc</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">shape</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-        <span class="n">variables</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">getVariables</span><span class="p">()</span>
-        <span class="n">constants</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">getConstants</span><span class="p">()</span>
+        <span class="n">variables</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">get_variables</span><span class="p">()</span>
+        <span class="n">constants</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">constants</span>
 
         <span class="n">inpdict</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
         <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">var</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">variables</span><span class="p">):</span>
             <span class="n">inpdict</span><span class="p">[</span><span class="n">var</span><span class="p">]</span> <span class="o">=</span> <span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
         <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">val</span> <span class="ow">in</span> <span class="n">constants</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
             <span class="n">inpdict</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">=</span> <span class="n">val</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">nc</span><span class="p">)</span>
-        <span class="n">Gvals</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">expression</span><span class="p">(</span><span class="o">**</span><span class="n">inpdict</span><span class="p">)</span>
+        <span class="c1"># Binding errors describe the model, whereas exceptions from inside</span>
+        <span class="c1"># a correctly bound evaluator describe a failed analysis.</span>
+        <span class="n">signature</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_signature</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">signature</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">signature</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="o">**</span><span class="n">inpdict</span><span class="p">)</span>
+            <span class="k">except</span> <span class="ne">TypeError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">ModelError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"Limit-state signature does not match model: </span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s2">"</span>
+                <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">Gvals</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">expression</span><span class="p">(</span><span class="o">**</span><span class="n">inpdict</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+            <span class="n">context</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">nc</span><span class="si">}</span><span class="s2"> point(s), first point </span><span class="si">{</span><span class="n">x</span><span class="p">[:,</span><span class="w"> </span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span>
+            <span class="k">raise</span> <span class="n">AnalysisError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"Limit-state evaluation failed at </span><span class="si">{</span><span class="n">context</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s2">"</span>
+            <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">ddm</span><span class="p">:</span>
                 <span class="n">G</span><span class="p">,</span> <span class="n">gradient</span> <span class="o">=</span> <span class="n">Gvals</span>
@@ -864,8 +1135,47 @@
                 <span class="s2">"Limit state function return must match differentiation mode"</span>
             <span class="p">)</span>
 
-        <span class="k">return</span> <span class="n">G</span><span class="p">,</span> <span class="n">gradient</span></div>
-</div>
+        <span class="n">G</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">G</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">G</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">nc</span><span class="p">,</span> <span class="n">G</span><span class="o">.</span><span class="n">item</span><span class="p">())</span>
+        <span class="k">elif</span> <span class="n">G</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">nc</span><span class="p">):</span>
+            <span class="n">G</span> <span class="o">=</span> <span class="n">G</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">elif</span> <span class="n">G</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="p">(</span><span class="n">nc</span><span class="p">,):</span>
+            <span class="k">raise</span> <span class="n">ModelError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"Limit-state values must have shape (</span><span class="si">{</span><span class="n">nc</span><span class="si">}</span><span class="s2">,), got </span><span class="si">{</span><span class="n">G</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">G</span><span class="p">)):</span>
+            <span class="n">context</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">nc</span><span class="si">}</span><span class="s2"> point(s), first point </span><span class="si">{</span><span class="n">x</span><span class="p">[:,</span><span class="w"> </span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span>
+            <span class="k">raise</span> <span class="n">AnalysisError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Nonfinite limit-state values at </span><span class="si">{</span><span class="n">context</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">ddm</span><span class="p">:</span>
+            <span class="n">gradient</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">gradient</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">gradient</span><span class="o">.</span><span class="n">shape</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">variables</span><span class="p">),),</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">variables</span><span class="p">),</span> <span class="mi">1</span><span class="p">)):</span>
+                <span class="k">raise</span> <span class="n">ModelError</span><span class="p">(</span>
+                    <span class="s2">"DDM gradient must contain one derivative per random variable"</span>
+                <span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">gradient</span><span class="p">)):</span>
+                <span class="n">context</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">nc</span><span class="si">}</span><span class="s2"> point(s), first point </span><span class="si">{</span><span class="n">x</span><span class="p">[:,</span><span class="w"> </span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span>
+                <span class="k">raise</span> <span class="n">AnalysisError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Nonfinite limit-state gradient at </span><span class="si">{</span><span class="n">context</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">G</span><span class="p">,</span> <span class="n">gradient</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_signature</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Signature of the expression, kept until the expression changes."""</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">callable</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">expression</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="n">ModelError</span><span class="p">(</span><span class="s2">"Limit-state expression must be callable"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"_signature_of"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">expression</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">signature</span> <span class="o">=</span> <span class="n">inspect</span><span class="o">.</span><span class="n">signature</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">expression</span><span class="p">)</span>
+            <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>
+                <span class="n">signature</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># Some extension callables expose no signature.</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_signature_of</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_expression_signature</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">expression</span><span class="p">,</span> <span class="n">signature</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_expression_signature</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__getstate__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># The cached signature is derived, and its defaults need not pickle</span>
+        <span class="n">state</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="n">state</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"_signature_of"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">state</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"_expression_signature"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">state</span></div>
 
 </pre></div>
 
@@ -896,8 +1206,8 @@
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../_static/scripts/bootstrap.js?digest=cb8930eaaf36d9849b67"></script>
-<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=cb8930eaaf36d9849b67"></script>
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -917,8 +1227,7 @@
         <div class="footer-item">
 
   <p class="sphinx-version">
-    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
-    <br/>
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
   </p>
 </div>
       
@@ -928,11 +1237,12 @@
   
     <div class="footer-items__end">
       
-        <div class="footer-item">
-<p class="theme-version">
-  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.21.0.
-</p></div>
+        <div class="footer-item"><nav aria-label="Project links" class="project-links">
+  <a href="../../migrating.html">Migration</a>
+  <a href="../../citing.html">Cite PySTRA</a>
+  <a href="../../developer.html">Contributing</a>
+  <a href="https://pystra.github.io/pystra/">Stable 1.x documentation</a>
+</nav></div>
       
     </div>
   
