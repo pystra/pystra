@@ -5,7 +5,7 @@ All notable changes to PySTRA are documented here.
 
 The format follows `Keep a Changelog <https://keepachangelog.com/>`_.
 
-2.1.0 (unreleased)
+2.1.0 (2026-12-16)
 ------------------
 
 Added
@@ -19,6 +19,12 @@ Added
   ``SystemFORM`` test and tutorial example. The result agrees with the paper's
   linear-programming bounds to six significant figures, and the pairwise
   probabilities match its Table 5.
+- ``SystemFORM`` checked against published system reliability results in
+  ``tests/test_system_form_literature.py``: Kang and Song (2010), Ditlevsen
+  (1979, 1984), Zhang (1993), Zhao, Zhong and Ang (2007), Thoft-Christensen
+  and Murotsu (1986), Ang and Tang (1984) and Song and Der Kiureghian (2003).
+  The system reliability tutorial adds Ditlevsen's portal frame and Ang and
+  Tang's three-wire bundle, with figures.
 - ``AsymmetricLogisticCopula(alpha, t1, t2)``: Tawn's (1988) bivariate
   asymmetric logistic extreme-value copula, for upper tail dependence that
   may differ between the two variables. It is used through the Rosenblatt
@@ -36,6 +42,9 @@ Changed
   reducing it to them, or more than 4096 joint normal integrals for its
   bounds. A run that needs more than 4096 integrals in total fails with
   ``AnalysisError``.
+- The documentation of the latest release is published at the site root,
+  with a version switcher. Links to the 2.0 pages under ``/2.0/`` keep
+  working, and the 1.x documentation is at ``/1.x/``.
 
 Fixed
 ~~~~~
