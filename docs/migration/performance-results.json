@@ -1,0 +1,1254 @@
+{
+  "schema_version": 1,
+  "revisions": {
+    "baseline": {
+      "path": "<baseline>",
+      "revision": "export (see source hash)",
+      "source_sha256": "9b4449b29f437e06e39a2bd0f3ef7e05f4b6ccfeb32ab3ac2cb680004a17ce7c"
+    },
+    "current": {
+      "path": "<repo>",
+      "revision": "787a14a986aacf1244f1ff5dc0ebeffde8ad83f9",
+      "source_sha256": "c1c2643f6b5aeb84cd72bedf15ed749a2561b734dcc465831490418627dd6ae2"
+    }
+  },
+  "configuration": {
+    "rounds": 7,
+    "samples": 20000,
+    "block_size": 1000,
+    "minimum_seconds": 0.1,
+    "cpu": 31
+  },
+  "environments": {
+    "baseline": {
+      "python": "3.13.12 | packaged by conda-forge | (main, Feb  5 2026, 05:53:46) [GCC 14.3.0]",
+      "executable": "<python>",
+      "platform": "Linux-6.17.0-40-generic-x86_64-with-glibc2.39",
+      "cpu": "AMD Ryzen 9 9950X 16-Core Processor",
+      "affinity": [
+        31
+      ],
+      "load_average": [
+        13.73486328125,
+        15.2177734375,
+        15.7578125
+      ],
+      "threads": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1"
+      },
+      "pystra": "1.6.0",
+      "pystra_file": "<baseline>/src/pystra/__init__.py",
+      "dependencies": {
+        "numpy": "2.4.4",
+        "scipy": "1.17.1",
+        "pandas": "3.0.2",
+        "matplotlib": "3.10.8"
+      }
+    },
+    "current": {
+      "python": "3.13.12 | packaged by conda-forge | (main, Feb  5 2026, 05:53:46) [GCC 14.3.0]",
+      "executable": "<python>",
+      "platform": "Linux-6.17.0-40-generic-x86_64-with-glibc2.39",
+      "cpu": "AMD Ryzen 9 9950X 16-Core Processor",
+      "affinity": [
+        31
+      ],
+      "load_average": [
+        13.59375,
+        15.0888671875,
+        15.703125
+      ],
+      "threads": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1"
+      },
+      "pystra": "2.0.0a1",
+      "pystra_file": "<repo>/src/pystra/__init__.py",
+      "dependencies": {
+        "numpy": "2.4.4",
+        "scipy": "1.17.1",
+        "pandas": "3.0.2",
+        "matplotlib": "3.10.8"
+      }
+    }
+  },
+  "cases": {
+    "form_normal": {
+      "baseline": {
+        "run_seconds": {
+          "median": 0.0007150360033847392,
+          "q1": 0.0006634959718212485,
+          "q3": 0.0007222965068649501,
+          "values": [
+            0.0007185870199464262,
+            0.000727322039892897,
+            0.0007063159719109535,
+            0.0007150360033847392,
+            0.000726005993783474,
+            0.0006206759717315435,
+            0.0006131650297902524
+          ]
+        },
+        "preparation_seconds": {
+          "median": 0.00037464400520548224,
+          "q1": 0.00036121250013820827,
+          "q3": 0.0003820435085799545,
+          "values": [
+            0.0003904229961335659,
+            0.0003880540025420487,
+            0.00036778295179829,
+            0.0003760330146178603,
+            0.00037464400520548224,
+            0.0003029819927178323,
+            0.0003546420484781265
+          ]
+        },
+        "evaluations": [
+          12
+        ],
+        "reference": {
+          "seconds": 0.0007716169930063188,
+          "evaluations": 12,
+          "beta": 2.2360679774990433,
+          "failure_probability": 0.012673659338758577
+        },
+        "memory": {
+          "seconds": 0.0023011890007182956,
+          "evaluations": 12,
+          "beta": 2.2360679774990433,
+          "failure_probability": 0.012673659338758577,
+          "traced_retained_bytes": 7224,
+          "traced_peak_bytes": 47024
+        },
+        "memory_runs": [
+          {
+            "seconds": 0.0023011890007182956,
+            "evaluations": 12,
+            "beta": 2.2360679774990433,
+            "failure_probability": 0.012673659338758577,
+            "traced_retained_bytes": 7224,
+            "traced_peak_bytes": 47024
+          },
+          {
+            "seconds": 0.0021269379649311304,
+            "evaluations": 12,
+            "beta": 2.2360679774990433,
+            "failure_probability": 0.012673659338758577,
+            "traced_retained_bytes": 7224,
+            "traced_peak_bytes": 47024
+          },
+          {
+            "seconds": 0.0020469570299610496,
+            "evaluations": 12,
+            "beta": 2.2360679774990433,
+            "failure_probability": 0.012673659338758577,
+            "traced_retained_bytes": 7224,
+            "traced_peak_bytes": 47024
+          }
+        ]
+      },
+      "current": {
+        "run_seconds": {
+          "median": 0.0006323455309029669,
+          "q1": 0.0006243324896786362,
+          "q3": 0.000646555723506026,
+          "values": [
+            0.0006547454686369747,
+            0.0006383659783750772,
+            0.0006712860194966197,
+            0.0006323455309029669,
+            0.000629195012152195,
+            0.0005448849988169968,
+            0.0006194699672050774
+          ]
+        },
+        "preparation_seconds": {
+          "median": 0.00012317101936787367,
+          "q1": 0.00010641099652275443,
+          "q3": 0.00015090650413185358,
+          "values": [
+            0.00013866100925952196,
+            0.0001631519990041852,
+            0.00016425095964223146,
+            0.00012317101936787367,
+            0.0001181609695777297,
+            8.349999552592635e-05,
+            9.466102346777916e-05
+          ]
+        },
+        "evaluations": [
+          12
+        ],
+        "reference": {
+          "seconds": 0.0007024959777481854,
+          "evaluations": 12,
+          "beta": 2.2360679774990433,
+          "failure_probability": 0.012673659338758577
+        },
+        "memory": {
+          "seconds": 0.0014129720511846244,
+          "evaluations": 12,
+          "beta": 2.2360679774990433,
+          "failure_probability": 0.012673659338758577,
+          "traced_retained_bytes": 10657,
+          "traced_peak_bytes": 15168
+        },
+        "memory_runs": [
+          {
+            "seconds": 0.0014129720511846244,
+            "evaluations": 12,
+            "beta": 2.2360679774990433,
+            "failure_probability": 0.012673659338758577,
+            "traced_retained_bytes": 10657,
+            "traced_peak_bytes": 15168
+          },
+          {
+            "seconds": 0.0013386409846134484,
+            "evaluations": 12,
+            "beta": 2.2360679774990433,
+            "failure_probability": 0.012673659338758577,
+            "traced_retained_bytes": 10657,
+            "traced_peak_bytes": 15168
+          },
+          {
+            "seconds": 0.001212730014231056,
+            "evaluations": 12,
+            "beta": 2.2360679774990433,
+            "failure_probability": 0.012673659338758577,
+            "traced_retained_bytes": 10657,
+            "traced_peak_bytes": 15168
+          }
+        ]
+      },
+      "run_seconds_change_percent": -11.564518722182315,
+      "preparation_seconds_change_percent": -67.12318423450613,
+      "traced_peak_bytes_change_percent": -67.74413065668594,
+      "numerical_comparison": {
+        "beta_absolute_difference": 0.0,
+        "tolerance": 1e-10,
+        "passed": true
+      }
+    },
+    "form_nonnormal": {
+      "baseline": {
+        "run_seconds": {
+          "median": 0.001981112000066787,
+          "q1": 0.0019106612744508311,
+          "q3": 0.001994011996430345,
+          "values": [
+            0.0020592089858837426,
+            0.001981112000066787,
+            0.00200574699556455,
+            0.0019822769972961396,
+            0.0019433565030340105,
+            0.0018607655074447393,
+            0.0018779660458676517
+          ]
+        },
+        "preparation_seconds": {
+          "median": 0.0005154450191184878,
+          "q1": 0.000473289517685771,
+          "q3": 0.00052143499488011,
+          "values": [
+            0.000537055020686239,
+            0.0005226550274528563,
+            0.0005154450191184878,
+            0.0005202149623073637,
+            0.0004918150370940566,
+            0.0004312440287321806,
+            0.00045476399827748537
+          ]
+        },
+        "evaluations": [
+          39
+        ],
+        "reference": {
+          "seconds": 0.002077577984891832,
+          "evaluations": 39,
+          "beta": 2.4115594883556053,
+          "failure_probability": 0.007942230157020771
+        },
+        "memory": {
+          "seconds": 0.006837565975729376,
+          "evaluations": 39,
+          "beta": 2.4115594883556053,
+          "failure_probability": 0.007942230157020771,
+          "traced_retained_bytes": 18944,
+          "traced_peak_bytes": 48354
+        },
+        "memory_runs": [
+          {
+            "seconds": 0.006837565975729376,
+            "evaluations": 39,
+            "beta": 2.4115594883556053,
+            "failure_probability": 0.007942230157020771,
+            "traced_retained_bytes": 19120,
+            "traced_peak_bytes": 48354
+          },
+          {
+            "seconds": 0.006658694997895509,
+            "evaluations": 39,
+            "beta": 2.4115594883556053,
+            "failure_probability": 0.007942230157020771,
+            "traced_retained_bytes": 18709,
+            "traced_peak_bytes": 48354
+          },
+          {
+            "seconds": 0.006578603992238641,
+            "evaluations": 39,
+            "beta": 2.4115594883556053,
+            "failure_probability": 0.007942230157020771,
+            "traced_retained_bytes": 18944,
+            "traced_peak_bytes": 48354
+          }
+        ]
+      },
+      "current": {
+        "run_seconds": {
+          "median": 0.0012519605224952102,
+          "q1": 0.0012265955010661855,
+          "q3": 0.0012661685032071546,
+          "values": [
+            0.0012460510188248008,
+            0.0013207009760662913,
+            0.0012655010214075446,
+            0.0012519605224952102,
+            0.0012668359850067645,
+            0.001162939501227811,
+            0.0012071399833075702
+          ]
+        },
+        "preparation_seconds": {
+          "median": 0.00013437098823487759,
+          "q1": 0.00010651600314304233,
+          "q3": 0.00015344101120717824,
+          "values": [
+            0.0001588609884493053,
+            0.00014872098108753562,
+            0.00013437098823487759,
+            0.00015816104132682085,
+            0.00011890102177858353,
+            9.413098450750113e-05,
+            9.373103966936469e-05
+          ]
+        },
+        "evaluations": [
+          39
+        ],
+        "reference": {
+          "seconds": 0.0013316209660843015,
+          "evaluations": 39,
+          "beta": 2.4115594883556053,
+          "failure_probability": 0.007942230157020771
+        },
+        "memory": {
+          "seconds": 0.00344247801695019,
+          "evaluations": 39,
+          "beta": 2.4115594883556053,
+          "failure_probability": 0.007942230157020771,
+          "traced_retained_bytes": 16118,
+          "traced_peak_bytes": 23530
+        },
+        "memory_runs": [
+          {
+            "seconds": 0.00344247801695019,
+            "evaluations": 39,
+            "beta": 2.4115594883556053,
+            "failure_probability": 0.007942230157020771,
+            "traced_retained_bytes": 16118,
+            "traced_peak_bytes": 23530
+          },
+          {
+            "seconds": 0.003433437959756702,
+            "evaluations": 39,
+            "beta": 2.4115594883556053,
+            "failure_probability": 0.007942230157020771,
+            "traced_retained_bytes": 16118,
+            "traced_peak_bytes": 23530
+          },
+          {
+            "seconds": 0.0033225270453840494,
+            "evaluations": 39,
+            "beta": 2.4115594883556053,
+            "failure_probability": 0.007942230157020771,
+            "traced_retained_bytes": 16162,
+            "traced_peak_bytes": 23530
+          }
+        ]
+      },
+      "run_seconds_change_percent": -36.805161825631046,
+      "preparation_seconds_change_percent": -73.93107251968826,
+      "traced_peak_bytes_change_percent": -51.33804855854738,
+      "numerical_comparison": {
+        "beta_absolute_difference": 0.0,
+        "tolerance": 1e-10,
+        "passed": true
+      }
+    },
+    "form_correlated": {
+      "baseline": {
+        "run_seconds": {
+          "median": 0.002975865005282685,
+          "q1": 0.0029228045023046434,
+          "q3": 0.003008015512023121,
+          "values": [
+            0.003056756977457553,
+            0.0030224560177884996,
+            0.0029935750062577426,
+            0.0029461149824783206,
+            0.002975865005282685,
+            0.002899494022130966,
+            0.0028980739880353212
+          ]
+        },
+        "preparation_seconds": {
+          "median": 0.0009824680164456367,
+          "q1": 0.0009365779988002032,
+          "q3": 0.0009995535074267536,
+          "values": [
+            0.0010098189814016223,
+            0.0009546980145387352,
+            0.0010075989994220436,
+            0.0009915080154314637,
+            0.0009824680164456367,
+            0.0009184579830616713,
+            0.0009114770218729973
+          ]
+        },
+        "evaluations": [
+          57
+        ],
+        "reference": {
+          "seconds": 0.0029817059985361993,
+          "evaluations": 57,
+          "beta": 3.11290884065735,
+          "failure_probability": 0.0009262661434597681
+        },
+        "memory": {
+          "seconds": 0.010880529996939003,
+          "evaluations": 57,
+          "beta": 3.11290884065735,
+          "failure_probability": 0.0009262661434597681,
+          "traced_retained_bytes": 20510,
+          "traced_peak_bytes": 84642
+        },
+        "memory_runs": [
+          {
+            "seconds": 0.010880529996939003,
+            "evaluations": 57,
+            "beta": 3.11290884065735,
+            "failure_probability": 0.0009262661434597681,
+            "traced_retained_bytes": 20632,
+            "traced_peak_bytes": 84593
+          },
+          {
+            "seconds": 0.011241663014516234,
+            "evaluations": 57,
+            "beta": 3.11290884065735,
+            "failure_probability": 0.0009262661434597681,
+            "traced_retained_bytes": 20510,
+            "traced_peak_bytes": 84686
+          },
+          {
+            "seconds": 0.010800309013575315,
+            "evaluations": 57,
+            "beta": 3.11290884065735,
+            "failure_probability": 0.0009262661434597681,
+            "traced_retained_bytes": 20510,
+            "traced_peak_bytes": 84642
+          }
+        ]
+      },
+      "current": {
+        "run_seconds": {
+          "median": 0.0021911384828854352,
+          "q1": 0.0021282277448335662,
+          "q3": 0.0022130265133455396,
+          "values": [
+            0.0021970340167172253,
+            0.002258389489725232,
+            0.0021672029979526997,
+            0.0021911384828854352,
+            0.002229019009973854,
+            0.002089252491714433,
+            0.0020418069907464087
+          ]
+        },
+        "preparation_seconds": {
+          "median": 0.0008896579965949059,
+          "q1": 0.0008596070110797882,
+          "q3": 0.0009199384949170053,
+          "values": [
+            0.0009369790204800665,
+            0.0009431889629922807,
+            0.0008896579965949059,
+            0.0009028979693539441,
+            0.0008875270141288638,
+            0.0008316870080307126,
+            0.0008236669818870723
+          ]
+        },
+        "evaluations": [
+          57
+        ],
+        "reference": {
+          "seconds": 0.002209619036875665,
+          "evaluations": 57,
+          "beta": 3.11290884065735,
+          "failure_probability": 0.0009262661434597681
+        },
+        "memory": {
+          "seconds": 0.007261349994223565,
+          "evaluations": 57,
+          "beta": 3.11290884065735,
+          "failure_probability": 0.0009262661434597681,
+          "traced_retained_bytes": 20389,
+          "traced_peak_bytes": 83824
+        },
+        "memory_runs": [
+          {
+            "seconds": 0.007261349994223565,
+            "evaluations": 57,
+            "beta": 3.11290884065735,
+            "failure_probability": 0.0009262661434597681,
+            "traced_retained_bytes": 20438,
+            "traced_peak_bytes": 83824
+          },
+          {
+            "seconds": 0.007408380974084139,
+            "evaluations": 57,
+            "beta": 3.11290884065735,
+            "failure_probability": 0.0009262661434597681,
+            "traced_retained_bytes": 20335,
+            "traced_peak_bytes": 83868
+          },
+          {
+            "seconds": 0.007371729996521026,
+            "evaluations": 57,
+            "beta": 3.11290884065735,
+            "failure_probability": 0.0009262661434597681,
+            "traced_retained_bytes": 20389,
+            "traced_peak_bytes": 83824
+          }
+        ]
+      },
+      "run_seconds_change_percent": -26.369694895575634,
+      "preparation_seconds_change_percent": -9.446619971049852,
+      "traced_peak_bytes_change_percent": -0.966423288674656,
+      "numerical_comparison": {
+        "beta_absolute_difference": 0.0,
+        "tolerance": 1e-10,
+        "passed": true
+      }
+    },
+    "sorm_nonlinear": {
+      "baseline": {
+        "run_seconds": {
+          "median": 0.0065812709799502045,
+          "q1": 0.0064898614946287125,
+          "q3": 0.006662087020231411,
+          "values": [
+            0.007725577510427684,
+            0.006680808030068874,
+            0.0064461300207767636,
+            0.006643366010393947,
+            0.0065812709799502045,
+            0.006485049001639709,
+            0.006494673987617716
+          ]
+        },
+        "preparation_seconds": {
+          "median": 0.0019090059795416892,
+          "q1": 0.001889225997729227,
+          "q3": 0.0019261414709035307,
+          "values": [
+            0.0020216769771650434,
+            0.0019212469924241304,
+            0.0018966359784826636,
+            0.001931035949382931,
+            0.0019090059795416892,
+            0.0018818160169757903,
+            0.001864165998995304
+          ]
+        },
+        "evaluations": [
+          180
+        ],
+        "reference": {
+          "seconds": 0.0066260379971936345,
+          "evaluations": 180,
+          "beta": 1.848997968932393,
+          "failure_probability": 0.032229052998923716
+        },
+        "memory": {
+          "seconds": 0.02879772800952196,
+          "evaluations": 180,
+          "beta": 1.848997968932393,
+          "failure_probability": 0.032229052998923716,
+          "traced_retained_bytes": 24540,
+          "traced_peak_bytes": 109625
+        },
+        "memory_runs": [
+          {
+            "seconds": 0.02879772800952196,
+            "evaluations": 180,
+            "beta": 1.848997968932393,
+            "failure_probability": 0.032229052998923716,
+            "traced_retained_bytes": 24721,
+            "traced_peak_bytes": 109757
+          },
+          {
+            "seconds": 0.027921420987695456,
+            "evaluations": 180,
+            "beta": 1.848997968932393,
+            "failure_probability": 0.032229052998923716,
+            "traced_retained_bytes": 24491,
+            "traced_peak_bytes": 109581
+          },
+          {
+            "seconds": 0.029632335004862398,
+            "evaluations": 180,
+            "beta": 1.848997968932393,
+            "failure_probability": 0.032229052998923716,
+            "traced_retained_bytes": 24540,
+            "traced_peak_bytes": 109625
+          }
+        ]
+      },
+      "current": {
+        "run_seconds": {
+          "median": 0.005448897019959986,
+          "q1": 0.005339711031410843,
+          "q3": 0.005461681023007259,
+          "values": [
+            0.005390677019022405,
+            0.0054912170162424445,
+            0.005448897019959986,
+            0.005460756015963852,
+            0.005462606030050665,
+            0.005288745043799281,
+            0.005228653491940349
+          ]
+        },
+        "preparation_seconds": {
+          "median": 0.0019181360257789493,
+          "q1": 0.0018613204883877188,
+          "q3": 0.0019330369832459837,
+          "values": [
+            0.0019293969962745905,
+            0.001936676970217377,
+            0.0019379970035515726,
+            0.0019181360257789493,
+            0.0018760660314001143,
+            0.0018465749453753233,
+            0.0018315750057809055
+          ]
+        },
+        "evaluations": [
+          180
+        ],
+        "reference": {
+          "seconds": 0.005775560042820871,
+          "evaluations": 180,
+          "beta": 1.8491331850474617,
+          "failure_probability": 0.03221929181140099
+        },
+        "memory": {
+          "seconds": 0.021755478985141963,
+          "evaluations": 180,
+          "beta": 1.8491331850474617,
+          "failure_probability": 0.03221929181140099,
+          "traced_retained_bytes": 29547,
+          "traced_peak_bytes": 99580
+        },
+        "memory_runs": [
+          {
+            "seconds": 0.021755478985141963,
+            "evaluations": 180,
+            "beta": 1.8491331850474617,
+            "failure_probability": 0.03221929181140099,
+            "traced_retained_bytes": 29547,
+            "traced_peak_bytes": 99712
+          },
+          {
+            "seconds": 0.02101292199222371,
+            "evaluations": 180,
+            "beta": 1.8491331850474617,
+            "failure_probability": 0.03221929181140099,
+            "traced_retained_bytes": 29304,
+            "traced_peak_bytes": 99492
+          },
+          {
+            "seconds": 0.020082526025362313,
+            "evaluations": 180,
+            "beta": 1.8491331850474617,
+            "failure_probability": 0.03221929181140099,
+            "traced_retained_bytes": 29741,
+            "traced_peak_bytes": 99580
+          }
+        ]
+      },
+      "run_seconds_change_percent": -17.206007220185704,
+      "preparation_seconds_change_percent": 0.4782617935776168,
+      "traced_peak_bytes_change_percent": -9.163055872291903,
+      "numerical_comparison": {
+        "beta_absolute_difference": 0.00013521611506872588,
+        "tolerance": 0.0002,
+        "passed": true
+      }
+    },
+    "crude_mc": {
+      "baseline": {
+        "run_seconds": {
+          "median": 0.49152940697968006,
+          "q1": 0.49111982449539937,
+          "q3": 0.49327038699993864,
+          "values": [
+            0.49990658700698987,
+            0.49152940697968006,
+            0.4892719979980029,
+            0.4909041109494865,
+            0.49471009703120217,
+            0.49133553804131225,
+            0.4918306769686751
+          ]
+        },
+        "preparation_seconds": {
+          "median": 0.0009589890250936151,
+          "q1": 0.0009284830011893064,
+          "q3": 0.0009769430034793913,
+          "values": [
+            0.0009943280019797385,
+            0.0009589890250936151,
+            0.0009933079709298909,
+            0.0009347680024802685,
+            0.0009605780360288918,
+            0.0008828869904391468,
+            0.0009221979998983443
+          ]
+        },
+        "evaluations": [
+          20000
+        ],
+        "reference": {
+          "seconds": 0.502073077019304,
+          "evaluations": 20000,
+          "beta": 3.0484829030093383,
+          "failure_probability": 0.00115,
+          "n_samples": 20000,
+          "samples_per_second": 39834.83862296609,
+          "stored_sample_bytes": 960000,
+          "storage_arrays": {
+            "u_all": 320000,
+            "x_all": 320000,
+            "all_G1": 160000,
+            "approxMC_beta_all": 160000
+          },
+          "history_bytes": 320000,
+          "coefficient_of_variation": 0.20839448377911834
+        },
+        "memory": {
+          "seconds": 2.253119917004369,
+          "evaluations": 20000,
+          "beta": 3.0484829030093383,
+          "failure_probability": 0.00115,
+          "n_samples": 20000,
+          "samples_per_second": 8876.580358222103,
+          "stored_sample_bytes": 960000,
+          "storage_arrays": {
+            "u_all": 320000,
+            "x_all": 320000,
+            "all_G1": 160000,
+            "approxMC_beta_all": 160000
+          },
+          "history_bytes": 320000,
+          "coefficient_of_variation": 0.20839448377911834,
+          "traced_retained_bytes": 1366632,
+          "traced_peak_bytes": 1662888
+        },
+        "memory_runs": [
+          {
+            "seconds": 2.253119917004369,
+            "evaluations": 20000,
+            "beta": 3.0484829030093383,
+            "failure_probability": 0.00115,
+            "n_samples": 20000,
+            "samples_per_second": 8876.580358222103,
+            "stored_sample_bytes": 960000,
+            "storage_arrays": {
+              "u_all": 320000,
+              "x_all": 320000,
+              "all_G1": 160000,
+              "approxMC_beta_all": 160000
+            },
+            "history_bytes": 320000,
+            "coefficient_of_variation": 0.20839448377911834,
+            "traced_retained_bytes": 1366632,
+            "traced_peak_bytes": 1662888
+          },
+          {
+            "seconds": 2.256460305012297,
+            "evaluations": 20000,
+            "beta": 3.0484829030093383,
+            "failure_probability": 0.00115,
+            "n_samples": 20000,
+            "samples_per_second": 8863.43976695438,
+            "stored_sample_bytes": 960000,
+            "storage_arrays": {
+              "u_all": 320000,
+              "x_all": 320000,
+              "all_G1": 160000,
+              "approxMC_beta_all": 160000
+            },
+            "history_bytes": 320000,
+            "coefficient_of_variation": 0.20839448377911834,
+            "traced_retained_bytes": 1368590,
+            "traced_peak_bytes": 1664846
+          },
+          {
+            "seconds": 2.1389876970206387,
+            "evaluations": 20000,
+            "beta": 3.0484829030093383,
+            "failure_probability": 0.00115,
+            "n_samples": 20000,
+            "samples_per_second": 9350.217407915752,
+            "stored_sample_bytes": 960000,
+            "storage_arrays": {
+              "u_all": 320000,
+              "x_all": 320000,
+              "all_G1": 160000,
+              "approxMC_beta_all": 160000
+            },
+            "history_bytes": 320000,
+            "coefficient_of_variation": 0.20839448377911834,
+            "traced_retained_bytes": 1366262,
+            "traced_peak_bytes": 1662518
+          }
+        ],
+        "sampling_throughput": 40689.32543201185
+      },
+      "current": {
+        "run_seconds": {
+          "median": 0.07428307295776904,
+          "q1": 0.07415438097086735,
+          "q3": 0.07480407899129204,
+          "values": [
+            0.07468212902313098,
+            0.07428307295776904,
+            0.0758470079745166,
+            0.07410645094932988,
+            0.0749260289594531,
+            0.07420231099240482,
+            0.0734612779924646
+          ]
+        },
+        "preparation_seconds": {
+          "median": 0.0009092679829336703,
+          "q1": 0.0008538069960195571,
+          "q3": 0.0009223780070897192,
+          "values": [
+            0.0009390079649165273,
+            0.000917317986022681,
+            0.0009092679829336703,
+            0.0009274380281567574,
+            0.0008518070098944008,
+            0.0008252370171248913,
+            0.0008558069821447134
+          ]
+        },
+        "evaluations": [
+          20000
+        ],
+        "reference": {
+          "seconds": 0.07337198802269995,
+          "evaluations": 20000,
+          "beta": 3.121389149359866,
+          "failure_probability": 0.0009,
+          "n_samples": 20000,
+          "samples_per_second": 272583.5913538606,
+          "stored_sample_bytes": 960000,
+          "storage_arrays": {
+            "u_all": 320000,
+            "x_all": 320000,
+            "all_G1": 160000,
+            "approxMC_beta_all": 160000
+          },
+          "history_bytes": 480000,
+          "coefficient_of_variation": 0.2355961705027387
+        },
+        "memory": {
+          "seconds": 0.3053772300481796,
+          "evaluations": 20000,
+          "beta": 3.121389149359866,
+          "failure_probability": 0.0009,
+          "n_samples": 20000,
+          "samples_per_second": 65492.76773793705,
+          "stored_sample_bytes": 960000,
+          "storage_arrays": {
+            "u_all": 320000,
+            "x_all": 320000,
+            "all_G1": 160000,
+            "approxMC_beta_all": 160000
+          },
+          "history_bytes": 480000,
+          "coefficient_of_variation": 0.2355961705027387,
+          "traced_retained_bytes": 1528605,
+          "traced_peak_bytes": 1823069
+        },
+        "memory_runs": [
+          {
+            "seconds": 0.3053772300481796,
+            "evaluations": 20000,
+            "beta": 3.121389149359866,
+            "failure_probability": 0.0009,
+            "n_samples": 20000,
+            "samples_per_second": 65492.76773793705,
+            "stored_sample_bytes": 960000,
+            "storage_arrays": {
+              "u_all": 320000,
+              "x_all": 320000,
+              "all_G1": 160000,
+              "approxMC_beta_all": 160000
+            },
+            "history_bytes": 480000,
+            "coefficient_of_variation": 0.2355961705027387,
+            "traced_retained_bytes": 1528974,
+            "traced_peak_bytes": 1823371
+          },
+          {
+            "seconds": 0.30537011998239905,
+            "evaluations": 20000,
+            "beta": 3.121389149359866,
+            "failure_probability": 0.0009,
+            "n_samples": 20000,
+            "samples_per_second": 65494.292634632235,
+            "stored_sample_bytes": 960000,
+            "storage_arrays": {
+              "u_all": 320000,
+              "x_all": 320000,
+              "all_G1": 160000,
+              "approxMC_beta_all": 160000
+            },
+            "history_bytes": 480000,
+            "coefficient_of_variation": 0.2355961705027387,
+            "traced_retained_bytes": 1528374,
+            "traced_peak_bytes": 1822830
+          },
+          {
+            "seconds": 0.3236726199975237,
+            "evaluations": 20000,
+            "beta": 3.121389149359866,
+            "failure_probability": 0.0009,
+            "n_samples": 20000,
+            "samples_per_second": 61790.83050074798,
+            "stored_sample_bytes": 960000,
+            "storage_arrays": {
+              "u_all": 320000,
+              "x_all": 320000,
+              "all_G1": 160000,
+              "approxMC_beta_all": 160000
+            },
+            "history_bytes": 480000,
+            "coefficient_of_variation": 0.2355961705027387,
+            "traced_retained_bytes": 1528605,
+            "traced_peak_bytes": 1823069
+          }
+        ],
+        "sampling_throughput": 269240.34243131377
+      },
+      "run_seconds_change_percent": -84.88735935165728,
+      "preparation_seconds_change_percent": -5.1847352637941935,
+      "traced_peak_bytes_change_percent": 9.632699255752652,
+      "stored_sample_bytes_change_percent": 0.0,
+      "history_bytes_change_percent": 50.0,
+      "numerical_comparison": {
+        "pooled_standard_errors": 0.7812752735957409,
+        "passed": true
+      }
+    },
+    "importance_sampling": {
+      "baseline": {
+        "run_seconds": {
+          "median": 0.5017924780258909,
+          "q1": 0.4971885345003102,
+          "q3": 0.5025884289934766,
+          "values": [
+            0.5017924780258909,
+            0.490116011002101,
+            0.5030379419913515,
+            0.49816447001649067,
+            0.5072119800024666,
+            0.5021389159956016,
+            0.4962125989841297
+          ]
+        },
+        "preparation_seconds": {
+          "median": 0.0009663479868322611,
+          "q1": 0.0009105280041694641,
+          "q3": 0.0009777534869499505,
+          "values": [
+            0.0009989389800466597,
+            0.0009663479868322611,
+            0.0009843289735727012,
+            0.0009711780003271997,
+            0.0009113380219787359,
+            0.0008630070369690657,
+            0.0009097179863601923
+          ]
+        },
+        "evaluations": [
+          20057
+        ],
+        "reference": {
+          "seconds": 0.5017924780258909,
+          "evaluations": 20057,
+          "beta": 3.085914320798364,
+          "failure_probability": 0.0010146364343920108,
+          "n_samples": 20000,
+          "samples_per_second": 39857.11399796644,
+          "stored_sample_bytes": 960000,
+          "storage_arrays": {
+            "u_all": 320000,
+            "x_all": 320000,
+            "all_G1": 160000,
+            "approxMC_beta_all": 160000
+          },
+          "history_bytes": 320000,
+          "coefficient_of_variation": 0.013485060538509884
+        },
+        "memory": {
+          "seconds": 2.1226120379869826,
+          "evaluations": 20057,
+          "beta": 3.085914320798364,
+          "failure_probability": 0.0010146364343920108,
+          "n_samples": 20000,
+          "samples_per_second": 9422.35304524484,
+          "stored_sample_bytes": 960000,
+          "storage_arrays": {
+            "u_all": 320000,
+            "x_all": 320000,
+            "all_G1": 160000,
+            "approxMC_beta_all": 160000
+          },
+          "history_bytes": 320000,
+          "coefficient_of_variation": 0.013485060538509884,
+          "traced_retained_bytes": 1371269,
+          "traced_peak_bytes": 1667525
+        },
+        "memory_runs": [
+          {
+            "seconds": 2.1226120379869826,
+            "evaluations": 20057,
+            "beta": 3.085914320798364,
+            "failure_probability": 0.0010146364343920108,
+            "n_samples": 20000,
+            "samples_per_second": 9422.35304524484,
+            "stored_sample_bytes": 960000,
+            "storage_arrays": {
+              "u_all": 320000,
+              "x_all": 320000,
+              "all_G1": 160000,
+              "approxMC_beta_all": 160000
+            },
+            "history_bytes": 320000,
+            "coefficient_of_variation": 0.013485060538509884,
+            "traced_retained_bytes": 1371269,
+            "traced_peak_bytes": 1667525
+          },
+          {
+            "seconds": 2.2627245240146294,
+            "evaluations": 20057,
+            "beta": 3.085914320798364,
+            "failure_probability": 0.0010146364343920108,
+            "n_samples": 20000,
+            "samples_per_second": 8838.901858240828,
+            "stored_sample_bytes": 960000,
+            "storage_arrays": {
+              "u_all": 320000,
+              "x_all": 320000,
+              "all_G1": 160000,
+              "approxMC_beta_all": 160000
+            },
+            "history_bytes": 320000,
+            "coefficient_of_variation": 0.013485060538509884,
+            "traced_retained_bytes": 1369760,
+            "traced_peak_bytes": 1666016
+          },
+          {
+            "seconds": 2.2833520459826104,
+            "evaluations": 20057,
+            "beta": 3.085914320798364,
+            "failure_probability": 0.0010146364343920108,
+            "n_samples": 20000,
+            "samples_per_second": 8759.052304347253,
+            "stored_sample_bytes": 960000,
+            "storage_arrays": {
+              "u_all": 320000,
+              "x_all": 320000,
+              "all_G1": 160000,
+              "approxMC_beta_all": 160000
+            },
+            "history_bytes": 320000,
+            "coefficient_of_variation": 0.013485060538509884,
+            "traced_retained_bytes": 1372009,
+            "traced_peak_bytes": 1668265
+          }
+        ],
+        "sampling_throughput": 39857.11399796644
+      },
+      "current": {
+        "run_seconds": {
+          "median": 0.0781028060009703,
+          "q1": 0.07654311749502085,
+          "q3": 0.07831370350322686,
+          "values": [
+            0.07828976097516716,
+            0.07637527101906016,
+            0.08291632804321125,
+            0.07833764603128657,
+            0.07671096397098154,
+            0.07599384599598125,
+            0.0781028060009703
+          ]
+        },
+        "preparation_seconds": {
+          "median": 0.000884818029589951,
+          "q1": 0.0008495569927617908,
+          "q3": 0.000931407994357869,
+          "values": [
+            0.0009299279772676528,
+            0.000884818029589951,
+            0.0009328880114480853,
+            0.0009591180132701993,
+            0.0008570770150981843,
+            0.0008420369704253972,
+            0.0008310670382343233
+          ]
+        },
+        "evaluations": [
+          20057
+        ],
+        "reference": {
+          "seconds": 0.07734833296854049,
+          "evaluations": 20057,
+          "beta": 3.087643628281432,
+          "failure_probability": 0.001008751258554732,
+          "n_samples": 20000,
+          "samples_per_second": 258570.5371069148,
+          "stored_sample_bytes": 960000,
+          "storage_arrays": {
+            "u_all": 320000,
+            "x_all": 320000,
+            "all_G1": 160000,
+            "approxMC_beta_all": 160000
+          },
+          "history_bytes": 480000,
+          "coefficient_of_variation": 0.013427254430564715
+        },
+        "memory": {
+          "seconds": 0.32814897602656856,
+          "evaluations": 20057,
+          "beta": 3.087643628281432,
+          "failure_probability": 0.001008751258554732,
+          "n_samples": 20000,
+          "samples_per_second": 60947.92749979723,
+          "stored_sample_bytes": 960000,
+          "storage_arrays": {
+            "u_all": 320000,
+            "x_all": 320000,
+            "all_G1": 160000,
+            "approxMC_beta_all": 160000
+          },
+          "history_bytes": 480000,
+          "coefficient_of_variation": 0.013427254430564715,
+          "traced_retained_bytes": 1538989,
+          "traced_peak_bytes": 1833534
+        },
+        "memory_runs": [
+          {
+            "seconds": 0.32814897602656856,
+            "evaluations": 20057,
+            "beta": 3.087643628281432,
+            "failure_probability": 0.001008751258554732,
+            "n_samples": 20000,
+            "samples_per_second": 60947.92749979723,
+            "stored_sample_bytes": 960000,
+            "storage_arrays": {
+              "u_all": 320000,
+              "x_all": 320000,
+              "all_G1": 160000,
+              "approxMC_beta_all": 160000
+            },
+            "history_bytes": 480000,
+            "coefficient_of_variation": 0.013427254430564715,
+            "traced_retained_bytes": 1539327,
+            "traced_peak_bytes": 1833872
+          },
+          {
+            "seconds": 0.3259639790048823,
+            "evaluations": 20057,
+            "beta": 3.087643628281432,
+            "failure_probability": 0.001008751258554732,
+            "n_samples": 20000,
+            "samples_per_second": 61356.47276443524,
+            "stored_sample_bytes": 960000,
+            "storage_arrays": {
+              "u_all": 320000,
+              "x_all": 320000,
+              "all_G1": 160000,
+              "approxMC_beta_all": 160000
+            },
+            "history_bytes": 480000,
+            "coefficient_of_variation": 0.013427254430564715,
+            "traced_retained_bytes": 1538930,
+            "traced_peak_bytes": 1833534
+          },
+          {
+            "seconds": 0.3180330729810521,
+            "evaluations": 20057,
+            "beta": 3.087643628281432,
+            "failure_probability": 0.001008751258554732,
+            "n_samples": 20000,
+            "samples_per_second": 62886.5413666948,
+            "stored_sample_bytes": 960000,
+            "storage_arrays": {
+              "u_all": 320000,
+              "x_all": 320000,
+              "all_G1": 160000,
+              "approxMC_beta_all": 160000
+            },
+            "history_bytes": 480000,
+            "coefficient_of_variation": 0.013427254430564715,
+            "traced_retained_bytes": 1538989,
+            "traced_peak_bytes": 1833450
+          }
+        ],
+        "sampling_throughput": 256072.74596192525
+      },
+      "run_seconds_change_percent": -84.43523778829135,
+      "preparation_seconds_change_percent": -8.436914895385616,
+      "traced_peak_bytes_change_percent": 9.955412962324406,
+      "stored_sample_bytes_change_percent": 0.0,
+      "history_bytes_change_percent": 50.0,
+      "numerical_comparison": {
+        "pooled_standard_errors": 0.30567928616047046,
+        "passed": true
+      }
+    }
+  },
+  "flags": [
+    {
+      "case": "crude_mc",
+      "metric": "history_bytes",
+      "increase_percent": 50.0
+    },
+    {
+      "case": "importance_sampling",
+      "metric": "history_bytes",
+      "increase_percent": 50.0
+    }
+  ]
+}

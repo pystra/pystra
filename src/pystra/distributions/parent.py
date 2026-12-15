@@ -1,38 +1,65 @@
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
+"""Recover parent distributions from laws of independent maxima."""
 
+from numpy.typing import ArrayLike
 import numpy as np
-from scipy import special as sp
-import scipy.optimize as opt
 
-from .distribution import Distribution
+from .distribution import Distribution, _log1mexp, _piecewise
+from ._moments import _quantile_moments
+from ..errors import ModelError
+
+__all__ = ["MaxParent"]
 
 
 class MaxParent(Distribution):
-    """Parent distribution of the provided distribution which represents
-    the distribution of maxima of a random variable.
+    """Parent distribution recovered from a distribution of maxima.
 
     For example, given an annual maximum distribution of imposed load, find
     the parent distribution of imposed load, if the load is applied 6 times
     per year.
 
-    :Attributes:
-      - name (str):             Name of the random variable\n
-      - mean (float):           Mean\n
-      - stdv (float):           Standard deviation\n
-      - maximum (Distribution): Distribution of maximum object
-      - N (float):              Power to which distribution is raised
-      - input_type (any):       Change meaning of mean and stdv\n
-      - startpoint (float):     Start point for seach\n
+    Moments are computed deterministically by Gauss-Hermite quadrature of the
+    quantile function in standard normal space, with exact identities for
+    Frechet and uniform parents. Successive rules are compared at relative
+    tolerance 1e-7 and absolute tolerance 1e-9 in standardized units; a miss
+    warns and keeps the finest estimate, which serves for start points and
+    finite-difference steps. Nonfinite moments raise :class:`~pystra.ModelError`.
+
+    Parameters
+    ----------
+    name : str
+        Name of the random variable, matching a limit-state argument.
+    max_dist : Distribution
+        Distribution of maxima whose CDF is raised to the power 1/N.
+    N : float
+        Finite exponent, at least 1. Integer N represents N independent observations.
+    start_point : float, optional
+        Starting point for the design-point search. Defaults to the mean.
     """
 
-    def __init__(self, name, max_dist, N, input_type=None, startpoint=None):
+    _native_parameters = ()
+
+    def _parameter_values(self):
+        return {"max_dist": self.max_dist, "N": self.N}
+
+    @property
+    def sensitivity_params(self) -> dict[str, float]:
+        """No generic moment perturbation; replace the constructor inputs."""
+        return {}
+
+    def __init__(
+        self,
+        name: str,
+        max_dist: Distribution,
+        N: float,
+        *,
+        start_point: float | None = None,
+    ) -> None:
         if not isinstance(max_dist, Distribution):
-            raise Exception(
+            raise ModelError(
                 f"MaxParent distribution of maximum requires input of type {type(Distribution)}"
             )
-        if N < 1.0:
-            raise Exception("MaxParent exponent must be >= 1.0")
+        if not np.isfinite(N) or N < 1.0:
+            raise ModelError("MaxParent exponent must be >= 1.0")
 
         self.max_dist = max_dist
         self.N = N
@@ -41,151 +68,96 @@ class MaxParent(Distribution):
         super().__init__(
             name=name,
             mean=m,
-            stdv=s,
-            startpoint=startpoint,
+            std=s,
+            start_point=start_point,
         )
 
         self.dist_type = "MaxParent"
 
-    def pdf(self, x):
-        """
-        Probability density function
-        """
-        pdf = self.max_dist.pdf(x)
-        cdf = self.cdf(x)
-        p = pdf / (self.N * cdf ** (self.N - 1))
-        return p
+    def pdf(self, x: float | np.ndarray) -> float | np.ndarray:
+        """Evaluate the probability density function."""
+        with np.errstate(under="ignore"):
+            return np.exp(self.logpdf(x))
 
-    def cdf(self, x):
-        """
-        Cumulative distribution function
-        """
-        P = (self.max_dist.cdf(x)) ** (1 / self.N)
-        return P
+    def cdf(self, x: float | np.ndarray) -> float | np.ndarray:
+        """Evaluate the cumulative distribution function."""
+        with np.errstate(under="ignore"):
+            return np.exp(self.logcdf(x))
 
-    def ppf(self, p):
-        """
-        inverse cumulative distribution function
-        """
-        scalar_input = np.isscalar(p)
-        p = np.atleast_1d(np.asarray(p, dtype=float))
-        x = np.empty_like(p, dtype=float)
+    def ppf(self, p: ArrayLike) -> float | np.ndarray:
+        """Evaluate the inverse cumulative distribution function."""
+        with np.errstate(divide="ignore"):
+            return self._ppf_log(np.log(np.asarray(p, dtype=float)))
 
-        log_tiny = np.log(np.finfo(float).tiny)
-        log_one = np.log(np.nextafter(1.0, 0.0))
-        center = self.max_dist.mean
-        if not np.isfinite(center):
-            center = 0.0
-        step0 = self.max_dist.stdv
-        if not np.isfinite(step0) or step0 <= 0:
-            step0 = 1.0
+    def isf(self, q: ArrayLike) -> float | np.ndarray:
+        """Inverse survival function."""
+        with np.errstate(divide="ignore"):
+            return self._isf_log(np.log(np.asarray(q, dtype=float)))
 
-        if (
-            type(self.max_dist).cdf is Distribution.cdf
-            and self.max_dist.dist_obj is not None
-        ):
-            logcdf = self.max_dist.dist_obj.logcdf
-        elif self.max_dist.dist_type == "Normal":
-            logcdf = lambda q: sp.log_ndtr(
-                (q - self.max_dist.mean) / self.max_dist.stdv
+    def logpdf(self, x: float | np.ndarray) -> float | np.ndarray:
+        """Log density."""
+        logpdf = self.max_dist.logpdf(x) - np.log(self.N)
+        if self.N == 1:
+            return logpdf
+        return logpdf + (1 / self.N - 1) * self.max_dist.logcdf(x)
+
+    def logcdf(self, x: float | np.ndarray) -> float | np.ndarray:
+        """Log CDF, the maximum's divided by ``N``."""
+        return self.max_dist.logcdf(x) / self.N
+
+    def sf(self, x: float | np.ndarray) -> float | np.ndarray:
+        """Survival function ``1 - F_max(x)**(1/N)``."""
+        return -np.expm1(self.logcdf(x))
+
+    def logsf(self, x: float | np.ndarray) -> float | np.ndarray:
+        """Log survival function."""
+        # Once 1 - F**(1/N) is below 1e-200 it equals (1 - F) / N
+        a = np.asarray(self.logcdf(x), dtype=float)
+        return _piecewise(
+            x,
+            a > -1e-200,
+            lambda v: _log1mexp(self.logcdf(v)),
+            lambda v: self.max_dist.logsf(v) - np.log(self.N),
+        )
+
+    def _lower_quantile_log(self, logp):
+        # F_max(x)**(1/N) = p, so the maximum's log CDF is N log(p)
+        return self.max_dist._ppf_log(self.N * np.asarray(logp, dtype=float))
+
+    def _upper_quantile_log(self, logq):
+        # 1 - F_max(x)**(1/N) = q gives the maximum's survival
+        # -expm1(N log1p(-q)), which is N q once N q is below 1e-200
+        logq = np.asarray(logq, dtype=float)
+        with np.errstate(divide="ignore", under="ignore"):
+            q = np.exp(logq)
+            log_max_sf = np.where(
+                self.N * q < 1e-200,
+                np.log(self.N) + logq,
+                _log1mexp(self.N * np.log1p(-q)),
             )
-        else:
-
-            def logcdf(q):
-                with np.errstate(divide="ignore"):
-                    return np.log(self.max_dist.cdf(q))
-
-        for index, p_val in np.ndenumerate(p):
-            if p_val <= 0:
-                x[index] = self.max_dist.ppf(0)
-                continue
-            if p_val >= 1:
-                x[index] = self.max_dist.ppf(1)
-                continue
-
-            target_log_cdf = self.N * np.log(p_val)
-            if log_tiny <= target_log_cdf <= log_one:
-                x[index] = self.max_dist.ppf(np.exp(target_log_cdf))
-                continue
-
-            residual = lambda q: logcdf(q) - target_log_cdf
-            step = step0
-            lower = center - step
-            upper = center + step
-            for _ in range(100):
-                lower_res = residual(lower)
-                upper_res = residual(upper)
-                if lower_res <= 0 <= upper_res:
-                    x[index] = opt.brentq(
-                        residual, lower, upper, xtol=1e-12, rtol=1e-12
-                    )
-                    break
-                if lower_res > 0:
-                    upper = lower
-                    lower -= step
-                if upper_res < 0:
-                    lower = upper
-                    upper += step
-                step *= 2
-            else:
-                raise RuntimeError("Could not bracket MaxParent inverse CDF.")
-
-        if scalar_input:
-            return x.item()
-        return x
-
-    def u_to_x(self, u):
-        """
-        Transformation from u to x
-        """
-        p = self.std_normal.cdf(u)
-        x = self.ppf(p)
-        return x
-
-    def x_to_u(self, x):
-        """
-        Transformation from x to u
-        """
-        u = self.std_normal.ppf(self.cdf(x))
-        return u
-
-    def jacobian(self, u, x):
-        """
-        Compute the Jacobian (e.g. Lemaire, eq. 4.9)
-        """
-        pdf1 = self.pdf(x)
-        pdf2 = self.std_normal.pdf(u)
-        J = np.diag(pdf1 / pdf2)
-        return J
+        return self.max_dist._isf_log(log_max_sf)
 
     def _get_stats(self):
-        """
-        Since the closed form expression of mean and stdv for the distribution of the
-        parent from a maximum distribution is complex, and since we really only need
-        them for default starting points, just estimate through simulation.
-        """
-        p = np.random.random(100)
-        x = self.ppf(p)
-        mean = x.mean()
-        stdv = x.std()
+        """Compute moments deterministically with quantile integration."""
+        if self.N == 1:
+            return self.max_dist.mean, self.max_dist.std
+        return _quantile_moments(self, self.max_dist.mean, self.max_dist.std)
 
-        return mean, stdv
-
-    def set_location(self, loc=0):
+    def set_location(self, loc: float = 0) -> None:
         """
         Updating the parent distribution location parameter.
         """
         self.max_dist.set_location(loc)
         self._update_stats()
 
-    def set_scale(self, scale=1):
+    def set_scale(self, scale: float = 1) -> None:
         """
         Updating the parent distribution scale parameter.
         """
         self.max_dist.set_scale(scale)
         self._update_stats()
 
-    def set_exponent(self, N=2):
+    def set_exponent(self, N: float = 2) -> None:
         """
         Update the parent distribution exponent parameter.
         """
@@ -193,10 +165,7 @@ class MaxParent(Distribution):
         self._update_stats()
 
     def _update_stats(self):
-        """
-        Updates the mean and stdv estimates - used for sensitivity analysis
-        where the parent distribution params may change after instantiation
-        """
+        """Recompute moments after an in-place change to the constructor inputs."""
         m, s = self._get_stats()
-        self.mean = m
-        self.stdv = s
+        self._mean = m
+        self._std = s

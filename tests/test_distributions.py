@@ -1,13 +1,16 @@
 """Tests for all pystra distribution classes."""
 
+import importlib
+from types import ModuleType
+
 import pytest
 import numpy as np
 from scipy.stats import norm as scipy_norm
+
 import pystra as ra
 from pystra.distributions import (
     StdNormal,
     Constant,
-    Distribution,
     Normal,
     Lognormal,
     Uniform,
@@ -18,15 +21,32 @@ from pystra.distributions import (
     ChiSquare,
     ShiftedExponential,
     ShiftedRayleigh,
-    TypeIlargestValue,
-    TypeIsmallestValue,
-    TypeIIlargestValue,
-    TypeIIIsmallestValue,
+    GumbelMin,
+    Frechet,
     Maximum,
     MaxParent,
     ScipyDist,
     ZeroInflated,
 )
+
+
+@pytest.mark.parametrize(
+    "module_name, class_name",
+    [
+        ("beta", "Beta"),
+        ("gamma", "Gamma"),
+        ("gumbel", "Gumbel"),
+        ("uniform", "Uniform"),
+        ("weibull", "Weibull"),
+        ("frechet", "Frechet"),
+    ],
+)
+def test_distribution_modules_are_not_shadowed_by_scipy(module_name, class_name):
+    """Dotted imports and API discovery must resolve to PySTRA modules."""
+    module = getattr(ra.distributions, module_name)
+    assert isinstance(module, ModuleType)
+    assert module is importlib.import_module(f"pystra.distributions.{module_name}")
+    assert getattr(module, class_name) is getattr(ra, class_name)
 
 
 # ---------------------------------------------------------------------------
@@ -67,14 +87,14 @@ class TestStdNormal:
 class TestConstant:
     def test_creation(self):
         c = Constant("c1", 5.0)
-        assert c.getName() == "c1"
-        assert c.getValue() == 5.0
+        assert c.get_name() == "c1"
+        assert c.value == 5.0
 
     def test_different_types(self):
         c = Constant("c2", 0)
-        assert c.getValue() == 0
+        assert c.value == 0
         c = Constant("c3", -3.14)
-        assert c.getValue() == -3.14
+        assert c.value == -3.14
 
 
 # ---------------------------------------------------------------------------
@@ -90,8 +110,7 @@ SIMPLE_DISTRIBUTIONS = [
     ("Gamma", Gamma("Ga", 10, 2)),
     ("ShiftedExponential", ShiftedExponential("SE", 5, 2)),
     ("ShiftedRayleigh", ShiftedRayleigh("SR", 5, 1)),
-    ("TypeIlargestValue", TypeIlargestValue("T1L", 10, 2)),
-    ("TypeIsmallestValue", TypeIsmallestValue("T1S", 10, 2)),
+    ("GumbelMin", GumbelMin("T1S", 10, 2)),
 ]
 
 
@@ -108,10 +127,10 @@ class TestDistributionCommon:
         assert np.isfinite(dist.mean)
 
     def test_stdv_positive(self, dist):
-        assert dist.stdv > 0
+        assert dist.std > 0
 
     def test_pdf_nonnegative(self, dist):
-        x_vals = np.linspace(dist.mean - 3 * dist.stdv, dist.mean + 3 * dist.stdv, 50)
+        x_vals = np.linspace(dist.mean - 3 * dist.std, dist.mean + 3 * dist.std, 50)
         pdf_vals = dist.pdf(x_vals)
         assert np.all(pdf_vals >= -1e-15)
 
@@ -147,15 +166,15 @@ class TestDistributionCommon:
         assert samples.shape == (500,)
 
     def test_name(self, dist):
-        assert isinstance(dist.getName(), str)
-        assert len(dist.getName()) > 0
+        assert isinstance(dist.get_name(), str)
+        assert len(dist.get_name()) > 0
 
     def test_startpoint(self, dist):
-        assert np.isfinite(dist.getStartPoint())
+        assert np.isfinite(dist.start_point)
 
     def test_repr(self, dist):
         r = repr(dist)
-        assert dist.getName() in r
+        assert dist.get_name() in r
 
 
 # ---------------------------------------------------------------------------
@@ -165,23 +184,23 @@ class TestDistributionCommon:
 
 class TestBeta:
     def test_construction(self):
-        d = Beta("B", 0.5, 0.1, a=0, b=1)
+        d = Beta("B", 0.5, 0.1, lower=0, upper=1)
         assert pytest.approx(d.mean, abs=1e-2) == 0.5
-        assert pytest.approx(d.stdv, abs=1e-2) == 0.1
+        assert pytest.approx(d.std, abs=1e-2) == 0.1
 
     def test_ppf_cdf_roundtrip(self):
-        d = Beta("B", 0.5, 0.1, a=0, b=1)
+        d = Beta("B", 0.5, 0.1, lower=0, upper=1)
         for p in [0.1, 0.5, 0.9]:
             x = d.ppf(p)
             assert pytest.approx(d.cdf(x), abs=1e-4) == p
 
     def test_cdf_bounds(self):
-        d = Beta("B", 0.5, 0.1, a=0, b=1)
+        d = Beta("B", 0.5, 0.1, lower=0, upper=1)
         assert d.cdf(0.0) < 0.01
         assert d.cdf(1.0) > 0.99
 
     def test_transform_roundtrip(self):
-        d = Beta("B", 0.5, 0.1, a=0, b=1)
+        d = Beta("B", 0.5, 0.1, lower=0, upper=1)
         for u in [-1.0, 0.0, 1.0]:
             x = d.u_to_x(u)
             u_back = d.x_to_u(x)
@@ -192,7 +211,7 @@ class TestWeibull:
     def test_construction(self):
         d = Weibull("W", 10, 3)
         assert pytest.approx(d.mean, abs=0.5) == 10
-        assert pytest.approx(d.stdv, abs=0.5) == 3
+        assert pytest.approx(d.std, abs=0.5) == 3
 
     def test_ppf_cdf_roundtrip(self):
         d = Weibull("W", 10, 3)
@@ -221,34 +240,28 @@ class TestChiSquare:
             assert pytest.approx(d.cdf(x), abs=1e-4) == p
 
 
-class TestTypeIIlargestValue:
+class TestFrechet:
     def test_construction(self):
-        d = TypeIIlargestValue("T2L", 100, 10)
+        d = Frechet("T2L", 100, 10)
         assert np.isfinite(d.mean)
-        assert d.stdv > 0
+        assert d.std > 0
 
     def test_mean_stdv_roundtrip(self):
-        d = TypeIIlargestValue("T2L", 100, 20)
+        d = Frechet("T2L", 100, 20)
         assert pytest.approx(d.mean, abs=0.5) == 100
-        assert pytest.approx(d.stdv, abs=0.5) == 20
+        assert pytest.approx(d.std, abs=0.5) == 20
 
     def test_ppf_cdf_roundtrip(self):
-        d = TypeIIlargestValue("T2L", 100, 10)
+        d = Frechet("T2L", 100, 10)
         for p in [0.1, 0.5, 0.9]:
             x = d.ppf(p)
             assert pytest.approx(d.cdf(x), abs=1e-4) == p
 
 
-class TestTypeIIIsmallestValue:
-    def test_construction(self):
-        d = TypeIIIsmallestValue("T3S", 10, 3)
-        assert pytest.approx(d.mean, abs=0.5) == 10
-
-    def test_ppf_cdf_roundtrip(self):
-        d = TypeIIIsmallestValue("T3S", 10, 3)
-        for p in [0.1, 0.5, 0.9]:
-            x = d.ppf(p)
-            assert pytest.approx(d.cdf(x), abs=1e-4) == p
+def test_gevmax_is_kept_as_an_alias_of_gev():
+    """GEVmax is the one deliberate alias in the 2.0 API."""
+    assert ra.GEVmax is ra.GEV
+    assert ra.distributions.GEVmax is ra.GEV
 
 
 # ---------------------------------------------------------------------------
@@ -261,10 +274,10 @@ class TestMaximum:
         parent = Normal("N", 10, 2)
         d = Maximum("Max", parent, N=10)
         assert np.isfinite(d.mean)
-        assert d.stdv > 0
+        assert d.std > 0
         assert d.dist_type == "Maximum"
 
-    def test_cdf_is_parent_cdf_power_N(self):
+    def test_cdf_is_parent_cdf_power_n(self):
         parent = Normal("N", 0, 1)
         d = Maximum("Max", parent, N=5)
         x = 1.0
@@ -277,7 +290,7 @@ class TestMaximum:
             x = d.ppf(p)
             assert pytest.approx(d.cdf(x), abs=1e-3) == p
 
-    def test_N_one_recovers_parent(self):
+    def test_n_one_recovers_parent(self):
         parent = Normal("N", 10, 2)
         d = Maximum("Max", parent, N=1)
         x = 10.0
@@ -290,12 +303,12 @@ class TestMaximum:
         assert np.isscalar(d.u_to_x(0.0))
 
     def test_invalid_parent_raises(self):
-        with pytest.raises(Exception):
+        with pytest.raises(ra.ModelError):
             Maximum("Max", "not_a_dist", N=5)
 
-    def test_N_less_than_one_raises(self):
+    def test_n_less_than_one_raises(self):
         parent = Normal("N", 10, 2)
-        with pytest.raises(Exception):
+        with pytest.raises(ra.ModelError):
             Maximum("Max", parent, N=0.5)
 
 
@@ -304,10 +317,10 @@ class TestMaxParent:
         max_dist = Gumbel("G", 10, 2)
         d = MaxParent("MP", max_dist, N=5)
         assert np.isfinite(d.mean)
-        assert d.stdv > 0
+        assert d.std > 0
         assert d.dist_type == "MaxParent"
 
-    def test_cdf_is_max_cdf_root_N(self):
+    def test_cdf_is_max_cdf_root_n(self):
         max_dist = Normal("N", 0, 1)
         d = MaxParent("MP", max_dist, N=5)
         x = 1.0
@@ -319,11 +332,11 @@ class TestMaxParent:
         assert np.isscalar(d.u_to_x(0.0))
 
     def test_invalid_input_raises(self):
-        with pytest.raises(Exception):
+        with pytest.raises(ra.ModelError):
             MaxParent("MP", "not_a_dist", N=5)
 
-    def test_N_less_than_one_raises(self):
-        with pytest.raises(Exception):
+    def test_n_less_than_one_raises(self):
+        with pytest.raises(ra.ModelError):
             MaxParent("MP", Normal("N", 0, 1), N=0.5)
 
 
@@ -332,7 +345,7 @@ class TestScipyDist:
         frozen = scipy_norm(loc=5, scale=2)
         d = ScipyDist("SN", frozen)
         assert pytest.approx(d.mean, abs=1e-6) == 5.0
-        assert pytest.approx(d.stdv, abs=1e-6) == 2.0
+        assert pytest.approx(d.std, abs=1e-6) == 2.0
         assert d.dist_type == "ScipyDist"
 
     def test_ppf_cdf_roundtrip(self):
@@ -351,7 +364,7 @@ class TestScipyDist:
             assert pytest.approx(float(u_back), abs=1e-3) == u
 
     def test_invalid_input_raises(self):
-        with pytest.raises(Exception):
+        with pytest.raises(ra.ModelError):
             ScipyDist("bad", "not_a_dist")
 
     def test_set_location(self):
@@ -364,7 +377,7 @@ class TestScipyDist:
         frozen = scipy_norm(loc=5, scale=2)
         d = ScipyDist("SN", frozen)
         d.set_scale(3)
-        assert pytest.approx(d.stdv, abs=1e-6) == 3.0
+        assert pytest.approx(d.std, abs=1e-6) == 3.0
 
 
 class TestZeroInflated:
@@ -378,7 +391,7 @@ class TestZeroInflated:
         base = Normal("N", 5, 1)
         d = ZeroInflated("ZN", base, p=0.5)
         expected_stdv = np.sqrt(0.5 * 1**2 + 0.5 * 0.5 * 5**2)
-        assert pytest.approx(d.stdv, abs=1e-3) == expected_stdv
+        assert pytest.approx(d.std, abs=1e-3) == expected_stdv
 
     def test_pdf_at_zero(self):
         base = Normal("N", 5, 1)
@@ -411,14 +424,14 @@ class TestZeroInflated:
             assert pytest.approx(float(np.squeeze(p_back)), abs=1e-3) == p
 
     def test_invalid_dist_raises(self):
-        with pytest.raises(Exception):
+        with pytest.raises(ra.ModelError):
             ZeroInflated("Z", "not_a_dist", p=0.5)
 
     def test_invalid_p_raises(self):
         base = Normal("N", 5, 1)
-        with pytest.raises(Exception):
+        with pytest.raises(ra.ModelError):
             ZeroInflated("Z", base, p=-0.1)
-        with pytest.raises(Exception):
+        with pytest.raises(ra.ModelError):
             ZeroInflated("Z", base, p=1.0)
 
     def test_set_zero_probability(self):
@@ -440,19 +453,19 @@ class TestNormal:
     def test_exact_mean_stdv(self):
         d = Normal("N", 10, 2)
         assert d.mean == 10
-        assert d.stdv == 2
+        assert d.std == 2
 
     def test_set_location(self):
         d = Normal("N", 10, 2)
         d.set_location(20)
         assert d.mean == 20
-        assert d.stdv == 2
+        assert d.std == 2
 
     def test_set_scale(self):
         d = Normal("N", 10, 2)
         d.set_scale(5)
         assert d.mean == 10
-        assert d.stdv == 5
+        assert d.std == 5
 
     def test_jacobian_shape(self):
         d = Normal("N", 10, 2)
@@ -466,22 +479,22 @@ class TestNormal:
 class TestGumbel:
     """Regression tests for Gumbel distribution (issue #67)."""
 
-    def test_input_type_roundtrip(self):
+    def test_native_parameters_roundtrip(self):
         """Native Gumbel params (mu, beta) should reproduce the same distribution."""
         g1 = Gumbel("X", 10, 2)
         # Recover native params: mu (location) and beta (scale)
-        scale = g1.stdv * np.sqrt(6) / np.pi
+        scale = g1.std * np.sqrt(6) / np.pi
         mu = g1.mean - 0.5772156649 * scale
-        g2 = Gumbel("X", mu, scale, input_type="par")
+        g2 = Gumbel("X", loc=mu, scale=scale)
         assert pytest.approx(g2.mean, abs=1e-6) == g1.mean
-        assert pytest.approx(g2.stdv, abs=1e-6) == g1.stdv
+        assert pytest.approx(g2.std, abs=1e-6) == g1.std
 
-    def test_input_type_cdf_matches(self):
+    def test_native_parameters_cdf_matches(self):
         """CDF should be identical regardless of input path."""
         g1 = Gumbel("X", 10, 2)
-        scale = g1.stdv * np.sqrt(6) / np.pi
+        scale = g1.std * np.sqrt(6) / np.pi
         mu = g1.mean - 0.5772156649 * scale
-        g2 = Gumbel("X", mu, scale, input_type="par")
+        g2 = Gumbel("X", loc=mu, scale=scale)
         for x in [5.0, 10.0, 15.0]:
             assert pytest.approx(g2.cdf(x), abs=1e-10) == g1.cdf(x)
 
@@ -490,7 +503,7 @@ class TestLognormal:
     def test_exact_mean_stdv(self):
         d = Lognormal("LN", 10, 2)
         assert pytest.approx(d.mean, abs=1e-6) == 10
-        assert pytest.approx(d.stdv, abs=1e-6) == 2
+        assert pytest.approx(d.std, abs=1e-6) == 2
 
     def test_set_location(self):
         d = Lognormal("LN", 10, 2)
@@ -500,4 +513,4 @@ class TestLognormal:
     def test_set_scale(self):
         d = Lognormal("LN", 10, 2)
         d.set_scale(5)
-        assert pytest.approx(d.stdv, abs=1e-6) == 5
+        assert pytest.approx(d.std, abs=1e-6) == 5

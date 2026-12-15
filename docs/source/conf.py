@@ -10,16 +10,18 @@
 # add these directories to sys.path here. If the directory is relative to the
 # documentation root, use os.path.abspath to make it absolute, like shown here.
 #
+import hashlib
+from importlib import metadata
 import os
+from pathlib import Path
 import sys
 
-src_path = os.path.abspath("../../src/")
+src_path = str(Path(__file__).resolve().parents[2] / "src")
 sys.path.insert(0, src_path)
 os.environ["PYTHONPATH"] = os.pathsep.join(
     [src_path, os.environ["PYTHONPATH"]] if "PYTHONPATH" in os.environ else [src_path]
 )
 from pystra import __version__ as ver
-
 
 # -- Project information -----------------------------------------------------
 
@@ -27,11 +29,8 @@ project = "PySTRA"
 copyright = "2021-2026, The PySTRA Developers"
 author = "Colin Caprani, Shihab Khan, Jürgen Hackl"
 
-# The full version, including alpha/beta/rc tags
-# The short Major.Minor.Build version
-_v = ver.split(".")
-_build = "".join([c for c in _v[2] if c.isdigit()])
-version = _v[0] + "." + _v[1] + "." + _build
+# Retain the development suffix in every documentation version label.
+version = ver
 release = ver
 
 
@@ -53,6 +52,8 @@ extensions = [
     "sphinx.ext.githubpages",
     # .. "recommonmark",
     "nbsphinx",
+    "myst_parser",
+    "sphinx_copybutton",
 ]
 
 autodoc_member_order = "bysource"
@@ -63,6 +64,8 @@ html_show_sourcelink = (
 )
 autodoc_inherit_docstrings = True  # If no docstring, inherit from base class
 set_type_checking_flag = True  # Enable 'expensive' imports for sphinx_autodoc_typehints
+# Execute notebooks when Sphinx reads them. Its document cache reuses unchanged
+# notebooks; the hooks below also invalidate them when their Python inputs change.
 nbsphinx_execute = "always"
 nbsphinx_kernel_name = "python3"
 nbsphinx_allow_errors = False
@@ -72,18 +75,12 @@ templates_path = ["_templates"]
 
 # The suffix(es) of source filenames.
 # You can specify multiple suffix as a list of string:
-source_suffix = [".rst", ".md"]
+source_suffix = {".rst": "restructuredtext", ".md": "restructuredtext"}
 
 # List of patterns, relative to source directory, that match files and
 # directories to ignore when looking for source files.
 # This pattern also affects html_static_path and html_extra_path.
-exclude_patterns = [
-    # Legacy files superseded by current notebooks/content
-    "notebooks/intro.rst",
-    "notebooks/ex_code_calibration.ipynb",
-    "notebooks/ex_openseespy.ipynb",
-    "notebooks/example_global_calibration.ipynb",
-]
+exclude_patterns = []
 
 
 # -- Options for HTML output -------------------------------------------------
@@ -97,6 +94,9 @@ html_theme_path = [
 ]
 
 html_theme_options = {
+    "header_links_before_dropdown": 5,
+    "navbar_start": ["navbar-logo", "version-status"],
+    "footer_end": ["project-links"],
     "icon_links": [
         {
             "name": "GitHub",
@@ -110,6 +110,14 @@ html_theme_options = {
         },
     ],
     "use_edit_page_button": True,
+    # Every 2.x page links to the other major versions. switcher.json is
+    # deployed at the site root from docs/source/_static.
+    "navbar_end": ["version-switcher", "theme-switcher", "navbar-icon-links"],
+    "switcher": {
+        "json_url": "https://pystra.github.io/pystra/_static/switcher.json",
+        "version_match": f"{ver.split('.')[0]}.x",
+    },
+    "check_switcher": False,
 }
 html_context = {
     "github_user": "pystra",
@@ -126,3 +134,100 @@ html_logo = "./images/logo/icon_pystra_small.png"
 # so a file named "default.css" will overwrite the builtin "default.css".
 html_static_path = ["_static"]
 html_css_files = ["custom.css"]
+# Copy executable inputs, not notebook outputs or console prompts.
+copybutton_selector = "div.highlight pre:not(.nboutput pre)"
+copybutton_prompt_text = r">>> |\.\.\. |\$ "
+copybutton_prompt_is_regexp = True
+
+
+def _execution_signature():
+    """Conservatively track code and environment used by notebook kernels."""
+    root = Path(__file__).resolve().parents[2]
+    digest = hashlib.sha256()
+    paths = sorted((root / "src/pystra").rglob("*.py"))
+    paths += sorted((root / "docs/source/notebooks").glob("*.py"))
+    for path in paths:
+        digest.update(str(path.relative_to(root)).encode())
+        digest.update(path.read_bytes())
+    versions = sorted(
+        (distribution.metadata.get("Name", ""), distribution.version)
+        for distribution in metadata.distributions()
+    )
+    digest.update(repr((sys.executable, sys.version, versions)).encode())
+    return digest.hexdigest()
+
+
+def _refresh_notebooks(app, env, added, changed, removed):
+    if app.config.nbsphinx_execute != "always":
+        return []
+    signature = _execution_signature()
+    app._pystra_execution_signature = signature
+    if getattr(env, "pystra_execution_signature", None) == signature:
+        return []
+    return [
+        name
+        for name in env.found_docs - set(removed)
+        if (Path(app.srcdir) / f"{name}.ipynb").is_file()
+    ]
+
+
+def _record_execution_signature(app, env):
+    if app.config.nbsphinx_execute == "always":
+        env.pystra_execution_signature = app._pystra_execution_signature
+
+
+def _skip_class_aliases(app, what, name, obj, skip, options):
+    """Document a class once, under its own name, not again under an alias."""
+    if isinstance(obj, type) and obj.__name__ != name.rsplit(".", 1)[-1]:
+        return True
+    return None
+
+
+def setup(app):
+    app.connect("env-get-outdated", _refresh_notebooks)
+    app.connect("env-updated", _record_execution_signature)
+    app.connect("autodoc-skip-member", _skip_class_aliases)
+
+
+# Links shared by generated module and class pages.
+autosummary_context = {
+    "pystra_api_routes": {
+        "model": ("guides/models", "ex_first_analysis", "fundamentals"),
+        "distributions": ("copulas", "ex_copulas", "transformations"),
+        "calibration": (
+            "guides/calibration",
+            "ex_generic_calibration",
+            "code_calibration",
+        ),
+        "loads": (
+            "guides/calibration",
+            "ex_generic_calibration",
+            "code_calibration",
+        ),
+        "active_learning": ("active_learning", "ex_active_learning", "active_learning"),
+        "plotting": ("plotting", "ex_generic_calibration", "code_calibration"),
+        "results": ("guides/methods", "ex_intro", "design_point_methods"),
+        "reliability": ("guides/methods", "ex_intro", "design_point_methods"),
+        "systems": ("guides/methods", "ex_intro", "design_point_methods"),
+        "dependence": ("copulas", "ex_copulas", "transformations"),
+        "decision": (
+            "guides/assessment",
+            "ex_design_decision_optimization",
+            "decisions",
+        ),
+    }
+}
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "_ext"))
+extensions.append("pystra_docs")
+exclude_patterns.append("_generated/**")
+nbsphinx_prolog = r"""
+{% set notebook = env.docname.split('/')[-1] ~ '.ipynb' %}
+{% set details = env.pystra_notebooks[env.docname] %}
+.. container:: notebook-actions
+
+   :download:`Download notebook <{{ notebook }}>` · :download:`Download runnable bundle <../_generated/notebooks/{{ notebook[:-6] }}.zip>`
+
+   {% if details.dependencies == 'al' %}**Dependencies:** PySTRA with the optional ``al`` extra.{% else %}**Dependencies:** PySTRA core{% if details.packages %} and ``{{ details.packages | join('``, ``') }}``{% endif %}.{% endif %}
+   {% if details.support_files %}**Helper files:** {{ details.support_files | join(', ') }} (included in the bundle).{% endif %}
+"""

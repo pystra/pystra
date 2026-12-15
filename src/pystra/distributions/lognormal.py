@@ -1,35 +1,58 @@
-#!/usr/bin/python -tt
-# -*- coding: utf-8 -*-
+"""Lognormal marginal distribution."""
 
+from numpy.typing import ArrayLike
 import numpy as np
-import math
+from scipy import special as sp
 from scipy.stats import lognorm
-from .distribution import Distribution
+
+from .distribution import Distribution, _uses_native_parameters
+
+__all__ = ["Lognormal"]
 
 
 class Lognormal(Distribution):
-    """Lognormal distribution
+    """Lognormal distribution using direct PDF and CDF formulas.
 
-    :Arguments:
-      - name (str):         Name of the random variable
-      - mean (float):       Mean or lamb
-      - stdv (float):       Standard deviation or zeta\n
-      - input_type (any):   Change meaning of mean and stdv\n
-      - startpoint (float): Start point for seach\n
+    Supply either mean and std or ``log_mean`` and ``log_std``.
+    The two parameterizations cannot be combined.
 
-    Note: Could use scipy to do the heavy lifting. However, there is a small
-    performance hit, so for this common dist use bespoke implementation
-    for the PDF, CDF.
+    Parameters
+    ----------
+    name : str
+        Name of the random variable, matching a limit-state argument.
+    mean : float, optional
+        Mean in physical space.
+    std : float, optional
+        Standard deviation in physical space.
+    log_mean : float, optional
+        Mean of the underlying normal variable, log(X). Supply with the other native parameters instead of mean and std.
+    log_std : float, optional
+        Standard deviation of the underlying normal variable, log(X). Supply with the other native parameters instead of mean and std.
+    start_point : float, optional
+        Starting point for the design-point search. Defaults to the mean.
     """
 
-    def __init__(self, name, mean, stdv, input_type=None, startpoint=None):
-        if input_type is None:
-            # infer parameters from the moments
-            self._update_params(mean, stdv)
+    _native_parameters = ("log_mean", "log_std")
+
+    def _parameter_values(self):
+        return {"log_mean": self.lamb, "log_std": self.zeta}
+
+    def __init__(
+        self,
+        name: str,
+        mean: float | None = None,
+        std: float | None = None,
+        *,
+        log_mean: float | None = None,
+        log_std: float | None = None,
+        start_point: float | None = None,
+    ) -> None:
+        if _uses_native_parameters(self, mean, std, log_mean=log_mean, log_std=log_std):
+            self.lamb = log_mean
+            self.zeta = log_std
         else:
-            # parameters directly passed in
-            self.lamb = mean
-            self.zeta = stdv
+            # infer parameters from the moments
+            self._update_params(mean, std)
 
         # Could use scipy to do the heavy lifting. However, there is a small
         # performance hit, so for this common dist use bespoke implementation
@@ -40,51 +63,78 @@ class Lognormal(Distribution):
         super().__init__(
             name=name,
             dist_obj=self.dist_obj,
-            startpoint=startpoint,
+            start_point=start_point,
         )
 
         self.dist_type = "Lognormal"
 
-    def _update_params(self, mean, stdv):
-        cov = stdv / mean
+    def _update_params(self, mean, std):
+        cov = std / mean
         self.zeta = (np.log(1 + cov**2)) ** 0.5
         self.lamb = np.log(mean) - 0.5 * self.zeta**2
 
     # Overriding base class implementations for speed
 
-    def pdf(self, x):
-        """
-        Probability density function
-        Note: asssumes x>0 for performance, scipy manages this appropriately
-        """
-        z = (np.log(x) - self.lamb) / self.zeta
-        p = np.exp(-0.5 * z**2) / (np.sqrt(2 * np.pi) * self.zeta * x)
-        return p  # self.lognormal.pdf(x)
+    @property
+    def _shift(self):
+        """Lower bound of the support; :class:`ShiftedLognormal` moves it."""
+        return 0.0
 
-    def cdf(self, x):
-        """
-        Cumulative distribution function
-        """
-        z = (np.log(x) - self.lamb) / self.zeta
-        p = 0.5 + math.erf(z / np.sqrt(2)) / 2
-        return p  # self.lognormal.cdf(x)
+    def _z(self, x):
+        """Standardized log value, ``-inf`` at or below the lower bound."""
+        y = np.asarray(x, dtype=float) - self._shift
+        with np.errstate(divide="ignore", invalid="ignore"):
+            z = (np.log(y) - self.lamb) / self.zeta
+        return np.where(y <= 0, -np.inf, z)[()]
 
-    def u_to_x(self, u):
-        """
-        Transformation from u to x
-        """
-        x = np.exp(u * self.zeta + self.lamb)
+    def pdf(self, x: ArrayLike) -> float | np.ndarray:
+        """Evaluate the probability density function."""
+        y = np.asarray(x, dtype=float) - self._shift
+        z = self._z(x)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            p = np.exp(-0.5 * z**2) / (np.sqrt(2 * np.pi) * self.zeta * y)
+        return np.where(y <= 0, 0.0, p)[()]
+
+    def logpdf(self, x: ArrayLike) -> float | np.ndarray:
+        """Log density."""
+        y = np.asarray(x, dtype=float) - self._shift
+        z = self._z(x)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            lp = -0.5 * z**2 - np.log(self.zeta * y) - 0.5 * np.log(2 * np.pi)
+        return np.where(y <= 0, -np.inf, lp)[()]
+
+    def cdf(self, x: ArrayLike) -> float | np.ndarray:
+        """Evaluate the cumulative distribution function."""
+        return sp.ndtr(self._z(x))
+
+    def sf(self, x: ArrayLike) -> float | np.ndarray:
+        """Survival function."""
+        return sp.ndtr(-self._z(x))
+
+    def logcdf(self, x: ArrayLike) -> float | np.ndarray:
+        """Log CDF."""
+        return sp.log_ndtr(self._z(x))
+
+    def logsf(self, x: ArrayLike) -> float | np.ndarray:
+        """Log survival function."""
+        return sp.log_ndtr(-self._z(x))
+
+    def _lower_quantile_log(self, logp):
+        return self._shift + np.exp(self.lamb + self.zeta * sp.ndtri_exp(logp))
+
+    def _upper_quantile_log(self, logq):
+        return self._shift + np.exp(self.lamb - self.zeta * sp.ndtri_exp(logq))
+
+    def u_to_x(self, u: float | np.ndarray) -> float | np.ndarray:
+        """Transform standard normal coordinates to physical values."""
+        x = self._shift + np.exp(u * self.zeta + self.lamb)
         return x
 
-    def x_to_u(self, x):
-        """
-        Transformation from x to u
-        Note: asssumes x>0 for performance
-        """
-        u = (np.log(x) - self.lamb) / self.zeta
-        return u
+    def x_to_u(self, x: ArrayLike) -> float | np.ndarray:
+        """Transform physical values to standard normal coordinates."""
+        return self._z(x)
 
-    def dF_dtheta(self, x):
+    def cdf_gradient(self, x: ArrayLike) -> dict[str, float | np.ndarray]:
         r"""Analytical derivatives of the Lognormal CDF w.r.t. μ and σ.
 
         The CDF is ``F(x) = Φ((ln x - λ) / ζ)`` where
@@ -100,7 +150,7 @@ class Lognormal(Distribution):
 
         where ``z = (ln x - λ) / ζ``.
         """
-        cov = self.stdv / self.mean
+        cov = self.std / self.mean
         cov2 = cov**2
         z = (np.log(x) - self.lamb) / self.zeta
         phi_z = self.std_normal.pdf(z)
@@ -125,21 +175,13 @@ class Lognormal(Distribution):
 
         return {"mean": dF_dmu, "std": dF_dsig}
 
-    def set_location(self, loc=0):
-        """
-        Updating the distribution location parameter.
-        For Lognormal, even though we have a SciPy object, it's not being used in the
-        functions above for performance, so we need to update pe.arams directly.
-        """
+    def set_location(self, loc: float = 0) -> None:
+        """Set the physical mean to loc and update the underlying normal parameters."""
 
-        self._update_params(loc, self.stdv)
-        self.mean = loc
+        self._update_params(loc, self.std)
+        self._mean = loc
 
-    def set_scale(self, scale=1):
-        """
-        Updating the distribution scale parameter.
-        For Lognormal, even though we have a SciPy object, it's not being used in the
-        functions above for performance, so we need to update params directly.
-        """
+    def set_scale(self, scale: float = 1) -> None:
+        """Set the physical standard deviation to scale and update normal parameters."""
         self._update_params(self.mean, scale)
-        self.stdv = scale
+        self._std = scale

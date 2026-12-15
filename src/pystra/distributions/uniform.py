@@ -1,29 +1,57 @@
-#!/usr/bin/python -tt
-# -*- coding: utf-8 -*-
+"""Uniform marginal distribution."""
 
+from numpy.typing import ArrayLike
+import numpy as np
 from scipy.stats import uniform
 
-from .distribution import Distribution
+from .distribution import Distribution, _uses_native_parameters
+
+__all__ = ["Uniform"]
 
 
 class Uniform(Distribution):
-    """Uniform distribution
+    """Uniform distribution.
 
-    :Attributes:
-      - name (str):   Name of the random variable\n
-      - mean (float): Mean or a\n
-      - stdv (float): Standard deviation or b\n
-      - input_type (any): Change meaning of mean and stdv\n
-      - startpoint (float): Start point for seach\n
+    Supply either mean and std or ``lower`` and ``upper``.
+    The two parameterizations cannot be combined.
+
+    Parameters
+    ----------
+    name : str
+        Name of the random variable, matching a limit-state argument.
+    mean : float, optional
+        Mean in physical space.
+    std : float, optional
+        Standard deviation in physical space.
+    lower : float, optional
+        Lower bound of the distribution. Supply with the other native parameters instead of mean and std.
+    upper : float, optional
+        Upper bound of the distribution. Supply with the other native parameters instead of mean and std.
+    start_point : float, optional
+        Starting point for the design-point search. Defaults to the mean.
     """
 
-    def __init__(self, name, mean, stdv, input_type=None, startpoint=None):
-        if input_type is None:
-            a = mean - 3**0.5 * stdv
-            b = mean + 3**0.5 * stdv
+    _native_parameters = ("lower", "upper")
+
+    def _parameter_values(self):
+        return {"lower": self.a, "upper": self.b}
+
+    def __init__(
+        self,
+        name: str,
+        mean: float | None = None,
+        std: float | None = None,
+        *,
+        lower: float | None = None,
+        upper: float | None = None,
+        start_point: float | None = None,
+    ) -> None:
+        if _uses_native_parameters(self, mean, std, lower=lower, upper=upper):
+            a = lower
+            b = upper
         else:
-            a = mean
-            b = stdv
+            a = mean - 3**0.5 * std
+            b = mean + 3**0.5 * std
 
         self.a = a
         self.b = b
@@ -34,25 +62,18 @@ class Uniform(Distribution):
         super().__init__(
             name=name,
             dist_obj=self.dist_obj,
-            startpoint=startpoint,
+            start_point=start_point,
         )
 
         self.dist_type = "Uniform"
 
     # Overriding these for performance
 
-    def u_to_x(self, u):
-        """
-        Transformation from u to x
-
-        Note: serious performance hit if scipy normal.cdf used here
-        """
-        x = self.a + (self.b - self.a) * self.std_normal.cdf(u)
-        return x
-
-    def x_to_u(self, x):
-        """
-        Transformation from x to u
-        """
-        u = self.std_normal.ppf(self.cdf(x))
-        return u
+    def u_to_x(self, u: ArrayLike) -> float | np.ndarray:
+        """Transform standard normal coordinates to physical values."""
+        u = np.asarray(u, dtype=float)
+        tail = self.std_normal.cdf(-np.abs(u))
+        width = self.b - self.a
+        if u.ndim == 0:
+            return self.a + width * tail if u <= 0 else self.b - width * tail
+        return np.where(u <= 0, self.a + width * tail, self.b - width * tail)[()]

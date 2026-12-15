@@ -5,7 +5,7 @@ import pystra as ra
 
 def lsf(X1, X2, X3):
     """
-    example limit state function
+    example limit-state function
     """
     return 1.7 - X2 * (1000 * X3) ** (-1) - (X1 * (200 * X3) ** (-1)) ** 2
 
@@ -15,20 +15,18 @@ def setup():
     Set up simulation
     """
     # Set some options (optional)
-    options = ra.AnalysisOptions()
-    options.setPrintOutput(False)
-    options.setSamples(1000)  # only relevant for Monte Carlo
+    options = ra.FORMOptions()
 
     # Set stochastic model
     stochastic_model = ra.model.StochasticModel()
 
     # Define random variables
-    stochastic_model.addVariable(ra.Lognormal("X1", 500, 100))
-    stochastic_model.addVariable(ra.Normal("X2", 2000, 400))
-    stochastic_model.addVariable(ra.Uniform("X3", 5, 0.5))
+    stochastic_model.add_variable(ra.Lognormal("X1", 500, 100))
+    stochastic_model.add_variable(ra.Normal("X2", 2000, 400))
+    stochastic_model.add_variable(ra.Uniform("X3", 5, 0.5))
 
-    stochastic_model.setCorrelation(
-        ra.correlation.CorrelationMatrix(
+    stochastic_model.set_correlation(
+        ra.dependence.correlation.CorrelationMatrix(
             [[1.0, 0.3, 0.2], [0.3, 1.0, 0.2], [0.2, 0.2, 1.0]]
         )
     )
@@ -45,17 +43,17 @@ def test_form():
     """
     options, stochastic_model, limit_state = setup()
 
-    Analysis = ra.Form(
-        analysis_options=options,
-        stochastic_model=stochastic_model,
+    Analysis = ra.FORM(
+        options=options,
+        model=stochastic_model,
         limit_state=limit_state,
     )
     Analysis.run()
 
     # validate results
-    assert pytest.approx(Analysis.beta, abs=1e-4) == 3.7347
-    assert np.isscalar(Analysis.beta)
-    assert np.isscalar(Analysis.Pf)
+    assert pytest.approx(Analysis._beta, abs=1e-4) == 3.7347
+    assert np.isscalar(Analysis._beta)
+    assert np.isscalar(Analysis._Pf)
 
 
 def test_form_svd():
@@ -63,17 +61,17 @@ def test_form_svd():
     Perform FORM analysis using SVD transform
     """
     options, stochastic_model, limit_state = setup()
-    options.setTransform("svd")
+    options = ra.FORMOptions(transform="svd")
 
-    Analysis = ra.Form(
-        analysis_options=options,
-        stochastic_model=stochastic_model,
+    Analysis = ra.FORM(
+        options=options,
+        model=stochastic_model,
         limit_state=limit_state,
     )
     Analysis.run()
 
     # validate results
-    assert pytest.approx(Analysis.beta, abs=1e-4) == 3.7347
+    assert pytest.approx(Analysis._beta, abs=1e-4) == 3.7347
 
 
 def test_sorm():
@@ -82,20 +80,20 @@ def test_sorm():
     """
     options, stochastic_model, limit_state = setup()
 
-    Analysis = ra.Sorm(
-        analysis_options=options,
-        stochastic_model=stochastic_model,
+    Analysis = ra.SORM(
+        options=ra.SORMOptions(form=options),
+        model=stochastic_model,
         limit_state=limit_state,
     )
     Analysis.run()
 
-    print(Analysis.betag_breitung)
-    print(Analysis.betag_breitung_m)
-
     # validate results
-    assert pytest.approx(Analysis.betaHL, abs=1e-4) == 3.7347
-    assert pytest.approx(Analysis.betag_breitung, abs=1e-4) == 3.8537
-    assert pytest.approx(Analysis.betag_breitung_m, abs=2e-4) == 3.8582
+    assert pytest.approx(Analysis._betaHL, abs=1e-4) == 3.7347
+    # An independent u-space central-difference calculation gives 3.85389. The
+    # earlier reference, 3.8537, came from code that transformed SORM gradients
+    # at points shifted by the finite-difference step.
+    assert pytest.approx(Analysis._betag_breitung, abs=1e-4) == 3.8539
+    assert pytest.approx(Analysis._betag_breitung_m, abs=2e-4) == 3.8582
 
 
 def test_sorm_pointfit():
@@ -104,27 +102,27 @@ def test_sorm_pointfit():
     """
     options, stochastic_model, limit_state = setup()
 
-    Analysis = ra.Sorm(
-        analysis_options=options,
-        stochastic_model=stochastic_model,
+    Analysis = ra.SORM(
+        model=stochastic_model,
         limit_state=limit_state,
+        options=ra.SORMOptions(fit="point", form=options),
     )
-    Analysis.run(fit_type="pf")
+    Analysis.run()
 
     # betaHL should match FORM
-    assert pytest.approx(Analysis.betaHL, abs=1e-4) == 3.7347
+    assert pytest.approx(Analysis._betaHL, abs=1e-4) == 3.7347
 
     # Point-fitting gives similar but not identical results to curve-fitting
-    assert pytest.approx(Analysis.betag_breitung, abs=5e-2) == 3.79
-    assert pytest.approx(Analysis.betag_breitung_m, abs=5e-2) == 3.79
+    assert pytest.approx(Analysis._betag_breitung, abs=5e-2) == 3.79
+    assert pytest.approx(Analysis._betag_breitung_m, abs=5e-2) == 3.79
 
     # Asymmetric curvatures should be populated
-    assert Analysis.kappa_pf is not None
-    assert Analysis.kappa_pf.shape == (2, 2)  # 2 sides x (nrv-1) axes
-    assert Analysis.fit_type == "pf"
+    assert Analysis._kappa_pf is not None
+    assert Analysis._kappa_pf.shape == (2, 2)  # 2 sides x (nrv-1) axes
+    assert Analysis._fit_type == "pf"
 
     # Average curvatures stored in kappa for compatibility
-    assert len(Analysis.kappa) == 2
+    assert len(Analysis._kappa) == 2
 
 
 def test_sorm_pointfit_linear():
@@ -132,67 +130,59 @@ def test_sorm_pointfit_linear():
     Point-fitting SORM on a linear LSF should give betag == betaHL,
     since a linear surface has zero curvature everywhere.
     """
-    options = ra.AnalysisOptions()
-    options.setPrintOutput(False)
+    options = ra.FORMOptions()
 
     model = ra.model.StochasticModel()
-    model.addVariable(ra.Normal("R", 10, 2))
-    model.addVariable(ra.Normal("S", 5, 1))
+    model.add_variable(ra.Normal("R", 10, 2))
+    model.add_variable(ra.Normal("S", 5, 1))
 
     limit_state = ra.model.LimitState(lambda R, S: R - S)
 
-    Analysis = ra.Sorm(
-        analysis_options=options,
-        stochastic_model=model,
+    Analysis = ra.SORM(
+        model=model,
         limit_state=limit_state,
+        options=ra.SORMOptions(fit="point", form=options),
     )
-    Analysis.run(fit_type="pf")
+    Analysis.run()
 
     expected_beta = 5.0 / np.sqrt(5.0)
-    assert pytest.approx(Analysis.betag_breitung, abs=1e-3) == expected_beta
+    assert pytest.approx(Analysis._betag_breitung, abs=1e-3) == expected_beta
     # Curvatures should be effectively zero
-    assert np.allclose(Analysis.kappa_pf, 0, atol=1e-6)
+    assert np.allclose(Analysis._kappa_pf, 0, atol=1e-6)
 
 
 def test_sorm_pointfit_with_form():
     """
-    Pass a pre-computed Form result to SORM point-fitting.
+    Pass a pre-computed FORM result to SORM point-fitting.
     """
     options, stochastic_model, limit_state = setup()
 
-    form = ra.Form(
-        analysis_options=options,
-        stochastic_model=stochastic_model,
+    form = ra.FORM(
+        options=options,
+        model=stochastic_model,
         limit_state=limit_state,
     )
     form.run()
 
-    Analysis = ra.Sorm(
-        analysis_options=options,
-        stochastic_model=stochastic_model,
+    Analysis = ra.SORM(
+        model=stochastic_model,
         limit_state=limit_state,
         form=form,
+        options=ra.SORMOptions(fit="point", form=options),
     )
-    Analysis.run(fit_type="pf")
+    Analysis.run()
 
-    assert pytest.approx(Analysis.betaHL, abs=1e-4) == 3.7347
-    assert Analysis.betag_breitung > 0
-    assert Analysis.kappa_pf is not None
+    assert pytest.approx(Analysis._betaHL, abs=1e-4) == 3.7347
+    assert Analysis._betag_breitung > 0
+    assert Analysis._kappa_pf is not None
 
 
 def test_sorm_invalid_fit_type():
     """
-    Invalid fit_type should raise ValueError.
+    An unknown fit is rejected when the options are created.
     """
-    options, stochastic_model, limit_state = setup()
-
-    Analysis = ra.Sorm(
-        analysis_options=options,
-        stochastic_model=stochastic_model,
-        limit_state=limit_state,
-    )
-    with pytest.raises(ValueError, match="Unknown fit_type"):
-        Analysis.run(fit_type="invalid")
+    with pytest.raises(ValueError, match="fit must be one of"):
+        ra.SORMOptions(fit="invalid")
 
 
 def test_cmc():
@@ -202,75 +192,55 @@ def test_cmc():
     options, stochastic_model, limit_state = setup()
 
     Analysis = ra.CrudeMonteCarlo(
-        analysis_options=options,
-        stochastic_model=stochastic_model,
+        options=ra.SimulationOptions(n_samples=1000),
+        model=stochastic_model,
         limit_state=limit_state,
     )
     Analysis.run()
 
     # validate results
-    assert Analysis.x.shape[-1] == 1000
+    assert Analysis._x.shape[-1] == 1000
     # beta should be non-negative
-    assert Analysis.beta >= 0
+    assert Analysis._beta >= 0
 
 
 def test_cmc_x_all_stores_physical_space():
-    """Regression test for issue #90: x_all should store physical-space inputs.
+    """Issue #90: every stored block must match the physical model inputs."""
+    options = ra.SimulationOptions(n_samples=100, block_size=30, target_cov=0.0)
+    # retain all four blocks, including the final ten
 
-    When multiple blocks are processed, x_all should contain values from the
-    physical space (original distributions), not the Gaussian space.
-    """
-    options = ra.AnalysisOptions()
-    options.setPrintOutput(False)
-    options.setSamples(100)  # small for speed
-    options.setBlockSize(30)  # force multiple blocks (100/30 = 4 blocks)
-    options.target_cov = 0.0  # keep this storage regression test from stopping early
+    model = ra.StochasticModel()
+    model.add_variable(ra.Lognormal("X1", 100, 20))
+    model.add_variable(ra.Uniform("X2", 10, 5))
+    evaluated_blocks = []
 
-    # Use non-normal distributions with clear physical-space properties
-    model = ra.model.StochasticModel()
-    model.addVariable(ra.Lognormal("X1", 100, 20))  # positive values, mean ~100
-    model.addVariable(ra.Uniform("X2", 10, 5))  # mean=10, bounds ~[1.34, 18.66]
+    def limit_state(X1, X2):
+        evaluated_blocks.append(np.array([X1, X2], copy=True))
+        return X1 - X2 - 100
 
-    limit_state = ra.model.LimitState(lambda X1, X2: X1 - X2 - 100)
-
-    Analysis = ra.CrudeMonteCarlo(
-        analysis_options=options,
-        stochastic_model=model,
-        limit_state=limit_state,
+    analysis = ra.CrudeMonteCarlo(
+        options=options,
+        model=model,
+        limit_state=ra.LimitState(limit_state),
+        rng=90,
     )
-    Analysis.run()
+    analysis.run()
 
-    # x_all is stored as flat array (nrv * samples)
-    nrv = 2
-    samples = 100
-    block_size = 30
-    assert Analysis.x_all.shape == (nrv * samples,)
-
-    # Extract X1 and X2 values from the flat array
-    # Structure: [X1_block1, X2_block1, X1_block2, X2_block2, ...]
-    x1_values = []
-    x2_values = []
-    for block in range(samples // block_size):
-        base = block * nrv * block_size
-        x1_values.extend(Analysis.x_all[base : base + block_size])
-        x2_values.extend(Analysis.x_all[base + block_size : base + 2 * block_size])
-    x1_values = np.array(x1_values)
-    x2_values = np.array(x2_values)
-
-    # Physical-space checks:
-    # Lognormal: all values should be positive (Gaussian space can be negative)
-    assert np.all(x1_values > 0)
-
-    # Uniform: values should be within bounds [1.34, 18.66]
-    assert np.all(x2_values >= 1.0)
-    assert np.all(x2_values <= 19.0)
-
-    # Mean should be close to expected physical-space values
-    # Lognormal(100, 20) has mean ≈ 100 * exp(0.5 * (20/100)^2) ≈ 100.2
-    assert 90 < np.mean(x1_values) < 110
-
-    # Uniform(10, 5) has mean = 10
-    assert 8 < np.mean(x2_values) < 12
+    assert [block.shape for block in evaluated_blocks] == [
+        (2, 30),
+        (2, 30),
+        (2, 30),
+        (2, 10),
+    ]
+    # x_all is block-major: X1 then X2 within each block. Compare the actual
+    # evaluated inputs, rather than inferring coordinates from sample means.
+    expected = np.concatenate([block.ravel() for block in evaluated_blocks])
+    np.testing.assert_array_equal(analysis._x_all, expected)
+    assert analysis._x_all.shape == (200,)
+    physical = np.concatenate(evaluated_blocks, axis=1)
+    assert np.all(physical[0] > 0)
+    assert np.all(physical[1] >= 10 - np.sqrt(3) * 5)
+    assert np.all(physical[1] <= 10 + np.sqrt(3) * 5)
 
 
 def test_mc_cov_zero_branch():
@@ -282,25 +252,27 @@ def test_mc_cov_zero_branch():
     options, stochastic_model, limit_state = setup()
 
     Analysis = ra.CrudeMonteCarlo(
-        analysis_options=options,
-        stochastic_model=stochastic_model,
+        options=ra.SimulationOptions(n_samples=1000),
+        model=stochastic_model,
         limit_state=limit_state,
     )
-    # Initialise just enough internal state to call the method
+    # Initialize just enough internal state to call the method
     samples = 10
-    Analysis.block_size = samples
-    Analysis.q_bar = np.empty(samples)
-    Analysis.cov_q_bar = np.empty(samples)
+    Analysis._block_size = samples
+    Analysis._q_bar = np.empty(samples)
+    Analysis._cov_q_bar = np.empty(samples)
 
     # Force the zero-CoV branch: sum_q > 0 but all q values identical
     # so variance is exactly zero → cov_q_bar == 0
-    Analysis.k = 5
-    Analysis.sum_q = 5.0
-    Analysis.sum_q2 = 5.0  # same as sum_q → variance = 0
+    Analysis._k = 5
+    Analysis._sum_q = 5.0
+    Analysis._log_sum_q = np.log(5.0)
+    Analysis._log_sum_q2 = np.log(5.0)  # same as log sum_q → variance = 0
+    Analysis._log_q_bar = np.empty(samples)
 
-    Analysis.computeCoefficientOfVariation()
+    Analysis._compute_coefficient_of_variation()
     # Should reach cov_q_bar = 1.0 without AttributeError
-    assert Analysis.cov_q_bar[4] == 1.0
+    assert Analysis._cov_q_bar[4] == 1.0
 
 
 def test_is():
@@ -310,16 +282,16 @@ def test_is():
     options, stochastic_model, limit_state = setup()
 
     Analysis = ra.ImportanceSampling(
-        analysis_options=options,
-        stochastic_model=stochastic_model,
+        options=ra.SimulationOptions(n_samples=1000),
+        model=stochastic_model,
         limit_state=limit_state,
     )
     Analysis.run()
 
     # validate results
-    assert Analysis.x.shape[-1] == 1000
+    assert Analysis._x.shape[-1] == 1000
     # beta should be positive for importance sampling
-    assert Analysis.beta > 0
+    assert Analysis._beta > 0
 
 
 def test_distribution_analysis():
@@ -328,21 +300,21 @@ def test_distribution_analysis():
     """
 
     options, stochastic_model, limit_state = setup()
-    options.print_output = False
-
-    np.random.seed(42)
 
     # Perform Distribution analysis
     Analysis = ra.DistributionAnalysis(
-        analysis_options=options,
-        stochastic_model=stochastic_model,
+        options=ra.SimulationOptions(n_samples=1000),
+        model=stochastic_model,
         limit_state=limit_state,
+        rng=42,
     )
     Analysis.run()
 
-    # validate results (fixed seed=42 gives deterministic output)
-    assert pytest.approx(Analysis.all_G.mean(), abs=1e-6) == 1.02840644
-    assert pytest.approx(Analysis.all_G.std(), abs=1e-6) == 0.15620518
+    # validate results statistically
+    # Agree with an independent 1000-sample estimate (mean 1.0284, standard
+    # deviation 0.1562) within about four combined standard errors.
+    assert pytest.approx(Analysis._all_G.mean(), abs=0.025) == 1.0284
+    assert pytest.approx(Analysis._all_G.std(), abs=0.02) == 0.1562
 
 
 def test_form_uncorrelated_normals():
@@ -350,47 +322,89 @@ def test_form_uncorrelated_normals():
     FORM for simple R - S problem with known analytical beta.
     beta = (mu_R - mu_S) / sqrt(sigma_R^2 + sigma_S^2)
     """
-    options = ra.AnalysisOptions()
-    options.setPrintOutput(False)
+    options = ra.FORMOptions()
 
     model = ra.model.StochasticModel()
-    model.addVariable(ra.Normal("R", 10, 2))
-    model.addVariable(ra.Normal("S", 5, 1))
+    model.add_variable(ra.Normal("R", 10, 2))
+    model.add_variable(ra.Normal("S", 5, 1))
 
     limit_state = ra.model.LimitState(lambda R, S: R - S)
 
-    Analysis = ra.Form(
-        analysis_options=options,
-        stochastic_model=model,
+    Analysis = ra.FORM(
+        options=options,
+        model=model,
         limit_state=limit_state,
     )
     Analysis.run()
 
     # Analytical: beta = (10 - 5) / sqrt(4 + 1) = 5 / sqrt(5) ≈ 2.2361
     expected_beta = 5.0 / np.sqrt(5.0)
-    assert pytest.approx(Analysis.beta, abs=1e-3) == expected_beta
+    assert pytest.approx(Analysis._beta, abs=1e-3) == expected_beta
 
 
 def test_form_with_gumbel():
     """
     FORM with Gumbel distribution.
     """
-    options = ra.AnalysisOptions()
-    options.setPrintOutput(False)
+    options = ra.FORMOptions()
 
     model = ra.model.StochasticModel()
-    model.addVariable(ra.Normal("R", 20, 3))
-    model.addVariable(ra.Gumbel("S", 10, 2))
+    model.add_variable(ra.Normal("R", 20, 3))
+    model.add_variable(ra.Gumbel("S", 10, 2))
 
     limit_state = ra.model.LimitState(lambda R, S: R - S)
 
-    Analysis = ra.Form(
-        analysis_options=options,
-        stochastic_model=model,
+    Analysis = ra.FORM(
+        options=options,
+        model=model,
         limit_state=limit_state,
     )
     Analysis.run()
 
     # beta should be positive and reasonable
-    assert Analysis.beta > 0
-    assert Analysis.beta < 10
+    assert Analysis._beta > 0
+    assert Analysis._beta < 10
+
+
+def test_sorm_curvatures_match_independent_central_differences():
+    """SORM's curvature fit agrees with a u-space Hessian that needs no Jacobian."""
+    options, stochastic_model, limit_state = setup()
+    sorm = ra.SORM(
+        options=ra.SORMOptions(form=options),
+        model=stochastic_model,
+        limit_state=limit_state,
+    )
+    sorm.run()
+    form = sorm.form
+    u0 = np.ravel(form._u)
+    marg = stochastic_model.get_marginal_distributions()
+    names = stochastic_model.get_variables()
+    constants = stochastic_model.constants
+
+    def g(u):
+        x = np.ravel(form.transform.u_to_x(u, marg))
+        return float(
+            np.ravel(limit_state.expression(**dict(zip(names, x)), **constants))[0]
+        )
+
+    n, d, eye = len(u0), 1e-3, np.eye(len(u0))
+    grad = np.array([(g(u0 + d * e) - g(u0 - d * e)) / (2 * d) for e in eye])
+    hess = np.array(
+        [
+            [
+                (
+                    g(u0 + d * (eye[i] + eye[j]))
+                    - g(u0 + d * (eye[i] - eye[j]))
+                    - g(u0 - d * (eye[i] - eye[j]))
+                    + g(u0 - d * (eye[i] + eye[j]))
+                )
+                / (4 * d * d)
+                for j in range(n)
+            ]
+            for i in range(n)
+        ]
+    )
+    basis = np.linalg.qr(np.column_stack([u0 / np.linalg.norm(u0), eye]))[0][:, 1:n]
+    kappa = np.linalg.eigvalsh(basis.T @ hess @ basis) / np.linalg.norm(grad)
+    # The earlier gradient transformation at shifted points was off by 7.5e-4.
+    assert np.sort(np.ravel(sorm._kappa)) == pytest.approx(np.sort(kappa), abs=3e-4)

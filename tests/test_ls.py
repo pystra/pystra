@@ -4,7 +4,6 @@ import numpy as np
 import pytest
 import pystra as ra
 
-
 # ---------------------------------------------------------------------------
 # Shared fixtures
 # ---------------------------------------------------------------------------
@@ -16,11 +15,10 @@ def simple_rs_model():
     Analytical beta = (10 - 5) / sqrt(4 + 1) = 5/sqrt(5) ≈ 2.2361.
     """
     model = ra.StochasticModel()
-    model.addVariable(ra.Normal("R", 10, 2))
-    model.addVariable(ra.Normal("S", 5, 1))
+    model.add_variable(ra.Normal("R", 10, 2))
+    model.add_variable(ra.Normal("S", 5, 1))
     limit_state = ra.LimitState(lambda R, S: R - S)
-    options = ra.AnalysisOptions()
-    options.setPrintOutput(False)
+    options = ra.SimulationOptions()
     return model, limit_state, options
 
 
@@ -34,15 +32,14 @@ def standard_3rv_model():
         return 1.7 - X2 * (1000 * X3) ** (-1) - (X1 * (200 * X3) ** (-1)) ** 2
 
     model = ra.StochasticModel()
-    model.addVariable(ra.Lognormal("X1", 500, 100))
-    model.addVariable(ra.Normal("X2", 2000, 400))
-    model.addVariable(ra.Uniform("X3", 5, 0.5))
-    model.setCorrelation(
+    model.add_variable(ra.Lognormal("X1", 500, 100))
+    model.add_variable(ra.Normal("X2", 2000, 400))
+    model.add_variable(ra.Uniform("X3", 5, 0.5))
+    model.set_correlation(
         ra.CorrelationMatrix([[1.0, 0.3, 0.2], [0.3, 1.0, 0.2], [0.2, 0.2, 1.0]])
     )
     limit_state = ra.LimitState(lsf)
-    options = ra.AnalysisOptions()
-    options.setPrintOutput(False)
+    options = ra.SimulationOptions()
     return model, limit_state, options
 
 
@@ -53,96 +50,95 @@ def standard_3rv_model():
 
 def test_ls_simple_rs():
     """Line Sampling on R - S problem should give beta close to analytical."""
-    np.random.seed(42)
     model, limit_state, options = simple_rs_model()
-    options.setSamples(2000)
+    options = ra.SimulationOptions(n_samples=2000)
 
     analysis = ra.LineSampling(
-        analysis_options=options,
-        stochastic_model=model,
+        options=options,
+        model=model,
         limit_state=limit_state,
+        rng=42,
     )
     analysis.run()
 
     analytical_beta = 5.0 / np.sqrt(5.0)  # ≈ 2.2361
-    assert analysis.beta > 0
-    assert pytest.approx(analysis.beta, abs=0.3) == analytical_beta
-    assert 0.0 < analysis.Pf < 1.0
-    assert analysis.cov >= 0.0
-    assert analysis.n_samples == 2000
+    assert analysis._beta > 0
+    assert pytest.approx(analysis._beta, abs=0.3) == analytical_beta
+    assert 0.0 < analysis._Pf < 1.0
+    assert analysis._cov >= 0.0
+    assert analysis._n_samples == 2000
 
 
 def test_ls_alpha_is_unit_vector():
     """After run(), alpha must be a unit vector."""
-    np.random.seed(0)
     model, limit_state, options = simple_rs_model()
-    options.setSamples(500)
+    options = ra.SimulationOptions(n_samples=500)
 
     analysis = ra.LineSampling(
-        analysis_options=options,
-        stochastic_model=model,
+        options=options,
+        model=model,
         limit_state=limit_state,
+        rng=0,
     )
     analysis.run()
 
-    assert pytest.approx(np.linalg.norm(analysis.alpha), abs=1e-10) == 1.0
+    assert pytest.approx(np.linalg.norm(analysis._alpha), abs=1e-10) == 1.0
 
 
 def test_ls_with_precomputed_form():
     """Line Sampling accepts a pre-computed FORM result."""
-    np.random.seed(7)
     model, limit_state, options = simple_rs_model()
-    options.setSamples(1000)
+    options = ra.SimulationOptions(n_samples=1000)
 
-    form = ra.Form(
-        analysis_options=options,
-        stochastic_model=model,
+    form = ra.FORM(
+        model=model,
         limit_state=limit_state,
     )
     form.run()
 
     analysis = ra.LineSampling(
-        analysis_options=options,
-        stochastic_model=model,
+        options=options,
+        model=model,
         limit_state=limit_state,
         form=form,
+        rng=7,
     )
     analysis.run()
 
     # Should share the same alpha as FORM
-    assert np.allclose(analysis.alpha, form.getAlpha())
-    assert analysis.beta > 0
+    assert np.allclose(analysis._alpha, form._alpha[0])
+    assert analysis._beta > 0
 
 
 def test_ls_standard_problem():
     """Line Sampling on the three-variable correlated problem."""
-    np.random.seed(13)
     model, limit_state, options = standard_3rv_model()
-    options.setSamples(1000)
+    options = ra.SimulationOptions(n_samples=1000)
 
     analysis = ra.LineSampling(
-        analysis_options=options,
-        stochastic_model=model,
+        options=options,
+        model=model,
         limit_state=limit_state,
+        rng=13,
     )
     analysis.run()
 
     # FORM beta ≈ 3.7347; LS should be in a reasonable neighbourhood
-    assert analysis.beta > 0
-    assert pytest.approx(analysis.beta, abs=0.5) == 3.7347
+    assert analysis._beta > 0
+    assert pytest.approx(analysis._beta, abs=0.5) == 3.7347
 
 
 def test_ls_pf_contributions_shape():
     """Internal pf_contributions array should have length N with values in [0,1]."""
-    np.random.seed(99)
     model, limit_state, options = simple_rs_model()
     N = 200
-    options.setSamples(N)
+    options = ra.SimulationOptions(n_samples=N)
 
     analysis = ra.LineSampling(
-        analysis_options=options,
-        stochastic_model=model,
+        options=options,
+        model=model,
         limit_state=limit_state,
+        rng=99,
     )
     analysis.run()
 
@@ -154,32 +150,32 @@ def test_ls_pf_contributions_shape():
 
 def test_ls_results_valid_flag():
     """results_valid should be True after run()."""
-    np.random.seed(1)
     model, limit_state, options = simple_rs_model()
-    options.setSamples(100)
+    options = ra.SimulationOptions(n_samples=100)
 
     analysis = ra.LineSampling(
-        analysis_options=options,
-        stochastic_model=model,
+        options=options,
+        model=model,
         limit_state=limit_state,
+        rng=1,
     )
-    assert not analysis.results_valid
+    assert not analysis._results_valid
     analysis.run()
-    assert analysis.results_valid
+    assert analysis._results_valid
 
 
 def test_ls_get_beta_get_failure_consistent():
-    """getBeta() and getFailure() should be consistent with stored attributes."""
-    np.random.seed(5)
+    """get_beta() and get_failure() should be consistent with stored attributes."""
     model, limit_state, options = simple_rs_model()
-    options.setSamples(500)
+    options = ra.SimulationOptions(n_samples=500)
 
     analysis = ra.LineSampling(
-        analysis_options=options,
-        stochastic_model=model,
+        options=options,
+        model=model,
         limit_state=limit_state,
+        rng=5,
     )
     analysis.run()
 
-    assert analysis.getBeta() == analysis.beta
-    assert analysis.getFailure() == analysis.Pf
+    assert analysis._beta == analysis._beta
+    assert analysis._Pf == analysis._Pf

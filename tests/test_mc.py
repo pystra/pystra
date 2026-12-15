@@ -1,0 +1,23 @@
+"""Probability/index consistency at the boundaries of a simulation estimate."""
+
+import numpy as np
+import pytest
+
+import pystra as ra
+
+
+@pytest.mark.parametrize("value, probability, beta", [(1, 0, np.inf), (-1, 1, -np.inf)])
+def test_monte_carlo_probability_boundary(value, probability, beta):
+    model = ra.StochasticModel()
+    model.add_variable(ra.Normal("X", 0, 1))
+    options = ra.SimulationOptions(n_samples=100, block_size=25)
+    analysis = ra.CrudeMonteCarlo(
+        model=model,
+        limit_state=ra.LimitState(lambda X: value + 0 * X),
+        options=options,
+    )
+    analysis.run()
+
+    assert analysis._k == 100
+    assert analysis._Pf == probability
+    assert analysis._beta == beta

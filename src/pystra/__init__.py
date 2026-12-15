@@ -1,18 +1,18 @@
 """
-Pystra — Python Structural Reliability Analysis.
+PySTRA — Python Structural Reliability Analysis.
 
-Pystra provides tools for computing the probability of failure of
+PySTRA provides tools for computing the probability of failure of
 engineering systems using established structural reliability methods:
 
-- **FORM** (First Order Reliability Method)
-- **SORM** (Second Order Reliability Method)
+- **FORM** (first-order reliability method)
+- **SORM** (second-order reliability method)
 - **Monte Carlo** simulation (Crude, Line Sampling, Subset Simulation)
 - **Sensitivity analysis** of the reliability index
 - **Load combination** and **partial factor calibration**
 - **Design decision optimization** with societal risk acceptance checks
 
 All SciPy continuous distributions can be used as random variables,
-alongside Pystra's own specialised distributions (e.g. Gumbel,
+alongside PySTRA's own specialized distributions (e.g. Gumbel,
 ZeroInflated, Maximum).
 
 Quick start::
@@ -21,53 +21,204 @@ Quick start::
 
     limit_state = ra.LimitState(lambda R, S: R - S)
     model = ra.StochasticModel()
-    model.addVariable(ra.Normal("R", 10, 1))
-    model.addVariable(ra.Normal("S", 5, 1))
+    model.add_variable(ra.Normal("R", 10, 1))
+    model.add_variable(ra.Normal("S", 5, 1))
 
-    form = ra.Form(
-        stochastic_model=model,
-        limit_state=limit_state,
-    )
-    form.run()
-    print(f"beta = {form.getBeta():.4f}")
+    result = ra.FORM(model, limit_state).run()
+    print(f"beta = {result.beta:.4f}")
 """
 
-__version__ = "1.6.0"
+__version__ = "2.0.0"
 
-# Distributions
-from .distributions import *
-from .correlation import CorrelationMatrix
-
-# Inputparameter
-from .model import *
-
-# Analysis
-from .analysis import *
-from .form import *
-from .mc import *
-from .sorm import *
-from .ls import *
-from .ss import *
-from .sensitivity import *
-from .system import *
-from .system_form import *
-
-# Calibration
-from .fbc import *
-from .loadcomb import *
-from .calibration import *
-
-# Design decision optimization
-from . import ddo
-from .ddo import (
-    CostBenefitModel,
-    DDO,
-    DDOCriterion,
-    DDOObjective,
-    DesignStudy,
-    FatalityConsequence,
-    LQI,
-    LQITarget,
-    RiskResult,
-    SWTP,
+from .errors import (
+    PystraError,
+    ModelError,
+    AnalysisError,
 )
+from .distributions import (
+    Distribution,
+    StdNormal,
+    Normal,
+    Lognormal,
+    Uniform,
+    Beta,
+    Gamma,
+    ChiSquare,
+    ShiftedExponential,
+    ShiftedLognormal,
+    ShiftedRayleigh,
+    Gumbel,
+    GumbelMin,
+    Frechet,
+    Weibull,
+    GEV,
+    GEVmax,
+    GEVMin,
+    Maximum,
+    MaxParent,
+    ZeroInflated,
+    ScipyDist,
+    Constant,
+)
+from .dependence import (
+    CorrelationMatrix,
+    JointDistribution,
+    GaussianCopula,
+    StudentTCopula,
+    FrankCopula,
+    AsymmetricLogisticCopula,
+    IndependentCopula,
+    Transformation,
+)
+from .model import (
+    StochasticModel,
+    LimitState,
+)
+from .reliability import (
+    AnalysisObject,
+    FORM,
+    SORM,
+    MonteCarlo,
+    CrudeMonteCarlo,
+    ImportanceSampling,
+    DistributionAnalysis,
+    LineSampling,
+    SubsetSimulation,
+    SensitivityAnalysis,
+    SystemFORM,
+    StrongMaximumTest,
+)
+from .options import (
+    FORMOptions,
+    SORMOptions,
+    SimulationOptions,
+)
+from .results import (
+    FORMResult,
+    SORMResult,
+    SimulationResult,
+    SystemFORMResult,
+    SensitivityResult,
+    StrongMaximumResult,
+    DistributionAnalysisResult,
+)
+from .systems import (
+    Component,
+    System,
+    SeriesSystem,
+    ParallelSystem,
+    CutSetSystem,
+    TieSetSystem,
+    KOfNSystem,
+    ditlevsen_bounds,
+)
+from .loads import (
+    FBCProcess,
+    VariableRoles,
+    LoadCombination,
+)
+from .active_learning import (
+    ActiveLearning,
+    ActiveLearningResult,
+)
+from . import calibration, decision, plotting
+from ._signposts import TOP_LEVEL as _SIGNPOSTS
+
+__all__ = [
+    "PystraError",
+    "ModelError",
+    "AnalysisError",
+    "Distribution",
+    "StdNormal",
+    "Normal",
+    "Lognormal",
+    "Uniform",
+    "Beta",
+    "Gamma",
+    "ChiSquare",
+    "ShiftedExponential",
+    "ShiftedLognormal",
+    "ShiftedRayleigh",
+    "Gumbel",
+    "GumbelMin",
+    "Frechet",
+    "Weibull",
+    "GEV",
+    "GEVmax",
+    "GEVMin",
+    "Maximum",
+    "MaxParent",
+    "ZeroInflated",
+    "ScipyDist",
+    "Constant",
+    "CorrelationMatrix",
+    "JointDistribution",
+    "GaussianCopula",
+    "StudentTCopula",
+    "FrankCopula",
+    "AsymmetricLogisticCopula",
+    "IndependentCopula",
+    "Transformation",
+    "StochasticModel",
+    "LimitState",
+    "AnalysisObject",
+    "FORMOptions",
+    "SORMOptions",
+    "SimulationOptions",
+    "FORM",
+    "SORM",
+    "MonteCarlo",
+    "CrudeMonteCarlo",
+    "ImportanceSampling",
+    "DistributionAnalysis",
+    "LineSampling",
+    "SubsetSimulation",
+    "SensitivityAnalysis",
+    "SystemFORM",
+    "StrongMaximumTest",
+    "FORMResult",
+    "SORMResult",
+    "SimulationResult",
+    "SystemFORMResult",
+    "SensitivityResult",
+    "StrongMaximumResult",
+    "DistributionAnalysisResult",
+    "Component",
+    "System",
+    "SeriesSystem",
+    "ParallelSystem",
+    "CutSetSystem",
+    "TieSetSystem",
+    "KOfNSystem",
+    "ditlevsen_bounds",
+    "FBCProcess",
+    "VariableRoles",
+    "LoadCombination",
+    "ActiveLearning",
+    "ActiveLearningResult",
+]
+
+_SUBPACKAGES = (
+    "calibration",
+    "decision",
+    "dependence",
+    "reliability",
+    "loads",
+    "systems",
+    "active_learning",
+    "distributions",
+    "plotting",
+)
+
+
+def __getattr__(name):
+    """Name the replacement when code uses a 1.x name, a moved module or a subpackage name."""
+    if name in _SIGNPOSTS:
+        raise AttributeError(_SIGNPOSTS[name])
+    if not name.startswith("__"):
+        for sub in _SUBPACKAGES:
+            if name in getattr(globals()[sub], "__all__", ()):
+                raise AttributeError(
+                    f"{name} is not exported from pystra; import it from pystra.{sub}"
+                )
+    raise AttributeError(f"module 'pystra' has no attribute {name!r}")

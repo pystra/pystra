@@ -1,8 +1,10 @@
 # -*- coding: utf-8 -*-
 
-import pystra as ra
-import numpy as np
 import timeit
+
+import numpy as np
+
+import pystra as ra
 
 
 def lsf(r, X1, X2, X3, X4, X5, X6):
@@ -33,24 +35,22 @@ def run(diff_mode):
     limit_state = ra.LimitState(lsf)
 
     # Set some options (optional)
-    options = ra.AnalysisOptions()
-    options.setPrintOutput(False)
-    options.setDiffMode(diff_mode)
+    options = ra.FORMOptions(differentiation=diff_mode)
 
     stochastic_model = ra.StochasticModel()
 
     # Define random variables
-    stochastic_model.addVariable(ra.Lognormal("X1", 500, 100))
-    stochastic_model.addVariable(ra.Lognormal("X2", 2000, 400))
-    stochastic_model.addVariable(ra.Uniform("X3", 5, 0.5))
-    stochastic_model.addVariable(ra.Lognormal("X4", 450, 90))
-    stochastic_model.addVariable(ra.Lognormal("X5", 1800, 360))
-    stochastic_model.addVariable(ra.Uniform("X6", 4.5, 0.45))
+    stochastic_model.add_variable(ra.Lognormal("X1", 500, 100))
+    stochastic_model.add_variable(ra.Lognormal("X2", 2000, 400))
+    stochastic_model.add_variable(ra.Uniform("X3", 5, 0.5))
+    stochastic_model.add_variable(ra.Lognormal("X4", 450, 90))
+    stochastic_model.add_variable(ra.Lognormal("X5", 1800, 360))
+    stochastic_model.add_variable(ra.Uniform("X6", 4.5, 0.45))
 
     # Define constants
-    stochastic_model.addVariable(ra.Constant("r", 1.7))
+    stochastic_model.add_variable(ra.Constant("r", 1.7))
 
-    stochastic_model.setCorrelation(
+    stochastic_model.set_correlation(
         ra.CorrelationMatrix(
             [
                 [1.0, 0.3, 0.2, 0, 0, 0],
@@ -64,9 +64,9 @@ def run(diff_mode):
     )
 
     # Set up FORM analysis
-    form = ra.Form(
-        analysis_options=options,
-        stochastic_model=stochastic_model,
+    form = ra.FORM(
+        options=options,
+        model=stochastic_model,
         limit_state=limit_state,
     )
     # Run it

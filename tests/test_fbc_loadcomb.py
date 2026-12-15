@@ -36,7 +36,7 @@ def test_loadcombination_explicit_cases_builds_stochastic_model():
     z = ra.Constant("z", 1.0)
 
     lc = ra.LoadCombination(
-        lsf=lambda z, R, G, Q: z * R - G - Q,
+        limit_state=lambda z, R, G, Q: z * R - G - Q,
         cases={"Q_leading": {"R": R, "G": G, "Q": Q}},
         constants={"z": z},
     )
@@ -45,10 +45,10 @@ def test_loadcombination_explicit_cases_builds_stochastic_model():
     sm = lc.stochastic_model("Q_leading")
 
     assert list(case.keys()) == ["R", "G", "Q"]
-    assert sm.getNames() == ["z", "R", "G", "Q"]
-    assert sm.getConstants()["z"] == 1.0
-    assert lc.get_label("comb_cases") == ["Q_leading"]
-    assert lc.get_num_comb() == 1
+    assert sm.get_names() == ["z", "R", "G", "Q"]
+    assert sm.constants["z"] == 1.0
+    assert list(lc.case_names) == ["Q_leading"]
+    assert len(lc.case_names) == 1
 
 
 def test_loadcombination_turkstra_generates_leading_cases_from_fbc_processes():
@@ -58,7 +58,7 @@ def test_loadcombination_turkstra_generates_leading_cases_from_fbc_processes():
     Q2 = ra.FBCProcess("Q2", ra.Normal("Q2", 8, 1), basic_interval=0.10)
 
     lc = ra.LoadCombination.turkstra(
-        lsf=lambda R, G, Q1, Q2: R - G - Q1 - Q2,
+        limit_state=lambda R, G, Q1, Q2: R - G - Q1 - Q2,
         resistance={"R": R},
         permanent={"G": G},
         variable={"Q1": Q1, "Q2": Q2},
@@ -72,19 +72,19 @@ def test_loadcombination_turkstra_generates_leading_cases_from_fbc_processes():
     assert q1_case["Q2"].N == 2.5
     assert q2_case["Q1"].N == 1.0
     assert q2_case["Q2"].N == 10.0
-    assert lc.get_label("resist") == ["R"]
-    assert lc.get_label("other") == ["G"]
-    assert lc.get_label("comb_vrs") == ["Q1", "Q2"]
-    assert lc.dict_comb_cases == {
-        "Q1_leading": ["Q1"],
-        "Q2_leading": ["Q2"],
+    assert list(lc.roles.resistance) == ["R"]
+    assert list(lc.roles.other) == ["G"]
+    assert list(lc.roles.variable) == ["Q1", "Q2"]
+    assert lc.leading_actions == {
+        "Q1_leading": ("Q1",),
+        "Q2_leading": ("Q2",),
     }
 
 
 def test_loadcombination_explicit_cases_reject_fbc_processes():
     process = ra.FBCProcess("Q", ra.Normal("Q", 10, 2), basic_interval=0.25)
 
-    with pytest.raises(Exception, match="Distribution or Constant"):
+    with pytest.raises(TypeError, match="Distribution or Constant"):
         ra.LoadCombination(cases={"invalid": {"Q": process}})
 
 
@@ -134,7 +134,7 @@ def test_from_maximum_round_trip_preserves_high_recurrence_maximum():
 
     recovered = process.maximum(duration=1.0)
 
-    assert recovered.stdv > 0.1
+    assert recovered.std > 0.1
     assert isinstance(recovered.ppf(0.5), float)
     for p in (0.1, 0.5, 0.9):
         assert pytest.approx(recovered.ppf(p), abs=1e-10) == Qmax.ppf(p)
@@ -149,23 +149,45 @@ def test_max_parent_ppf_handles_underflow_tail_probability():
     assert pytest.approx(Qmax.dist_obj.logcdf(x), abs=1e-10) == -800
 
 
-def test_loadcombination_legacy_inputs_are_normalized():
+def test_loadcombination_from_actions_copies_inputs_and_preserves_roles():
     R = ra.Normal("R", 100, 10)
     G = ra.Normal("G", 30, 3)
     Qmax = ra.Gumbel("Q", 20, 4)
     Qpit = ra.Normal("Q", 10, 2)
-
-    with pytest.deprecated_call():
-        lc = ra.LoadCombination(
-            lsf=lambda R, G, Q: R - G - Q,
-            dict_dist_comb={"Q": {"max": Qmax, "pit": Qpit}},
-            list_dist_resist=[R],
-            list_dist_other=[G],
-            dict_comb_cases={"Q_max": ["Q"]},
-        )
-
+    lc = ra.LoadCombination.from_actions(
+        limit_state=lambda R, G, Q: R - G - Q,
+        maxima={"Q": Qmax},
+        companions={"Q": Qpit},
+        resistance=[R],
+        other=[G],
+        leading_actions={"Q_max": ["Q"]},
+    )
     case = lc.case("Q_max")
+    assert list(case) == ["R", "G", "Q"]
+    assert case["Q"] is not Qmax
+    assert case["Q"].cdf(20) == pytest.approx(Qmax.cdf(20))
+    case["Q"].name = "changed"
+    assert lc.case("Q_max")["Q"].name == "Q"
+    assert lc.roles == ra.VariableRoles(
+        resistance=("R",), other=("G",), variable=("Q",)
+    )
 
-    assert list(case.keys()) == ["R", "G", "Q"]
-    assert case["Q"] is Qmax
-    assert lc.get_dict_dist_comb()["Q_max"]["Q"] is Qmax
+
+def test_case_metadata_cannot_be_replaced_independently_of_validated_variables():
+    roles = ra.VariableRoles(resistance=("R",), variable=("Q",))
+    leading = {"Q_max": ["Q"]}
+    cases = ra.LoadCombination(
+        cases={"Q_max": [ra.Normal("R", 10, 1), ra.Normal("Q", 5, 1)]},
+        roles=roles,
+        leading_actions=leading,
+        limit_state=lambda R, Q: R - Q,
+    )
+    leading["Q_max"].clear()
+    assert cases.leading_actions["Q_max"] == ("Q",)
+    assert cases.case_names == tuple(cases.cases)
+    with pytest.raises(AttributeError):
+        cases.roles = ra.VariableRoles()
+    with pytest.raises(AttributeError):
+        cases.limit_state = lambda R, Q: Q - R
+    with pytest.raises(TypeError):
+        ra.LoadCombination({"legacy": {"R": ra.Normal("R", 10, 1)}})

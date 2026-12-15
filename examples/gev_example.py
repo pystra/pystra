@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-Created on Wed Oct  6 22:50:35 2021
+"""Analyze a resistance-load model with a SciPy GEV marginal.
 
-@author: ccaprani
+Author: ccaprani.
 """
-
-import pystra as ra
 
 from scipy.stats import genextreme as gev
+
+import pystra as ra
 
 
 def lsf(X1, X2, C):
@@ -25,14 +24,14 @@ X2.plot()
 limit_state = ra.LimitState(lsf)
 
 model = ra.StochasticModel()
-model.addVariable(ra.Normal("X1", 500, 100))
-model.addVariable(X2)
-model.addVariable(ra.Constant("C", 50))
+model.add_variable(ra.Normal("X1", 500, 100))
+model.add_variable(X2)
+model.add_variable(ra.Constant("C", 50))
 
-form = ra.Form(stochastic_model=model, limit_state=limit_state)
-form.run()
-form.showDetailedOutput()
+form = ra.FORM(model=model, limit_state=limit_state)
+form_result = form.run()
+print(form_result.summary())
 
-sorm = ra.Sorm(stochastic_model=model, limit_state=limit_state, form=form)
-sorm.run()
-sorm.showDetailedOutput()
+sorm = ra.SORM(model=model, limit_state=limit_state, form=form)
+sorm_result = sorm.run()
+print(sorm_result.summary())

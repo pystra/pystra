@@ -1,5 +1,5 @@
 import pytest
-import numpy as np
+
 import pystra as ra
 
 
@@ -7,11 +7,11 @@ import pystra as ra
 def simple_model():
     """3-variable stochastic model with correlation."""
     model = ra.model.StochasticModel()
-    model.addVariable(ra.Lognormal("X1", 500, 100))
-    model.addVariable(ra.Normal("X2", 2000, 400))
-    model.addVariable(ra.Uniform("X3", 5, 0.5))
-    model.setCorrelation(
-        ra.correlation.CorrelationMatrix(
+    model.add_variable(ra.Lognormal("X1", 500, 100))
+    model.add_variable(ra.Normal("X2", 2000, 400))
+    model.add_variable(ra.Uniform("X3", 5, 0.5))
+    model.set_correlation(
+        ra.dependence.correlation.CorrelationMatrix(
             [[1.0, 0.3, 0.2], [0.3, 1.0, 0.2], [0.2, 0.2, 1.0]]
         )
     )
@@ -22,14 +22,14 @@ def simple_model():
 def uncorrelated_model():
     """2-variable uncorrelated stochastic model."""
     model = ra.model.StochasticModel()
-    model.addVariable(ra.Normal("R", 10, 2))
-    model.addVariable(ra.Normal("S", 5, 1))
+    model.add_variable(ra.Normal("R", 10, 2))
+    model.add_variable(ra.Normal("S", 5, 1))
     return model
 
 
 @pytest.fixture
 def simple_limit_state():
-    """Basic limit state function: g = X1 - X2."""
+    """Basic limit-state function: g = X1 - X2."""
 
     def lsf(R, S):
         return R - S
@@ -39,7 +39,6 @@ def simple_limit_state():
 
 @pytest.fixture
 def analysis_options():
-    """Default AnalysisOptions with output suppressed."""
-    opts = ra.AnalysisOptions()
-    opts.setPrintOutput(False)
+    """Default FORM settings."""
+    opts = ra.FORMOptions()
     return opts
