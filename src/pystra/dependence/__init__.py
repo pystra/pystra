@@ -6,6 +6,7 @@ from .copula import (
     GaussianCopula,
     StudentTCopula,
     FrankCopula,
+    AsymmetricLogisticCopula,
     IndependentCopula,
 )
 from .joint import JointDistribution, CopulaTransformation
@@ -17,6 +18,7 @@ __all__ = [
     "GaussianCopula",
     "StudentTCopula",
     "FrankCopula",
+    "AsymmetricLogisticCopula",
     "IndependentCopula",
     "JointDistribution",
     "CopulaTransformation",

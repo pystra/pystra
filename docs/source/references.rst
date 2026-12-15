@@ -1,7 +1,13 @@
 References
 ==========
 
+.. _ref-lebrun-dutfoy-2009a:
+.. _/references.rst#ref-lebrun-dutfoy-2009a:
+
 .. [LebrunDutfoy2009a] Lebrun, R. and Dutfoy, A. (2009). "A generalization of the Nataf transformation to distributions with elliptical copula". Probabilistic Engineering Mechanics, 24, 172–178. `doi:10.1016/j.probengmech.2008.05.001 <https://doi.org/10.1016/j.probengmech.2008.05.001>`_.
+
+.. _ref-lebrun-dutfoy-2009b:
+.. _/references.rst#ref-lebrun-dutfoy-2009b:
 
 .. [LebrunDutfoy2009b] Lebrun, R. and Dutfoy, A. (2009). "Do Rosenblatt and Nataf isoprobabilistic transformations really differ?" Probabilistic Engineering Mechanics, 24, 577–584. `doi:10.1016/j.probengmech.2009.04.006 <https://doi.org/10.1016/j.probengmech.2009.04.006>`_.
 
@@ -104,6 +110,27 @@ References
 .. [Liu1986] Liu, Pei-Ling and Armen Der Kiureghian (1986). "Multivariate distribution models with prescribed marginals and covariances". In: Probabilistic Engineering Mechanics Vol 1.No 2, pp. 105–112. issn: 0266-8920.
 
 .. [Rosenblatt1952] Rosenblatt, Murray (1952). "Remarks on a Multivariate Transformation". In: The Annals of Mathematical Statistics Vol 23.No 3, pp. 470–472.
+
+.. [Ghoudi1998] Ghoudi, K., Khoudraji, A. and Rivest, L.-P. (1998). "Propriétés statistiques des copules de valeurs extrêmes bidimensionnelles". Canadian Journal of Statistics, 26(1), 187–197. `doi:10.2307/3315683 <https://doi.org/10.2307/3315683>`_.
+
+.. [GudendorfSegers2010] Gudendorf, G. and Segers, J. (2010). "Extreme-value copulas". In: Jaworski, P., Durante, F., Härdle, W. K. and Rychlik, T. (eds.), Copula Theory and Its Applications, Lecture Notes in Statistics 198, pp. 127–145. Springer. `doi:10.1007/978-3-642-12465-5_6 <https://doi.org/10.1007/978-3-642-12465-5_6>`_.
+
+.. [Gumbel1960] Gumbel, E. J. (1960). "Distributions des valeurs extrêmes en plusieurs dimensions". Publications de l'Institut de Statistique de l'Université de Paris, 9, 171–173.
+
+.. [Hougaard1986] Hougaard, P. (1986). "A class of multivariate failure time distributions". Biometrika, 73(3), 671–678. `doi:10.1093/biomet/73.3.671 <https://doi.org/10.1093/biomet/73.3.671>`_.
+
+.. [Kanter1975] Kanter, M. (1975). "Stable densities under change of scale and total variation inequalities". The Annals of Probability, 3(4), 697–707. `doi:10.1214/aop/1176996309 <https://doi.org/10.1214/aop/1176996309>`_.
+
+.. [Pickands1981] Pickands, J. (1981). "Multivariate extreme value distributions". Bulletin of the International Statistical Institute, 49, 859–878.
+
+.. [Stephenson2003] Stephenson, A. (2003). "Simulating multivariate extreme value distributions of logistic type". Extremes, 6(1), 49–59. `doi:10.1023/A:1026277229992 <https://doi.org/10.1023/A:1026277229992>`_.
+
+.. _ref-tawn-1988:
+.. _/references.rst#ref-tawn-1988:
+
+.. [Tawn1988] Tawn, J. A. (1988). "Bivariate extreme value theory: models and estimation". Biometrika, 75(3), 397–415. `doi:10.1093/biomet/75.3.397 <https://doi.org/10.1093/biomet/75.3.397>`_.
+
+.. [Tawn1990] Tawn, J. A. (1990). "Modelling multivariate extreme value distributions". Biometrika, 77(2), 245–253. `doi:10.1093/biomet/77.2.245 <https://doi.org/10.1093/biomet/77.2.245>`_.
 
 .. [AuBeck2001] Au, S. K., & Beck, J. L. (2001). Estimation of small failure probabilities in high dimensions by subset simulation. Probabilistic Engineering Mechanics, 16(4), 263–277.
 
