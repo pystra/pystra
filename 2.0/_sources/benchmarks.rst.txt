@@ -24,8 +24,8 @@ of algorithms.
      - Meinen–Steenbergen's identical-event system with Gaussian or Frank dependence.
      - Direct integration and original-event Monte Carlo. The notebook explains the apparently interchanged dependent-case probabilities in the paper.
    * - :doc:`notebooks/ex_system_reliability`
-     - Daniels bundle, component topology, cut sets and Ditlevsen bounds.
-     - Published worked values, exact event enumeration and original-system Monte Carlo check different parts of the implementation.
+     - Daniels bundle, component topology, the cantilever-bar cut-set system of [Song2003]_ and Ditlevsen bounds.
+     - Published worked values and bounds, exact event enumeration and original-system Monte Carlo check different parts of the implementation.
    * - :doc:`notebooks/ex_active_learning`
      - Lognormal beam and four-branch system; active-learning literature benchmarks.
      - Analytical beam probability and independent quadrature for the system; assess classification as well as probability.

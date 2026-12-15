@@ -31,7 +31,7 @@ approximation. Use an independent reference or a second method where feasible.
      - Rare events for which direct Monte Carlo is too costly.
      - Threshold progression, chain mixing and variability across independent runs.
    * - :class:`~pystra.reliability.system_form.SystemFORM`
-     - A system can be described through component limit states and topology.
+     - A system can be described through component limit states and a series, parallel, k-of-n, cut-set, tie-set or nested topology.
      - Every component's convergence and a shared transformation; validate the original event.
    * - :class:`~pystra.active_learning.analysis.ActiveLearning`
      - Expensive evaluations justify fitting and enriching a surrogate.
