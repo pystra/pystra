@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>What’s new in PySTRA 2.0 &#8212; PySTRA 2.0.0 documentation</title>
+    <title>What’s new &#8212; PySTRA 2.1.0 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=51b770b3"></script>
+    <script src="_static/documentation_options.js?v=20623aea"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -62,7 +62,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.0.0" />
+  <meta name="docsearch:version" content="2.1.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -134,13 +134,13 @@
       
     
     
-    <img src="_static/icon_pystra_small.png" class="logo__image only-light" alt="PySTRA 2.0.0 documentation - Home"/>
-    <img src="_static/icon_pystra_small.png" class="logo__image only-dark pst-js-only" alt="PySTRA 2.0.0 documentation - Home"/>
+    <img src="_static/icon_pystra_small.png" class="logo__image only-light" alt="PySTRA 2.1.0 documentation - Home"/>
+    <img src="_static/icon_pystra_small.png" class="logo__image only-dark pst-js-only" alt="PySTRA 2.1.0 documentation - Home"/>
   
   
 </a></div>
     
-      <div class="navbar-item"><a class="version-status" href="install.html" aria-label="Documentation version 2.0.0: installation instructions">2.0.0</a></div>
+      <div class="navbar-item"><a class="version-status" href="install.html" aria-label="Documentation version 2.1.0: installation instructions">2.1.0</a></div>
     
   </div>
   
@@ -161,7 +161,7 @@
 
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="#" aria-current="page">
-    What’s new in PySTRA 2.0
+    What’s new
   </a>
 </li>
 
@@ -366,7 +366,7 @@
 
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="#" aria-current="page">
-    What’s new in PySTRA 2.0
+    What’s new
   </a>
 </li>
 
@@ -553,7 +553,7 @@
         <i class="fa-solid fa-house"></i>
       </a>
     </li>
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">What’s new in PySTRA 2.0</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">What’s new</span></li>
   </ul>
 </nav>
 </div>
@@ -570,15 +570,59 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="what-s-new-in-pystra-2-0">
-<h1>What’s new in PySTRA 2.0<a class="headerlink" href="#what-s-new-in-pystra-2-0" title="Link to this heading">#</a></h1>
+  <section id="what-s-new">
+<h1>What’s new<a class="headerlink" href="#what-s-new" title="Link to this heading">#</a></h1>
+<section id="pystra-2-1">
+<h2>PySTRA 2.1<a class="headerlink" href="#pystra-2-1" title="Link to this heading">#</a></h2>
+<p>PySTRA 2.1 extends system reliability to any topology and adds an
+extreme-value copula. Scripts written for 2.0 run unchanged.</p>
+<section id="system-form-for-any-topology">
+<h3>System FORM for any topology<a class="headerlink" href="#system-form-for-any-topology" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">SystemFORM</span></code> evaluates k-of-n, cut-set, tie-set and nested systems as well
+as series and parallel ones. The topology is reduced to its minimal cut
+sets, and the system probability is a sum of multivariate normal integrals
+over mutually exclusive events. See <a class="reference internal" href="system.html"><span class="doc">System reliability</span></a>.</p></li>
+<li><p>The results are checked against published system reliability results:
+Kang and Song (2010), Ditlevsen (1979, 1984), Zhang (1993), Zhao, Zhong and
+Ang (2007), Thoft-Christensen and Murotsu (1986), Ang and Tang (1984) and
+Song and Der Kiureghian (2003).</p></li>
+<li><p>The <a class="reference internal" href="notebooks/ex_system_reliability.html"><span class="doc">System reliability</span></a> tutorial works Ditlevsen’s portal
+frame and Ang and Tang’s three-wire bundle.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">SystemFORM</span></code> no longer stops on strongly dependent or almost opposed
+components.</p></li>
+</ul>
+</section>
+<section id="asymmetric-logistic-copula">
+<h3>Asymmetric logistic copula<a class="headerlink" href="#asymmetric-logistic-copula" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">AsymmetricLogisticCopula(alpha,</span> <span class="pre">t1,</span> <span class="pre">t2)</span></code>, Tawn’s bivariate extreme-value
+copula, models upper tail dependence that may differ between the two
+variables, as between annual maxima of loads with a partly common cause.
+Contributed by Akbar Rizqiansyah.</p></li>
+<li><p>The <a class="reference internal" href="notebooks/ex_asymmetric_logistic_copula.html"><span class="doc">Asymmetric logistic copula: extreme-value dependence</span></a> tutorial compares it with
+Gaussian, Student-t and Gumbel copulas, and shows why FORM depends on the
+Rosenblatt conditioning order for such copulas. See <a class="reference internal" href="copulas.html"><span class="doc">Copulas and isoprobabilistic transformations</span></a>.</p></li>
+</ul>
+</section>
+<section id="documentation">
+<h3>Documentation<a class="headerlink" href="#documentation" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>The latest documentation is at the site root, with a version switcher.
+Links to the 2.0 pages keep working, and the 1.x documentation is at
+<a class="reference external" href="https://pystra.github.io/pystra/1.x/">pystra.github.io/pystra/1.x</a>.</p></li>
+</ul>
+</section>
+</section>
+<section id="pystra-2-0">
+<h2>PySTRA 2.0<a class="headerlink" href="#pystra-2-0" title="Link to this heading">#</a></h2>
 <p>PySTRA 2.0 is a new major version. It gives every analysis one consistent
 interface, adds reliability methods and engineering workflows, and keeps its
 numerics accurate far into the tails. It is not compatible with 1.x:
 <a class="reference internal" href="migrating.html"><span class="doc">Migrating from 1.x to 2.0</span></a> shows how to update a script, and <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pystra.migrate</span></code>
 makes the unambiguous changes for you.</p>
 <section id="highlights">
-<h2>Highlights<a class="headerlink" href="#highlights" title="Link to this heading">#</a></h2>
+<h3>Highlights<a class="headerlink" href="#highlights" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><strong>One consistent interface.</strong> Analyses take <code class="docutils literal notranslate"><span class="pre">(model,</span> <span class="pre">limit_state,</span> <span class="pre">*,</span>
 <span class="pre">options=...)</span></code>, and <code class="docutils literal notranslate"><span class="pre">run()</span></code> returns an immutable result record with a
@@ -594,7 +638,7 @@ estimators stay accurate at very large reliability indices.</p></li>
 </ul>
 </section>
 <section id="a-consistent-interface">
-<h2>A consistent interface<a class="headerlink" href="#a-consistent-interface" title="Link to this heading">#</a></h2>
+<h3>A consistent interface<a class="headerlink" href="#a-consistent-interface" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Every analysis returns a result record, such as <code class="docutils literal notranslate"><span class="pre">FORMResult</span></code>,
 <code class="docutils literal notranslate"><span class="pre">SORMResult</span></code> or <code class="docutils literal notranslate"><span class="pre">SimulationResult</span></code>. Records are immutable, share a
@@ -624,7 +668,7 @@ them; and transformations name the direction of their Jacobians,
 </ul>
 </section>
 <section id="new-methods">
-<h2>New methods<a class="headerlink" href="#new-methods" title="Link to this heading">#</a></h2>
+<h3>New methods<a class="headerlink" href="#new-methods" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><strong>Active learning</strong> (<a class="reference internal" href="active_learning.html"><span class="doc">Active-learning methods and literature</span></a>): Kriging with U and EFF learning,
 adaptive sparse bootstrap PCE, sequential PC-Kriging, bootstrap voting and
@@ -642,7 +686,7 @@ competing design points.</p></li>
 </ul>
 </section>
 <section id="engineering-workflows">
-<h2>Engineering workflows<a class="headerlink" href="#engineering-workflows" title="Link to this heading">#</a></h2>
+<h3>Engineering workflows<a class="headerlink" href="#engineering-workflows" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><strong>Code calibration</strong> (<a class="reference internal" href="guides/calibration.html"><span class="doc">Calibrating code factors</span></a>): target solving, factor
 derivation, selection, design and verification as explicit operations with
@@ -655,7 +699,7 @@ societal willingness to pay and target reliability, in <code class="docutils lit
 </ul>
 </section>
 <section id="numerical-accuracy">
-<h2>Numerical accuracy<a class="headerlink" href="#numerical-accuracy" title="Link to this heading">#</a></h2>
+<h3>Numerical accuracy<a class="headerlink" href="#numerical-accuracy" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><strong>High reliability</strong> (<a class="reference internal" href="guides/high_reliability.html"><span class="doc">Working at high reliability</span></a>): every distribution
 provides <code class="docutils literal notranslate"><span class="pre">sf</span></code>, <code class="docutils literal notranslate"><span class="pre">isf</span></code>, <code class="docutils literal notranslate"><span class="pre">logcdf</span></code>, <code class="docutils literal notranslate"><span class="pre">logsf</span></code> and <code class="docutils literal notranslate"><span class="pre">logpdf</span></code>, and the
@@ -673,7 +717,7 @@ every correction whose results change.</p></li>
 </ul>
 </section>
 <section id="performance">
-<h2>Performance<a class="headerlink" href="#performance" title="Link to this heading">#</a></h2>
+<h3>Performance<a class="headerlink" href="#performance" title="Link to this heading">#</a></h3>
 <p>On the fixed benchmark cases in the
 <a class="reference external" href="https://github.com/pystra/pystra/blob/v2.0.0/docs/migration/performance.md">performance evidence</a>, FORM is 12–37% faster than in 1.6.0 and SORM
 17% faster, with the same number of limit-state evaluations, and crude Monte
@@ -681,8 +725,8 @@ Carlo and importance sampling process more than six times as many samples per
 second. These benchmarks use inexpensive limit states; when an external solver
 dominates the cost, the difference is smaller.</p>
 </section>
-<section id="documentation">
-<h2>Documentation<a class="headerlink" href="#documentation" title="Link to this heading">#</a></h2>
+<section id="id1">
+<h3>Documentation<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
 <p>The documentation has a user guide organized by task, 22 executed tutorials,
 including an external finite-element solver with OpenSeesPy, published
 benchmark problems with their references, theory pages for each topic, and
@@ -690,12 +734,13 @@ guides to the extreme-value families (<a class="reference internal" href="guides
 sensitivity analysis (<a class="reference internal" href="guides/sensitivity.html"><span class="doc">Computing reliability sensitivities</span></a>).</p>
 </section>
 <section id="requirements">
-<h2>Requirements<a class="headerlink" href="#requirements" title="Link to this heading">#</a></h2>
+<h3>Requirements<a class="headerlink" href="#requirements" title="Link to this heading">#</a></h3>
 <p>Python 3.12 or later, NumPy 1.26 or later, SciPy 1.11.2 or later, pandas 2.1.1
 or later and Matplotlib 3.8 or later. The active-learning methods need the
 <code class="docutils literal notranslate"><span class="pre">al</span></code> extra (scikit-learn 1.3.1 or later); see <a class="reference internal" href="install.html"><span class="doc">Installation</span></a>. PySTRA is tested
 on Linux, Windows and macOS with Python 3.12 to 3.14, and with the oldest
 supported dependencies.</p>
+</section>
 </section>
 </section>
 
@@ -746,14 +791,23 @@ supported dependencies.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#highlights">Highlights</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-consistent-interface">A consistent interface</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#new-methods">New methods</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#engineering-workflows">Engineering workflows</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#numerical-accuracy">Numerical accuracy</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#performance">Performance</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#documentation">Documentation</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#requirements">Requirements</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pystra-2-1">PySTRA 2.1</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#system-form-for-any-topology">System FORM for any topology</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#asymmetric-logistic-copula">Asymmetric logistic copula</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#documentation">Documentation</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pystra-2-0">PySTRA 2.0</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#highlights">Highlights</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-consistent-interface">A consistent interface</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#new-methods">New methods</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#engineering-workflows">Engineering workflows</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#numerical-accuracy">Numerical accuracy</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#performance">Performance</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Documentation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#requirements">Requirements</a></li>
+</ul>
+</li>
 </ul>
   </nav></div>
 

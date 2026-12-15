@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Changelog &#8212; PySTRA 2.0.0 documentation</title>
+    <title>Changelog &#8212; PySTRA 2.1.0 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=51b770b3"></script>
+    <script src="_static/documentation_options.js?v=20623aea"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.0.0" />
+  <meta name="docsearch:version" content="2.1.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -136,13 +136,13 @@
       
     
     
-    <img src="_static/icon_pystra_small.png" class="logo__image only-light" alt="PySTRA 2.0.0 documentation - Home"/>
-    <img src="_static/icon_pystra_small.png" class="logo__image only-dark pst-js-only" alt="PySTRA 2.0.0 documentation - Home"/>
+    <img src="_static/icon_pystra_small.png" class="logo__image only-light" alt="PySTRA 2.1.0 documentation - Home"/>
+    <img src="_static/icon_pystra_small.png" class="logo__image only-dark pst-js-only" alt="PySTRA 2.1.0 documentation - Home"/>
   
   
 </a></div>
     
-      <div class="navbar-item"><a class="version-status" href="install.html" aria-label="Documentation version 2.0.0: installation instructions">2.0.0</a></div>
+      <div class="navbar-item"><a class="version-status" href="install.html" aria-label="Documentation version 2.1.0: installation instructions">2.1.0</a></div>
     
   </div>
   
@@ -163,7 +163,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="whatsnew.html">
-    What’s new in PySTRA 2.0
+    What’s new
   </a>
 </li>
 
@@ -368,7 +368,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="whatsnew.html">
-    What’s new in PySTRA 2.0
+    What’s new
   </a>
 </li>
 
@@ -576,8 +576,8 @@
 <h1>Changelog<a class="headerlink" href="#changelog" title="Link to this heading">#</a></h1>
 <p>All notable changes to PySTRA are documented here.</p>
 <p>The format follows <a class="reference external" href="https://keepachangelog.com/">Keep a Changelog</a>.</p>
-<section id="unreleased">
-<h2>2.1.0 (unreleased)<a class="headerlink" href="#unreleased" title="Link to this heading">#</a></h2>
+<section id="id1">
+<h2>2.1.0 (2026-12-16)<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
 <section id="added">
 <h3>Added<a class="headerlink" href="#added" title="Link to this heading">#</a></h3>
 <ul class="simple">
@@ -590,6 +590,12 @@ Ditlevsen bounds on the cut-set events.</p></li>
 <code class="docutils literal notranslate"><span class="pre">SystemFORM</span></code> test and tutorial example. The result agrees with the paper’s
 linear-programming bounds to six significant figures, and the pairwise
 probabilities match its Table 5.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">SystemFORM</span></code> checked against published system reliability results in
+<code class="docutils literal notranslate"><span class="pre">tests/test_system_form_literature.py</span></code>: Kang and Song (2010), Ditlevsen
+(1979, 1984), Zhang (1993), Zhao, Zhong and Ang (2007), Thoft-Christensen
+and Murotsu (1986), Ang and Tang (1984) and Song and Der Kiureghian (2003).
+The system reliability tutorial adds Ditlevsen’s portal frame and Ang and
+Tang’s three-wire bundle, with figures.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">AsymmetricLogisticCopula(alpha,</span> <span class="pre">t1,</span> <span class="pre">t2)</span></code>: Tawn’s (1988) bivariate
 asymmetric logistic extreme-value copula, for upper tail dependence that
 may differ between the two variables. It is used through the Rosenblatt
@@ -609,6 +615,9 @@ more than 4096 minimal cut sets, more than 65536 candidate sets examined in
 reducing it to them, or more than 4096 joint normal integrals for its
 bounds. A run that needs more than 4096 integrals in total fails with
 <code class="docutils literal notranslate"><span class="pre">AnalysisError</span></code>.</p></li>
+<li><p>The documentation of the latest release is published at the site root,
+with a version switcher. Links to the 2.0 pages under <code class="docutils literal notranslate"><span class="pre">/2.0/</span></code> keep
+working, and the 1.x documentation is at <code class="docutils literal notranslate"><span class="pre">/1.x/</span></code>.</p></li>
 </ul>
 </section>
 <section id="fixed">
@@ -623,13 +632,13 @@ normal space.</p></li>
 </ul>
 </section>
 </section>
-<section id="id1">
-<h2>2.0.0 (2026-10-22)<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<section id="id2">
+<h2>2.0.0 (2026-10-22)<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
 <p>The outstanding feature PRs remain unmerged in 1.x. Their functionality and
 fixes are new for 2.0, alongside the breaking API migration described in
 <a class="reference internal" href="migrating.html"><span class="doc">Migrating from 1.x to 2.0</span></a>.</p>
-<section id="id2">
-<h3>Added<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
+<section id="id3">
+<h3>Added<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Active-learning reliability from the <code class="docutils literal notranslate"><span class="pre">al</span></code> contribution: Kriging with
 U/EFF learning, adaptive sparse bootstrap Hermite PCE, independent final
@@ -698,8 +707,8 @@ numerical agreement.</p></li>
 and III names, and for reliability sensitivity analysis.</p></li>
 </ul>
 </section>
-<section id="id3">
-<h3>Fixed<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
+<section id="id4">
+<h3>Fixed<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Forward finite differences modified the evaluation points they were given.
 FORM’s reported results were unaffected, but SORM computed its gradient
@@ -782,8 +791,8 @@ the rounded JCSS/ISO table (large-consequence column 3.25/3.88/4.45 against
 3.7/4.4/4.7). The model and its defaults are unchanged.</p></li>
 </ul>
 </section>
-<section id="id4">
-<h3>Changed<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<section id="id5">
+<h3>Changed<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Faster transformations and simulation. On the fixed benchmark cases, FORM is
 12–37% faster than 1.6.0, SORM 17% faster, and crude Monte Carlo and
@@ -886,8 +895,8 @@ and <code class="docutils literal notranslate"><span class="pre">_make_copy</spa
 </section>
 <section id="v1-6-0-2026-03-16">
 <h2>v1.6.0 (2026-03-16)<a class="headerlink" href="#v1-6-0-2026-03-16" title="Link to this heading">#</a></h2>
-<section id="id5">
-<h3>Added<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
+<section id="id6">
+<h3>Added<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><strong>Closed-form sensitivity analysis</strong> (Bourinet 2017): computes
 <span class="math notranslate nohighlight">\(\partial\beta/\partial\theta\)</span> from a single FORM run via
@@ -916,8 +925,8 @@ derivation, curvature computation, Hohenbichler–Rackwitz motivation,
 and curve-fitting vs point-fitting comparison.</p></li>
 </ul>
 </section>
-<section id="id6">
-<h3>Fixed<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
+<section id="id7">
+<h3>Fixed<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>GEVmin <code class="docutils literal notranslate"><span class="pre">_make_copy</span></code> roundtrip: moments are now correctly
 preserved across reconstruction.</p></li>
@@ -930,8 +939,8 @@ preserved across reconstruction.</p></li>
 when the coefficient of variation is exactly zero (issue #64).</p></li>
 </ul>
 </section>
-<section id="id7">
-<h3>Changed<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
+<section id="id8">
+<h3>Changed<a class="headerlink" href="#id8" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Sensitivity result dicts now keyed by each distribution’s declared
 <code class="docutils literal notranslate"><span class="pre">sensitivity_params</span></code> (backward-compatible for standard
@@ -942,8 +951,8 @@ distributions).</p></li>
 </section>
 <section id="v1-4-0-2026-03-13">
 <h2>v1.4.0 (2026-03-13)<a class="headerlink" href="#v1-4-0-2026-03-13" title="Link to this heading">#</a></h2>
-<section id="id8">
-<h3>Added<a class="headerlink" href="#id8" title="Link to this heading">#</a></h3>
+<section id="id9">
+<h3>Added<a class="headerlink" href="#id9" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><strong>SORM point-fitting</strong> (<code class="docutils literal notranslate"><span class="pre">fit_type='pf'</span></code>): alternative to
 curve-fitting that locates fitting points on the failure surface via
@@ -960,8 +969,8 @@ model, transformation, sensitivity, and numerics (up from 19).</p></li>
 <li><p>CHANGELOG, improved docstrings across all modules.</p></li>
 </ul>
 </section>
-<section id="id9">
-<h3>Fixed<a class="headerlink" href="#id9" title="Link to this heading">#</a></h3>
+<section id="id10">
+<h3>Fixed<a class="headerlink" href="#id10" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><strong>Type II Largest Value distribution</strong>: corrected <code class="docutils literal notranslate"><span class="pre">invweibull</span></code>
 parametrization (<code class="docutils literal notranslate"><span class="pre">c=k</span></code> instead of <code class="docutils literal notranslate"><span class="pre">c=-k-2</span></code>), which previously
@@ -977,8 +986,8 @@ and column-vector inputs in <code class="docutils literal notranslate"><span cla
 calibration module.</p></li>
 </ul>
 </section>
-<section id="id10">
-<h3>Changed<a class="headerlink" href="#id10" title="Link to this heading">#</a></h3>
+<section id="id11">
+<h3>Changed<a class="headerlink" href="#id11" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Build dependency changed from <code class="docutils literal notranslate"><span class="pre">oldest-supported-numpy</span></code> to
 <code class="docutils literal notranslate"><span class="pre">numpy</span></code>.</p></li>
@@ -988,15 +997,15 @@ calibration module.</p></li>
 </section>
 <section id="v1-3-0-2024-04-01">
 <h2>v1.3.0 (2024-04-01)<a class="headerlink" href="#v1-3-0-2024-04-01" title="Link to this heading">#</a></h2>
-<section id="id11">
-<h3>Added<a class="headerlink" href="#id11" title="Link to this heading">#</a></h3>
+<section id="id12">
+<h3>Added<a class="headerlink" href="#id12" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Generic calibration model.</p></li>
 <li><p>Documentation equation display fixes.</p></li>
 </ul>
 </section>
-<section id="id12">
-<h3>Changed<a class="headerlink" href="#id12" title="Link to this heading">#</a></h3>
+<section id="id13">
+<h3>Changed<a class="headerlink" href="#id13" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Tidied tutorial notebooks.</p></li>
 </ul>
@@ -1004,21 +1013,21 @@ calibration module.</p></li>
 </section>
 <section id="v1-2-3-2023-09-01">
 <h2>v1.2.3 (2023-09-01)<a class="headerlink" href="#v1-2-3-2023-09-01" title="Link to this heading">#</a></h2>
-<section id="id13">
-<h3>Added<a class="headerlink" href="#id13" title="Link to this heading">#</a></h3>
+<section id="id14">
+<h3>Added<a class="headerlink" href="#id14" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Correlation support in <code class="docutils literal notranslate"><span class="pre">LoadCombination</span></code>.</p></li>
 <li><p>Print correlation DataFrame.</p></li>
 </ul>
 </section>
-<section id="id14">
-<h3>Fixed<a class="headerlink" href="#id14" title="Link to this heading">#</a></h3>
+<section id="id15">
+<h3>Fixed<a class="headerlink" href="#id15" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">Calibration</span></code> psi factor estimation via matrix method.</p></li>
 </ul>
 </section>
-<section id="id15">
-<h3>Changed<a class="headerlink" href="#id15" title="Link to this heading">#</a></h3>
+<section id="id16">
+<h3>Changed<a class="headerlink" href="#id16" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Design now uses min phi and max psi by default.</p></li>
 <li><p>Updated build system to <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>.</p></li>
@@ -1027,14 +1036,14 @@ calibration module.</p></li>
 </section>
 <section id="v1-2-2-2023-06-01">
 <h2>v1.2.2 (2023-06-01)<a class="headerlink" href="#v1-2-2-2023-06-01" title="Link to this heading">#</a></h2>
-<section id="id16">
-<h3>Added<a class="headerlink" href="#id16" title="Link to this heading">#</a></h3>
+<section id="id17">
+<h3>Added<a class="headerlink" href="#id17" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>User-defined correlation and analysis options in load combinations.</p></li>
 </ul>
 </section>
-<section id="id17">
-<h3>Fixed<a class="headerlink" href="#id17" title="Link to this heading">#</a></h3>
+<section id="id18">
+<h3>Fixed<a class="headerlink" href="#id18" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Minor docstring and import fixes.</p></li>
 </ul>
@@ -1042,8 +1051,8 @@ calibration module.</p></li>
 </section>
 <section id="v1-2-1-2023-04-01">
 <h2>v1.2.1 (2023-04-01)<a class="headerlink" href="#v1-2-1-2023-04-01" title="Link to this heading">#</a></h2>
-<section id="id18">
-<h3>Fixed<a class="headerlink" href="#id18" title="Link to this heading">#</a></h3>
+<section id="id19">
+<h3>Fixed<a class="headerlink" href="#id19" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Docstring rendering for GitHub Pages build.</p></li>
 <li><p>Syntax highlighting in notebook examples.</p></li>
@@ -1052,8 +1061,8 @@ calibration module.</p></li>
 </section>
 <section id="v1-2-0-2023-02-01">
 <h2>v1.2.0 (2023-02-01)<a class="headerlink" href="#v1-2-0-2023-02-01" title="Link to this heading">#</a></h2>
-<section id="id19">
-<h3>Added<a class="headerlink" href="#id19" title="Link to this heading">#</a></h3>
+<section id="id20">
+<h3>Added<a class="headerlink" href="#id20" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">Calibration</span></code> class for partial and combination factor calibration.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">LoadCombination</span></code> class for load combination reliability analysis.</p></li>
@@ -1065,8 +1074,8 @@ calibration module.</p></li>
 </section>
 <section id="v1-1-1-2022-01-01">
 <h2>v1.1.1 (2022-01-01)<a class="headerlink" href="#v1-1-1-2022-01-01" title="Link to this heading">#</a></h2>
-<section id="id20">
-<h3>Fixed<a class="headerlink" href="#id20" title="Link to this heading">#</a></h3>
+<section id="id21">
+<h3>Fixed<a class="headerlink" href="#id21" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Minor fixes and documentation updates.</p></li>
 </ul>
@@ -1074,8 +1083,8 @@ calibration module.</p></li>
 </section>
 <section id="v1-1-0-2021-09-01">
 <h2>v1.1.0 (2021-09-01)<a class="headerlink" href="#v1-1-0-2021-09-01" title="Link to this heading">#</a></h2>
-<section id="id21">
-<h3>Added<a class="headerlink" href="#id21" title="Link to this heading">#</a></h3>
+<section id="id22">
+<h3>Added<a class="headerlink" href="#id22" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">SensitivityAnalysis</span></code> class.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">DistributionAnalysis</span></code> class.</p></li>
@@ -1083,8 +1092,8 @@ calibration module.</p></li>
 <li><p>Sensitivity analysis tutorial notebook.</p></li>
 </ul>
 </section>
-<section id="id22">
-<h3>Changed<a class="headerlink" href="#id22" title="Link to this heading">#</a></h3>
+<section id="id23">
+<h3>Changed<a class="headerlink" href="#id23" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Improved distribution interface.</p></li>
 </ul>
@@ -1150,61 +1159,61 @@ calibration module.</p></li>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#unreleased">2.1.0 (unreleased)</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">2.1.0 (2026-12-16)</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#added">Added</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#changed">Changed</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fixed">Fixed</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">2.0.0 (2026-10-22)</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Added</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Fixed</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Changed</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">2.0.0 (2026-10-22)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Added</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Fixed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Changed</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v1-6-0-2026-03-16">v1.6.0 (2026-03-16)</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Added</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">Fixed</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">Changed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">Added</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">Fixed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">Changed</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v1-4-0-2026-03-13">v1.4.0 (2026-03-13)</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">Added</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">Fixed</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">Changed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">Added</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">Fixed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">Changed</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v1-3-0-2024-04-01">v1.3.0 (2024-04-01)</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">Added</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">Changed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">Added</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">Changed</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v1-2-3-2023-09-01">v1.2.3 (2023-09-01)</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">Added</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">Fixed</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">Changed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">Added</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">Fixed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">Changed</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v1-2-2-2023-06-01">v1.2.2 (2023-06-01)</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">Added</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">Fixed</a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v1-2-1-2023-04-01">v1.2.1 (2023-04-01)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">Added</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id18">Fixed</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v1-2-1-2023-04-01">v1.2.1 (2023-04-01)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id19">Fixed</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v1-2-0-2023-02-01">v1.2.0 (2023-02-01)</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id19">Added</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id20">Added</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v1-1-1-2022-01-01">v1.1.1 (2022-01-01)</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id20">Fixed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id21">Fixed</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v1-1-0-2021-09-01">v1.1.0 (2021-09-01)</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id21">Added</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id22">Changed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id22">Added</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id23">Changed</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v1-0-0-2021-06-01">v1.0.0 (2021-06-01)</a></li>
