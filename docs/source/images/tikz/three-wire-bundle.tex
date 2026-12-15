@@ -1,0 +1,51 @@
+% Ang and Tang (1984), Examples 7.6 and 7.9: three brittle prestressing wires
+% sharing a force T, and the failure sequence behind each cut set.
+% Build: pdflatex three-wire-bundle.tex && pdftocairo -svg three-wire-bundle.pdf, then insert
+%   <rect width="100%" height="100%" fill="white"/> after the opening <svg> tag
+%   so the figure stays legible in the documentation's dark theme.
+% The SVG is attached to the markdown cell in notebooks/ex_system_reliability.ipynb.
+% Needs stanli (TikZ-StructuralAnalysis, https://ctan.org/pkg/stanli).
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{stanli}
+\usepackage{amsmath}
+\begin{document}
+\begin{tikzpicture}
+  \scaling{1}
+  \tikzset{plate/.style={draw,line width=1pt,fill=gray!25},
+           wire/.style={line width=1.5pt},
+           broken/.style={line width=1.5pt,gray!55},
+           note/.style={font=\small,anchor=west,align=left}}
+  % one bundle: #1 = y offset, #2 = list of broken wires (1..3) as {0} for none
+  \newcommand{\bundle}[2]{%
+    \begin{scope}[shift={(0,#1)}]
+      \fill[plate] (-0.18,-0.25) rectangle (0,1.05);
+      \fill[plate] (5,-0.25) rectangle (5.18,1.05);
+      \foreach \w/\y in {1/0.8,2/0.4,3/0.0}{
+        \def\isbroken{0}
+        \foreach \b in {#2}{\ifnum\b=\w \xdef\isbroken{1}\fi}
+        \ifnum\isbroken=1
+          \draw[broken] (0,\y) -- (2.35,\y) -- ++(0.08,0.09) -- ++(0.06,-0.15);
+          \draw[broken] (5,\y) -- (2.75,\y) -- ++(-0.08,-0.09) -- ++(-0.06,0.15);
+        \else
+          \draw[wire] (0,\y) -- (5,\y);
+        \fi
+        \node[font=\scriptsize,fill=white,inner sep=1pt] at (3.9,\y) {$R_{\w}$};
+      }
+      \draw[force,->] (-0.18,0.4) -- ++(-1.1,0) node[left] {$T$};
+      \draw[force,->] (5.18,0.4) -- ++(1.1,0) node[right] {$T$};
+    \end{scope}}
+
+  \bundle{0}{0}
+  \node[note] at (7.2,0.4) {intact: each wire carries $T/3$\\[1pt]
+    \makebox[3.6cm][l]{first break, wire $i$:}$3R_i - T \le 0$};
+  \bundle{-2}{1}
+  \node[note] at (7.2,-1.6) {two wires carry $T/2$\\[1pt]
+    \makebox[3.6cm][l]{second break, wire $j$:}$2R_j - T \le 0$};
+  \bundle{-4}{1,2}
+  \node[note] at (7.2,-3.6) {one wire carries $T$\\[1pt]
+    \makebox[3.6cm][l]{last break, wire $k$:}\phantom{$2$}$R_k - T \le 0$};
+  \node[font=\small,anchor=north,align=center] at (5.5,-4.55)
+    {Shown: the order $(i, j, k) = (1, 2, 3)$. Its cut set is the three events together;\\
+     the bundle fails if any of the $3! = 6$ orders occurs.};
+\end{tikzpicture}
+\end{document}

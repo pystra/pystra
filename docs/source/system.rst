@@ -343,17 +343,23 @@ paper's bounds and pairwise probabilities; a three-adjacent-of-five
 cut-set system against a conditional-independence integral; a component
 dominated by an almost identical weaker one; two almost opposed components;
 a combination of failures that cannot occur together; and subsystems shared
-many times over.
+many times over. Against published results, it checks :ref:`Ditlevsen's
+portal frame <ref-ditlevsen-1979>` against his bounds, :ref:`Ang and Tang's
+three-wire brittle bundle <ref-ang-tang-1984>` [AngTang1984]_, written as six
+cut sets, against their integrated probability, and series, parallel and
+nested systems from Kang and Song (2010), Ditlevsen (1984), Zhang (1993),
+Zhao, Zhong and Ang (2007) and Thoft-Christensen and Murotsu (1986) against
+their exact, simulated or bounded values. ``tests/test_system_form_literature.py``
+gives the full citation, page and published value for each.
 The legacy combined-limit-state FORM smoke test checks execution only, not
 system probability accuracy.
 
 The next benchmarks to add before extending the approximation methods are:
 
-- :ref:`Ditlevsen frame examples <ref-ditlevsen-1979>`;
 - :ref:`Song and Der Kiureghian's linear-programming bounds
   <ref-song-2003>` for general systems;
 - :ref:`Daniels equal-load-sharing bundle examples <ref-daniels-1945>`
-  [Daniels1945]_;
+  [Daniels1945]_ with more wires or ductile behaviour;
 - :ref:`Mainçon's correlated series-system cases <ref-maincon-2000>` and
   related equivalent planes comparisons.
 
