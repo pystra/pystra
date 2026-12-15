@@ -1,9 +1,7 @@
 % Ang and Tang (1984), Examples 7.6 and 7.9: three brittle prestressing wires
 % sharing a force T, and the failure sequence behind each cut set.
-% Build: pdflatex three-wire-bundle.tex && pdftocairo -svg three-wire-bundle.pdf, then insert
-%   <rect width="100%" height="100%" fill="white"/> after the opening <svg> tag
-%   so the figure stays legible in the documentation's dark theme.
-% The SVG is attached to the markdown cell in notebooks/ex_system_reliability.ipynb.
+% Build: python scripts/build_tikz_figures.py three-wire-bundle
+%   which writes the SVG into its markdown cell in notebooks/ex_system_reliability.ipynb.
 % Needs stanli (TikZ-StructuralAnalysis, https://ctan.org/pkg/stanli).
 \documentclass[tikz,border=6pt]{standalone}
 \usepackage{stanli}
@@ -29,23 +27,17 @@
         \else
           \draw[wire] (0,\y) -- (5,\y);
         \fi
-        \node[font=\scriptsize,fill=white,inner sep=1pt] at (3.9,\y) {$R_{\w}$};
+        \node[font=\footnotesize,fill=white,inner sep=1pt] at (3.9,\y) {$R_{\w}$};
       }
       \draw[force,->] (-0.18,0.4) -- ++(-1.1,0) node[left] {$T$};
       \draw[force,->] (5.18,0.4) -- ++(1.1,0) node[right] {$T$};
     \end{scope}}
 
   \bundle{0}{0}
-  \node[note] at (7.2,0.4) {intact: each wire carries $T/3$\\[1pt]
-    \makebox[3.6cm][l]{first break, wire $i$:}$3R_i - T \le 0$};
+  \node[note] at (7.2,0.4) {$3R_i - T \le 0$};
   \bundle{-2}{1}
-  \node[note] at (7.2,-1.6) {two wires carry $T/2$\\[1pt]
-    \makebox[3.6cm][l]{second break, wire $j$:}$2R_j - T \le 0$};
+  \node[note] at (7.2,-1.6) {$2R_j - T \le 0$};
   \bundle{-4}{1,2}
-  \node[note] at (7.2,-3.6) {one wire carries $T$\\[1pt]
-    \makebox[3.6cm][l]{last break, wire $k$:}\phantom{$2$}$R_k - T \le 0$};
-  \node[font=\small,anchor=north,align=center] at (5.5,-4.55)
-    {Shown: the order $(i, j, k) = (1, 2, 3)$. Its cut set is the three events together;\\
-     the bundle fails if any of the $3! = 6$ orders occurs.};
+  \node[note] at (7.2,-3.6) {\phantom{$2$}$R_k - T \le 0$};
 \end{tikzpicture}
 \end{document}
