@@ -1,0 +1,26 @@
+% Daniels (1945): a bundle of six brittle threads with equal load sharing,
+% labelled with the thread strengths of his worked example.
+% Build: python scripts/build_tikz_figures.py daniels-bundle
+%   which writes the SVG into its markdown cell in notebooks/ex_system_reliability.ipynb.
+% Needs stanli (TikZ-StructuralAnalysis, https://ctan.org/pkg/stanli).
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{stanli}
+\begin{document}
+\begin{tikzpicture}
+  \scaling{1}
+  \tikzset{plate/.style={draw,line width=1pt,fill=gray!25},
+           thread/.style={line width=1.5pt}}
+  % fixed support
+  \draw[line width=1pt] (-0.4,4) -- (4.4,4);
+  \foreach \x in {-0.4,-0.2,...,4.3}
+    \draw[line width=0.6pt] (\x,4) -- ++(0.2,0.2);
+  % threads, with Daniels' strengths
+  \foreach \s [count=\i from 0] in {3.2,5.2,4.4,8.2,6.1,5.7}{
+    \draw[thread] (0.8*\i,4) -- (0.8*\i,0.6);
+    \node[font=\footnotesize,fill=white,inner sep=1pt] at (0.8*\i,2.3) {$\s$};
+  }
+  % rigid loading plate and load
+  \fill[plate] (-0.3,0.4) rectangle (4.3,0.6);
+  \draw[force,->] (2,0.4) -- ++(0,-1.1) node[below] {$P$};
+\end{tikzpicture}
+\end{document}

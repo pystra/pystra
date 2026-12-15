@@ -2,8 +2,8 @@
 
 This module provides a small topology layer for structural system
 reliability. It composes component functions into a scalar limit-state function
-for simulation. The separate SystemFORM class estimates series and parallel
-probabilities from component tangent planes.
+for simulation. The separate SystemFORM class estimates the probability of
+these topologies from component tangent planes.
 
 The sign convention is the standard PySTRA convention: positive values are
 safe, and negative values indicate failure.  A series system fails when any
@@ -259,6 +259,8 @@ class KOfNSystem(System):
     enumeration, and topology construction.  Its equivalent limit-state value
     preserves the failure sign but is discontinuous, so it is generally not a
     smooth FORM/SORM limit state.
+    :class:`~pystra.reliability.system_form.SystemFORM` does not use that
+    value: it evaluates the event through its minimal cut sets.
     """
 
     _operator_name = "k_of_n"
@@ -295,6 +297,12 @@ class CutSetSystem(System):
         Component catalogue used to resolve string names in *cut_sets*.
     name : str, optional
         System name.
+
+    Notes
+    -----
+    :meth:`as_limit_state` gives the event to a simulation method.
+    :class:`~pystra.reliability.system_form.SystemFORM` gives a first-order
+    probability from the component limit states.
     """
 
     _operator_name = "cut_set"
@@ -340,6 +348,13 @@ class TieSetSystem(System):
         Component catalogue used to resolve string names in *tie_sets*.
     name : str, optional
         System name.
+
+    Notes
+    -----
+    :meth:`as_limit_state` gives the event to a simulation method.
+    :class:`~pystra.reliability.system_form.SystemFORM` gives a first-order
+    probability from the component limit states, after converting the tie sets
+    to minimal cut sets.
     """
 
     _operator_name = "tie_set"

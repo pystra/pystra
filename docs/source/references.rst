@@ -42,7 +42,7 @@ References
 .. _ref-ditlevsen-1979:
 .. _/references.rst#ref-ditlevsen-1979:
 
-.. [Ditlevsen1979] Ditlevsen, O. (1979). "Narrow reliability bounds for structural systems". Journal of Structural Mechanics, 7(4), 435-451. `doi:10.1080/03601217908905328 <https://doi.org/10.1080/03601217908905328>`_.
+.. [Ditlevsen1979] Ditlevsen, O. (1979). "Narrow reliability bounds for structural systems". Journal of Structural Mechanics, 7(4), 453-472. `doi:10.1080/03601217908905329 <https://doi.org/10.1080/03601217908905329>`_.
 
 .. [Baker2010] Baker, Jack (2010). CEE 204: Structrual Reliability. Lecture notes. Stanford University.
 
@@ -129,10 +129,17 @@ References
 
 .. [Song2003] Song, J. and Der Kiureghian, A. (2003). "Bounds on system reliability by linear programming". Journal of Engineering Mechanics, 129(6), 627-636. `doi:10.1061/(ASCE)0733-9399(2003)129:6(627) <https://doi.org/10.1061/(ASCE)0733-9399(2003)129:6(627)>`_.
 
+.. [Lawson1995] Lawson, C. L. and Hanson, R. J. (1995). Solving Least Squares Problems. Philadelphia: SIAM. `doi:10.1137/1.9781611971217 <https://doi.org/10.1137/1.9781611971217>`_.
+
 .. _ref-daniels-1945:
 .. _/references.rst#ref-daniels-1945:
 
 .. [Daniels1945] Daniels, H. E. (1945). "The statistical theory of the strength of bundles of threads. I". Proceedings of the Royal Society of London. Series A, Mathematical and Physical Sciences, 183(995), 405-435. `doi:10.1098/rspa.1945.0011 <https://doi.org/10.1098/rspa.1945.0011>`_.
+
+.. _ref-ang-tang-1984:
+.. _/references.rst#ref-ang-tang-1984:
+
+.. [AngTang1984] Ang, A. H.-S. and Tang, W. H. (1984). Probability Concepts in Engineering Planning and Design, Volume II: Decision, Risk, and Reliability. New York: John Wiley and Sons.
 
 .. [DutfoyLebrun2006] Dutfoy, A. and Lebrun, R. (2006). "The Strong Maximum Test: an efficient way to assess the quality of a design point". PSAM8, New Orleans. Algorithm described in the `OpenTURNS theory documentation <https://openturns.github.io/openturns/latest/theory/reliability_sensitivity/strong_maximum_test.html>`_.
 .. [Echard2011] Echard, B., Gayton, N., & Lemaire, M. (2011). AK-MCS: An active learning reliability method combining Kriging and Monte Carlo Simulation. Structural Safety, 33(2), 145–154.
