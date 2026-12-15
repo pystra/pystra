@@ -101,7 +101,7 @@ Performance
 -----------
 
 On the fixed benchmark cases in the
-`performance evidence <https://github.com/pystra/pystra/blob/v2.0/docs/migration/performance.md>`_, FORM is 12–37% faster than in 1.6.0 and SORM
+`performance evidence <https://github.com/pystra/pystra/blob/v2.0.0/docs/migration/performance.md>`_, FORM is 12–37% faster than in 1.6.0 and SORM
 17% faster, with the same number of limit-state evaluations, and crude Monte
 Carlo and importance sampling process more than six times as many samples per
 second. These benchmarks use inexpensive limit states; when an external solver
