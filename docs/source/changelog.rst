@@ -5,6 +5,15 @@ All notable changes to PySTRA are documented here.
 
 The format follows `Keep a Changelog <https://keepachangelog.com/>`_.
 
+Unreleased
+----------
+
+Security
+~~~~~~~~
+- The ``al`` extra requires scikit-learn 1.5.0 or later, which fixes a
+  sensitive data leakage advisory affecting earlier versions. The
+  minimum-dependencies CI job tests against 1.5.0.
+
 2.1.0 (2026-12-16)
 ------------------
 
